@@ -1,0 +1,997 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="&#x793e;&#x4f1a;&#x5b66;&#x4e00;&#x5929;&#x901f;&#x901a;">
+  <meta name="theme-color" content="#eaf2ff" id="meta-theme-color">
+  <title>&#x793e;&#x4f1a;&#x5b66;&#x6982;&#x8bba; &#xb7; &#x4e00;&#x5929;&#x901f;&#x901a;&#xff08;&#x542b; 64 &#x5f20;&#x539f;&#x7248; PPT &#x7167;&#x7247;&#xff09;</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at 10% 8%, rgba(154, 198, 255, 0.72) 0%, transparent 44%),
+                 radial-gradient(circle at 90% 16%, rgba(214, 184, 255, 0.65) 0%, transparent 46%),
+                 radial-gradient(circle at 50% 92%, rgba(162, 240, 224, 0.58) 0%, transparent 50%),
+                 linear-gradient(160deg, #edf4ff 0%, #f5f1ff 50%, #ecfaf7 100%);
+      --glass-bg: rgba(255, 255, 255, 0.64);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.80);
+      --glass-shadow: 0 10px 32px rgba(34, 62, 130, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --text-main: #131a2c;
+      --text-sub: #475470;
+      --text-muted: #7886a3;
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.13);
+      --danger: #d92d20;
+      --danger-soft: rgba(217, 45, 32, 0.10);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --ok: #0f965c;
+      --ok-soft: rgba(15, 150, 92, 0.13);
+      --blue-src: #1d5fd6;
+      --trap-bg: rgba(244, 245, 248, 0.88);
+      --input-bg: rgba(255, 255, 255, 0.74);
+      --dock-bg: rgba(255, 255, 255, 0.78);
+      --spoiler-bg: rgba(226, 236, 255, 0.74);
+      --shell-max: 560px;
+    }
+    [data-layout="wide"] { --shell-max: 1020px; }
+    [data-theme="dark"] {
+      --bg-grad: radial-gradient(circle at 12% 10%, rgba(30, 90, 210, 0.44) 0%, transparent 48%),
+                 radial-gradient(circle at 86% 22%, rgba(124, 58, 218, 0.38) 0%, transparent 48%),
+                 radial-gradient(circle at 48% 92%, rgba(14, 135, 138, 0.32) 0%, transparent 52%),
+                 linear-gradient(165deg, #080d1a 0%, #0f172b 55%, #0a1524 100%);
+      --glass-bg: rgba(24, 34, 58, 0.62);
+      --glass-bg-strong: rgba(30, 42, 70, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --text-main: #f3f6ff;
+      --text-sub: #c4cee5;
+      --text-muted: #8b98b8;
+      --accent: #409cff;
+      --accent-soft: rgba(64, 156, 255, 0.22);
+      --danger: #ff6b63;
+      --danger-soft: rgba(255, 107, 99, 0.18);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.18);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.18);
+      --blue-src: #7ab8ff;
+      --trap-bg: rgba(255, 107, 99, 0.11);
+      --input-bg: rgba(14, 22, 40, 0.65);
+      --dock-bg: rgba(20, 28, 48, 0.82);
+      --spoiler-bg: rgba(64, 156, 255, 0.16);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text-main);
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-shell {
+      max-width: var(--shell-max);
+      margin: 0 auto; min-height: 100vh;
+      padding-top: calc(12px + env(safe-area-inset-top));
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
+      padding-left: 14px; padding-right: 14px;
+      transition: max-width 0.25s ease;
+    }
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 22px;
+    }
+    .glass-btn {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      color: var(--text-main);
+      font-size: 14px; font-weight: 600;
+      padding: 9px 14px; border-radius: 14px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px;
+      box-shadow: 0 3px 12px rgba(20, 40, 90, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.14s cubic-bezier(.2,.8,.2,1), background 0.18s ease;
+    }
+    .glass-btn:active { transform: scale(0.96); }
+    .glass-btn.primary {
+      background: linear-gradient(135deg, #007aff, #5468ff);
+      color: #fff; border-color: rgba(255,255,255,0.35);
+      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.30), inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    .glass-btn.ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(16,150,92,0.28); }
+    .glass-btn.ok.active { background: #0f965c; color: #fff; border-color: transparent; }
+    .glass-btn.warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(217,119,6,0.28); }
+    .glass-btn.warn.active { background: #d97706; color: #fff; border-color: transparent; }
+    .glass-btn.danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(217,45,32,0.28); }
+    .glass-btn.danger.active { background: #d92d20; color: #fff; border-color: transparent; }
+
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; margin-bottom: 14px; border-radius: 20px; gap: 10px;
+    }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 500; }
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .icon-btn { width: 38px; height: 38px; min-height: 38px; padding: 0; border-radius: 50%; font-size: 16px; }
+
+    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-card { padding: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 16px; }
+    .ring-wrap { position: relative; width: 92px; height: 92px; flex-shrink: 0; }
+    .ring-wrap svg { transform: rotate(-90deg); width: 92px; height: 92px; }
+    .ring-bg { fill: none; stroke: rgba(120, 140, 180, 0.18); stroke-width: 9; }
+    .ring-fg { fill: none; stroke: url(#ringGrad); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+    .ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-pct { font-size: 20px; font-weight: 800; }
+    .ring-cap { font-size: 10px; color: var(--text-muted); }
+    .hero-stats { flex: 1; min-width: 0; }
+    .hero-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-pill { background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 13px; padding: 8px 6px; text-align: center; }
+    .stat-num { font-size: 15px; font-weight: 800; }
+    .stat-txt { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+    .timer-card { padding: 14px 16px; margin-bottom: 14px; }
+    .timer-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .timer-display { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
+    .timer-presets { display: flex; gap: 6px; margin-top: 10px; }
+    .chip {
+      border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-sub);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: transparent; box-shadow: 0 3px 10px rgba(0, 122, 255, 0.25); }
+
+    .quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .quick-card { padding: 14px; cursor: pointer; transition: transform 0.14s ease; display: flex; flex-direction: column; gap: 4px; }
+    .quick-card:active { transform: scale(0.97); }
+    .quick-icon { font-size: 22px; }
+    .quick-name { font-size: 14px; font-weight: 700; }
+    .quick-desc { font-size: 11px; color: var(--text-muted); }
+
+    .sec-heading { font-size: 15px; font-weight: 800; margin: 6px 4px 10px; display: flex; align-items: center; justify-content: space-between; }
+    .stages-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    [data-layout="wide"] .stages-grid { grid-template-columns: 1fr 1fr; }
+    .stage-card { padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .stage-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .stage-time { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; }
+    .stage-pct { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+    .stage-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .stage-desc { font-size: 12px; color: var(--text-sub); line-height: 1.45; margin-bottom: 10px; }
+    .prog-bar { height: 7px; border-radius: 999px; background: rgba(120, 140, 180, 0.18); overflow: hidden; margin-bottom: 10px; }
+    .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #007aff, #10b981); transition: width 0.35s ease; }
+
+    .sticky-controls { position: sticky; top: calc(6px + env(safe-area-inset-top)); z-index: 20; padding: 12px; margin-bottom: 12px; border-radius: 20px; }
+    .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .search-input {
+      flex: 1; height: 40px; border-radius: 13px; border: 1px solid var(--glass-border);
+      background: var(--input-bg); color: var(--text-main); padding: 0 12px; font-size: 14px; outline: none;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .scroll-pills { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .scroll-pills::-webkit-scrollbar { display: none; }
+    .sub-filter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+    .cards-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    [data-layout="wide"] .cards-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    .q-card { padding: 16px; }
+    .q-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .q-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
+    .badge.status-mastered { background: var(--ok-soft); color: var(--ok); }
+    .badge.status-fuzzy { background: var(--warn-soft); color: var(--warn); }
+    .badge.status-wrong { background: var(--danger-soft); color: var(--danger); }
+    .q-title { font-size: 16px; font-weight: 800; line-height: 1.4; }
+    .star-btn { background: transparent; border: none; font-size: 22px; cursor: pointer; padding: 2px 4px; color: var(--text-muted); line-height: 1; }
+    .star-btn.starred { color: #f59e0b; }
+
+    .recall-box { margin-bottom: 10px; }
+    .recall-input {
+      width: 100%; min-height: 52px; border-radius: 14px; border: 1px solid var(--glass-border);
+      background: var(--input-bg); color: var(--text-main); padding: 10px 12px;
+      font-size: 14px; font-family: inherit; line-height: 1.45; resize: vertical; outline: none;
+    }
+    .recall-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .spoiler-cover {
+      padding: 18px 14px; text-align: center; background: var(--spoiler-bg);
+      border: 1px dashed var(--accent); border-radius: 16px; cursor: pointer;
+      color: var(--accent); font-weight: 700; font-size: 14px;
+    }
+    .spoiler-cover:active { transform: scale(0.98); }
+
+    .core-ans {
+      background: var(--danger-soft); border-left: 4px solid var(--danger);
+      padding: 11px 13px; border-radius: 12px; color: var(--danger);
+      font-weight: 700; font-size: 14.5px; line-height: 1.55; margin-bottom: 10px;
+    }
+    .ppt-src { color: var(--blue-src); font-size: 12px; font-weight: 600; margin-bottom: 8px; line-height: 1.4; }
+    .q-details { font-size: 13.5px; line-height: 1.65; color: var(--text-sub); margin-bottom: 10px; }
+    .q-details p { margin: 0 0 7px; }
+    .q-trap {
+      background: var(--trap-bg); border-left: 4px solid var(--danger);
+      border-radius: 10px; padding: 9px 12px; font-size: 12.5px;
+      line-height: 1.55; color: var(--text-main); margin-bottom: 10px;
+    }
+    .q-trap strong { color: var(--danger); }
+
+    /* Inline Embedded Real PPT Gallery inside every Question Card */
+    .ppt-inline-wrap {
+      margin-top: 10px; margin-bottom: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 10px;
+    }
+    .ppt-inline-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 700; color: var(--blue-src); margin-bottom: 8px;
+    }
+    .ppt-thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+    .ppt-thumb-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      background: #fff;
+      cursor: zoom-in;
+      box-shadow: 0 4px 12px rgba(20, 40, 90, 0.08);
+    }
+    .ppt-thumb-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .ppt-thumb-cap {
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 11px;
+      padding: 5px 8px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .q-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .rate-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; width: 100%; }
+    .rate-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; width: 100%; }
+
+    /* Bottom Floating Glass Dock */
+    .dock-wrap {
+      position: fixed; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 40; display: flex; justify-content: center; pointer-events: none; padding: 0 14px;
+    }
+    .dock {
+      pointer-events: auto; width: 100%; max-width: 500px;
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; border-radius: 28px;
+      background: var(--dock-bg);
+      backdrop-filter: blur(28px) saturate(200%); -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 36px rgba(20, 35, 80, 0.16), inset 0 1px 0 rgba(255,255,255,0.65);
+    }
+    .dock-item {
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 7px 4px; border-radius: 22px; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; font-size: 11px; font-weight: 600; cursor: pointer; position: relative;
+    }
+    .dock-item .ico { font-size: 19px; line-height: 1.1; }
+    .dock-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .dock-badge {
+      position: absolute; top: 3px; right: 16%; background: var(--danger); color: #fff;
+      font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 999px; min-width: 16px; text-align: center;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(8, 12, 24, 0.78);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto;
+      padding: 16px; border-radius: 24px; position: relative;
+    }
+    .slide-img-wrap { overflow: auto; border-radius: 14px; background: #fff; border: 1px solid var(--glass-border); }
+    .slide-img { width: 100%; display: block; transition: width 0.2s ease; }
+    .slide-img.zoomed { width: 175%; max-width: none; cursor: zoom-out; }
+    .slide-caption { font-size: 12px; color: var(--text-sub); text-align: center; margin-top: 8px; font-weight: 600; }
+
+    /* Flashcard 3D Flip */
+    .fc-scene { perspective: 1200px; margin: 10px 0; }
+    .fc-card {
+      min-height: 320px; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 18px; transition: transform 0.28s ease;
+    }
+    .fc-progress { font-size: 13px; font-weight: 700; color: var(--text-sub); }
+    .trap-card { padding: 14px 16px; margin-bottom: 10px; border-left: 4px solid var(--danger); }
+    .trap-title { font-size: 15px; font-weight: 800; margin: 4px 0 6px; }
+    .trap-body { font-size: 13px; color: var(--text-sub); line-height: 1.55; }
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px; }
+    .mini-timer-pill {
+      display: none; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
+      padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); cursor: pointer;
+    }
+    .mini-timer-pill.show { display: inline-flex; align-items: center; gap: 4px; }
+    .toast {
+      position: fixed; top: calc(18px + env(safe-area-inset-top)); left: 50%;
+      transform: translateX(-50%) translateY(-20px); background: rgba(18, 26, 46, 0.92); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="app-shell">
+    <header class="top-bar glass">
+      <div>
+        <div class="brand-title">&#x1f4d8; &#x793e;&#x4f1a;&#x5b66;&#x4e00;&#x5929;&#x901f;&#x901a;</div>
+        <div class="brand-sub">53 &#x8003;&#x70b9; &#xb7; 50 &#x968f;&#x5802;&#x6d4b; &#xb7; 64 &#x5f20;&#x539f;&#x7248; PPT &#x7167;&#x7247;&#x76f4;&#x51fa;</div>
+      </div>
+      <div class="top-actions">
+        <span class="mini-timer-pill" id="mini-timer" onclick="switchTab('sprint')">&#x23f1; 25:00</span>
+        <button class="glass-btn icon-btn" id="layout-btn" onclick="toggleLayout()" title="&#x5207;&#x6362;&#x624b;&#x673a;/&#x5e73;&#x677f;&#x5bbd;&#x5c4f;">&#x1f4f1;</button>
+        <button class="glass-btn icon-btn" id="theme-btn" onclick="toggleTheme()" title="&#x5207;&#x6362;&#x6d45;&#x8272;/&#x6df1;&#x8272;">&#x1f319;</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: SPRINT -->
+    <section class="view active" id="view-sprint">
+      <div class="hero-card glass">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#007aff"/><stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+            <circle class="ring-fg" id="ring-fg" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
+          </svg>
+          <div class="ring-label">
+            <div class="ring-pct" id="total-pct">0%</div>
+            <div class="ring-cap">&#x603b;&#x901a;&#x5173;&#x7387;</div>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-title" id="sprint-greeting">&#x4e00;&#x5929;&#x51b2;&#x523a;&#x8ba1;&#x5212; &#xb7; 64 &#x5f20; PPT &#x5df2;&#x5c31;&#x7eea;</div>
+          <div class="stat-grid">
+            <div class="stat-pill"><div class="stat-num" id="stat-q-ok" style="color:var(--ok)">0/53</div><div class="stat-txt">&#x6838;&#x5fc3;&#x8003;&#x70b9;</div></div>
+            <div class="stat-pill"><div class="stat-num" id="stat-qz-ok" style="color:var(--accent)">0/50</div><div class="stat-txt">&#x968f;&#x5802;&#x6d4b;</div></div>
+            <div class="stat-pill"><div class="stat-num" id="stat-wrong" style="color:var(--danger)">0</div><div class="stat-txt">&#x5f85;&#x6e05;&#x9519;&#x9898;</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timer-card glass">
+        <div class="timer-row">
+          <div>
+            <div style="font-size:12px;color:var(--text-muted);font-weight:700;">&#x1f345; &#x51b2;&#x523a;&#x4e13;&#x6ce8;&#x756a;&#x8304;&#x949f;</div>
+            <div class="timer-display" id="timer-display">25:00</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="glass-btn primary" id="timer-toggle-btn" onclick="toggleTimer()">&#x5f00;&#x59cb;&#x4e13;&#x6ce8;</button>
+            <button class="glass-btn" onclick="resetTimer()">&#x91cd;&#x7f6e;</button>
+          </div>
+        </div>
+        <div class="timer-presets">
+          <button class="chip active" data-min="25" onclick="setTimerPreset(25, this)">25&#x5206;&#x949f; &#x51b2;&#x523a;</button>
+          <button class="chip" data-min="45" onclick="setTimerPreset(45, this)">45&#x5206;&#x949f; &#x6df1;&#x5ea6;</button>
+          <button class="chip" data-min="15" onclick="setTimerPreset(15, this)">15&#x5206;&#x949f; &#x6781;&#x901f;</button>
+        </div>
+      </div>
+
+      <div class="quick-row">
+        <div class="quick-card glass" onclick="openFlashcards('all')">
+          <div class="quick-icon">&#x26a1;&#xfe0f;</div>
+          <div class="quick-name">&#x8003;&#x524d;&#x95ea;&#x5361;&#x901f;&#x5237;</div>
+          <div class="quick-desc">53 &#x8003;&#x70b9; + &#x539f;&#x7248; PPT &#x7ffb;&#x5361;</div>
+        </div>
+        <div class="quick-card glass" onclick="openFlashcards('mistakes')">
+          <div class="quick-icon">&#x1f3af;</div>
+          <div class="quick-name">&#x9519;&#x9898;&#x7a81;&#x51fb;&#x95ea;&#x5361;</div>
+          <div class="quick-desc">&#x4e13;&#x653b;&#x4e0d;&#x4f1a;&#x4e0e;&#x6a21;&#x7cca;&#x8003;&#x70b9;</div>
+        </div>
+      </div>
+
+      <div class="sec-heading">
+        <span>&#x1f5d3; &#x4e00;&#x5929; 6 &#x9636;&#x6bb5;&#x901a;&#x5173;&#x8def;&#x7ebf;&#x56fe;</span>
+        <span style="font-size:12px;color:var(--text-muted);font-weight:600;">&#x6309;&#x5e8f;&#x5237;&#x5b8c;&#x7a33;&#x62ff;&#x9ad8;&#x5206;</span>
+      </div>
+      <div class="stages-grid" id="sprint-stages"></div>
+    </section>
+
+    <!-- VIEW 2: 53 CORE EXAM POINTS -->
+    <section class="view" id="view-study">
+      <div class="sticky-controls glass">
+        <div class="search-row">
+          <input class="search-input" id="study-search" type="search" placeholder="&#x1f50d; &#x641c;&#x7d22;&#x8003;&#x70b9;&#x3001;&#x4eba;&#x540d;&#x3001;&#x5e74;&#x4efd;&#x3001;&#x7406;&#x8bba;..." oninput="renderStudy()">
+          <button class="glass-btn" id="mask-toggle-btn" onclick="toggleMaskMode()" style="white-space:nowrap;">&#x1f648; &#x906e;&#x7f69;:&#x5f00;</button>
+        </div>
+        <div class="scroll-pills" id="section-pills"></div>
+        <div class="sub-filter-row">
+          <div class="scroll-pills" id="status-pills" style="flex:1;"></div>
+        </div>
+      </div>
+      <div class="cards-grid" id="study-list"></div>
+    </section>
+
+    <!-- VIEW 3: 50 IN-CLASS QUIZZES -->
+    <section class="view" id="view-quiz">
+      <div class="sticky-controls glass">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="font-size:13px;font-weight:700;" id="quiz-stats-bar">&#x968f;&#x5802;&#x6d4b;&#x539f;&#x9898; &#xb7; 0/50 &#x5df2;&#x7b54;&#x5bf9;</div>
+          <div style="display:flex;gap:6px;">
+            <button class="chip" id="quiz-shuffle-btn" onclick="toggleQuizShuffle()">&#x1f500; &#x4e71;&#x5e8f;&#x62bd;&#x6d4b;</button>
+            <button class="chip" id="quiz-unmastered-btn" onclick="toggleQuizOnlyTodo()">&#x1f3af; &#x53ea;&#x770b;&#x672a;&#x5bf9;</button>
+          </div>
+        </div>
+        <div class="prog-bar" style="margin-bottom:10px;"><div class="prog-fill" id="quiz-prog-fill" style="width:0%"></div></div>
+        <div class="scroll-pills" id="quiz-chapter-pills"></div>
+      </div>
+      <div class="cards-grid" id="quiz-list"></div>
+    </section>
+
+    <!-- VIEW 4: MISTAKES, TRAPS & SETTINGS -->
+    <section class="view" id="view-review">
+      <div class="sticky-controls glass">
+        <div class="scroll-pills" id="review-subtabs">
+          <button class="chip active" onclick="setReviewTab('mistakes', this)">&#x1f6a8; &#x9519;&#x9898;&#x4e0e;&#x6a21;&#x7cca;</button>
+          <button class="chip" onclick="setReviewTab('starred', this)">&#x2b50;&#xfe0f; &#x6536;&#x85cf;&#x5939;</button>
+          <button class="chip" onclick="setReviewTab('traps', this)">&#x1f525; &#x9ad8;&#x9891;&#x907f;&#x5751; 14 &#x6761;</button>
+          <button class="chip" onclick="setReviewTab('tools', this)">&#x2699;&#xfe0f; iOS&#x5b89;&#x88c5;&#x4e0e;&#x5907;&#x4efd;</button>
+        </div>
+      </div>
+      <div id="review-content"></div>
+    </section>
+  </div>
+
+  <!-- Bottom Floating iOS Glass Dock -->
+  <nav class="dock-wrap">
+    <div class="dock">
+      <button class="dock-item active" data-tab="sprint" onclick="switchTab('sprint')"><span class="ico">&#x1f680;</span><span>&#x4e00;&#x5929;&#x51b2;&#x523a;</span></button>
+      <button class="dock-item" data-tab="study" onclick="switchTab('study')"><span class="ico">&#x1f4d6;</span><span>53 &#x8003;&#x70b9;</span></button>
+      <button class="dock-item" data-tab="quiz" onclick="switchTab('quiz')"><span class="ico">&#x270d;&#xfe0f;</span><span>&#x968f;&#x5802;&#x6d4b;50</span></button>
+      <button class="dock-item" data-tab="review" onclick="switchTab('review')"><span class="ico">&#x1f525;</span><span>&#x9519;&#x9898;/&#x907f;&#x5751;</span><span class="dock-badge" id="dock-wrong-badge" style="display:none;">0</span></button>
+    </div>
+  </nav>
+
+  <!-- Slide Lightbox Modal (with tap-to-zoom) -->
+  <div class="modal-overlay" id="slide-modal" onclick="if(event.target===this) closeSlideModal()">
+    <div class="modal-box glass">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;">
+        <div style="font-weight:800;font-size:15px;" id="slide-modal-title">&#x539f;&#x7248;&#x4e0a;&#x8bfe; PPT &#x7167;&#x7247;</div>
+        <div style="display:flex;gap:6px;">
+          <button class="glass-btn" id="zoom-btn" onclick="toggleSlideZoom()" style="min-height:36px;padding:6px 10px;font-size:12px;">&#x1f50d; &#x653e;&#x5927;</button>
+          <button class="glass-btn icon-btn" onclick="closeSlideModal()">&#x2715;</button>
+        </div>
+      </div>
+      <div id="slide-modal-body"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;" id="slide-modal-nav"></div>
+    </div>
+  </div>
+
+  <!-- Flashcard Sprint Modal -->
+  <div class="modal-overlay" id="fc-modal" onclick="if(event.target===this) closeFlashcards()">
+    <div class="modal-box glass" style="max-width:560px;max-height:92vh;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div class="fc-progress" id="fc-progress">&#x26a1;&#xfe0f; &#x95ea;&#x5361; 1 / 53</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="chip" id="fc-shuffle-btn" onclick="shuffleFlashcards()">&#x1f500; &#x6253;&#x4e71;</button>
+          <button class="glass-btn icon-btn" onclick="closeFlashcards()">&#x2715;</button>
+        </div>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="fc-prog-fill" style="width:0%"></div></div>
+      <div class="fc-scene" id="fc-stage"></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px;">
+        <button class="glass-btn" style="flex:1;" onclick="stepFlashcard(-1)">&#x2190; &#x4e0a;&#x4e00;&#x9898;</button>
+        <button class="glass-btn primary" style="flex:1;" onclick="stepFlashcard(1)">&#x4e0b;&#x4e00;&#x9898; &#x2192;</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="app-data" type="application/json">{"mode": "pwa", "questions": [{"id": "single_01", "code": "\u5355\u9009 01", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u4e2d\u56fd\u793e\u4f1a\u5b66\u7684\u53d1\u7aef", "answer": "1891 \u5e74\uff0c\u5eb7\u6709\u4e3a\u201c\u7fa4\u5b66\u201d\u7684\u63d0\u51fa\u548c\u897f\u65b9\u793e\u4f1a\u5b66\u8457\u4f5c\u7684\u7ffb\u8bd1", "source": "\u793e\u4f1a\u5b66\u6982\u8bba.pdf  P7 \u7b2c 25 \u5f20 PPT", "details": ["\u5efa\u56fd\u524d\u5173\u952e\u8282\u70b9\uff1a\u2460 1891 \u5e74\uff1a\u5eb7\u6709\u4e3a\u201c\u7fa4\u5b66\u201d\u7684\u63d0\u51fa\u548c\u897f\u65b9\u793e\u4f1a\u5b66\u8457\u4f5c\u7684\u7ffb\u8bd1\uff08\u4e2d\u56fd\u793e\u4f1a\u5b66\u7684\u8087\u59cb\uff09\uff1b\u2461 20 \u4e16\u7eaa\u521d\uff1a\u90e8\u5206\u9ad8\u6821\u5f00\u8bbe\u793e\u4f1a\u5b66\u8bfe\u7a0b\uff1b\u2462 1923 \u5e74\uff1a\u4e0a\u6d77\u5927\u5b66\u6210\u7acb\u793e\u4f1a\u5b66\u7cfb\u3002", "\u5efa\u56fd\u540e\u5173\u952e\u8282\u70b9\uff1a1952 \u5e74\u5168\u56fd\u9ad8\u6821\u4e13\u4e1a\u8c03\u6574\u53d6\u6d88\u793e\u4f1a\u5b66\u7cfb\u548c\u8bfe\u7a0b\uff1b1979 \u5e74\u793e\u4f1a\u5b66\u5728\u4e2d\u56fd\u5f00\u59cb\u5168\u9762\u6062\u590d\u91cd\u5efa\u3002"], "trap": "\u5207\u52ff\u8bef\u7b54\u201c\u4e25\u590d\u300a\u7fa4\u5b66\u8084\u8a00\u300b\u201d\u6216\u201c1897 \u5e74\u201d\u3002\u53e6\u5916\u6ce8\u610f P3 S10 OCR \u4e2d\u201c\u300a\u7fa4\u5b66\u8084\u8a00\u300b1981\u201d\u662f\u539f PPT \u5370\u5237\u7b14\u8bef\uff08\u5b9e\u4e3a 1903 \u5e74\uff09\uff0c\u80cc\u8bf5\u65f6\u52ff\u6284\u201c1981\u201d\u3002", "slides": [{"src": "slides/slide_01.jpg", "media": "media/image1.jpg", "caption": "\u539f\u7248 PPT\uff1a\u793e\u4f1a\u5b66\u6982\u8bba.pdf P7 \u7b2c 25 \u5f20"}]}, {"id": "single_02", "code": "\u5355\u9009 02", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u793e\u4f1a\u5b66\u4e4b\u7236", "answer": "\u5965\u53e4\u65af\u7279\u00b7\u5b54\u5fb7\uff08Auguste Comte\uff0c\u6cd5\u56fd\u5b66\u8005\uff09", "source": "\u793e\u4f1a\u5b66\u6982\u8bba.pdf  P5 \u7b2c 18 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P6 \u7b2c 21 \u5f20 PPT", "details": ["\u6838\u5fc3\u8d21\u732e\uff1a\u6cd5\u56fd\u5b66\u8005\u5965\u53e4\u65af\u7279\u00b7\u5b54\u5fb7\u63d0\u51fa\u201c\u793e\u4f1a\u5b66\u201d\uff08sociologie\uff09\u4e00\u8bcd\uff0c\u5f00\u521b\u5b9e\u8bc1\u4e3b\u4e49\u4f20\u7edf\uff08\u63d0\u51fa\u201c\u4e09\u9636\u6bb5\u8bba\u201d\uff1a\u795e\u5b66\u9636\u6bb5\u2014\u5f62\u800c\u4e0a\u5b66\u9636\u6bb5\u2014\u5b9e\u8bc1\u9636\u6bb5\uff09\uff0c\u88ab\u79f0\u4e3a\u201c\u793e\u4f1a\u5b66\u4e4b\u7236\u201d\u3002", "\u6613\u6df7\u4eba\u7269\u533a\u5206\uff1a\u897f\u65b9\u793e\u4f1a\u5b66\u201c\u4e09\u9a7e\u9a6c\u8f66\u201d\u662f\u6d82\u5c14\u5e72\uff08\u8fea\u5c14\u51ef\u59c6\uff09\u3001\u9a6c\u514b\u601d\u3001\u97e6\u4f2f\uff08P10 S38 \u591a\u9009\u968f\u5802\u6d4b\uff09\uff0c\u4e0d\u662f\u5b54\u5fb7\u3002"], "trap": "\u96e8\u8bfe\u5802\u968f\u5802\u6d4b P6 S21 \u9898\u5e72\u5199\u201c1834 \u5e74\u793e\u4f1a\u5b66\u8bde\u751f\u201d\uff08\u5b9e\u4e3a 1838 \u5e74\uff09\uff0c\u4e0d\u5f71\u54cd\u7b54\u6848\u9009\u5965\u53e4\u65af\u7279\u00b7\u5b54\u5fb7\u3002", "slides": [{"src": "slides/slide_02.jpg", "media": "media/image2.jpg", "caption": "\u539f\u7248 PPT\uff1a\u793e\u4f1a\u5b66\u6982\u8bba.pdf P5 \u7b2c 18 \u5f20"}]}, {"id": "single_03", "code": "\u5355\u9009 03", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u4eba\u53e3\u7ed3\u6784\u8fdb\u5165\u4e2d\u5ea6\u8001\u5e74\u578b\u793e\u4f1a\u7684\u6807\u51c6\u3001\u6807\u5fd7", "answer": "65 \u5c81\u53ca\u4ee5\u4e0a\u4eba\u53e3\u5360\u6bd4\u8fbe\u5230 14%\uff08\u6216 60 \u5c81\u53ca\u4ee5\u4e0a\u5360\u6bd4\u8fbe\u5230 20%\uff09", "source": "\u7b2c\u4e00\u7ae0 \u793e\u4f1a\u7684\u57fa\u7840\u4e0e\u6761\u4ef6.pdf  P3 \u7b2c 9 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P13 \u7b2c 51 \u5f20 PPT \uff0b \u6559\u6750/\u56fd\u9645\u901a\u884c\u6807\u51c6\u8865\u5145", "details": ["PPT \u539f\u6587\u6240\u5217\u6807\u51c6\uff1a\u4eba\u53e3\u81ea\u7136\u6784\u6210\u2014\u2014\u6b63\u5e38\u6027\u522b\u6bd4 102\uff5e107\uff1b\u8fdb\u5165\u8001\u5e74\u578b\u793e\u4f1a\uff08\u8f7b\u5ea6\uff09\u6807\u5fd7\uff1a60 \u5c81\u53ca\u4ee5\u4e0a\u4eba\u53e3 \u226510%\uff0c65 \u5c81\u53ca\u4ee5\u4e0a\u4eba\u53e3 \u22657%\u3002", "\u4e09\u6863\u5b8c\u6574\u5206\u7ea7\uff08\u6559\u6750\u4e0e\u56fd\u9645\u901a\u884c\u6807\u51c6\uff09\uff1a\u2460 \u8f7b\u5ea6\u8001\u9f84\u5316\uff08\u8fdb\u5165\u8001\u5e74\u578b\uff09\uff1a65 \u5c81+ \u22657% \u6216 60 \u5c81+ \u226510%\uff1b\u2461 \u4e2d\u5ea6\u8001\u9f84\u5316\uff08\u4e2d\u5ea6\u8001\u5e74\u578b\uff09\uff1a65 \u5c81+ \u226514% \u6216 60 \u5c81+ \u226520%\uff1b\u2462 \u91cd\u5ea6\u8001\u9f84\u5316\uff1a65 \u5c81+ \u226520%\uff08\u6216 21%\uff09\u6216 60 \u5c81+ \u226530%\u3002"], "trap": "\u672c\u4efd PPT \u9875\u9762\u672a\u5355\u5217\u201c\u4e2d\u5ea6\u201d\u4e8c\u5b57\uff0c\u4ec5\u5370\u7ea2\u5b57\u201c60\u5c81\u226510%\u300165\u5c81\u22657%\u201d\uff08\u8fdb\u5165\u8001\u5e74\u578b\uff09\u3002\u5ba1\u9898\u52a1\u5fc5\u770b\u6e05\u9898\u5e72\u95ee\u7684\u662f\u201c\u8fdb\u5165\u8001\u5e74\u578b\u201d\uff08\u9009 7% / 10%\uff09\u8fd8\u662f\u201c\u4e2d\u5ea6\u8001\u5e74\u578b\u201d\uff08\u9009 14% / 20%\uff09\uff01", "slides": [{"src": "slides/slide_03.jpg", "media": "media/image3.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e00\u7ae0 \u793e\u4f1a\u7684\u57fa\u7840\u4e0e\u6761\u4ef6.pdf P3 \u7b2c 9 \u5f20"}]}, {"id": "single_04", "code": "\u5355\u9009 04", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u793e\u4f1a\u4ea4\u5f80\u4e2d\u6700\u5b9e\u8d28\u6027\u4f5c\u7528\u7684\u65b9\u5f0f", "answer": "\u610f\u4e49\u8868\u8fbe", "source": "\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u793e\u4f1a.pdf  P5 \u7b2c 17 \u5f20 PPT\uff08\u540c\u7ae0\u300a\u4e2a\u4eba\u4e0e\u793e\u4f1a\u300bP5 S17\uff09", "details": ["PPT \u5217\u4e3e\u7684 5 \u79cd\u793e\u4f1a\u4ea4\u5f80\u65b9\u5f0f\uff1a\u2460 \u8bed\u8a00\u5a92\u4ecb\uff08\u54c8\u8d1d\u9a6c\u65af\u5206\u7c7b\uff1a\u8ba4\u8bc6\u5f0f\u3001\u8868\u8fbe\u5f0f\u3001\u76f8\u4e92\u4f5c\u7528\u5f0f\uff09\uff1b\u2461 \u7b26\u53f7\u7cfb\u7edf\uff08\u8eab\u59ff\u3001\u52a8\u4f5c\u3001\u6570\u7801\u3001\u8272\u5f69\u3001\u56fe\u50cf\uff09\uff1b\u2462 \u610f\u4e49\u8868\u8fbe\uff08PPT \u7ea2\u5b57\u6807\u201c\u6700\u4e3a\u5b9e\u8d28\u6027\u4f5c\u7528\u201d\uff09\uff1b\u2463 \u60c5\u666f\u89e3\u91ca\uff08\u60c5\u5883\u4e0e\u884c\u52a8\u610f\u4e49\uff09\uff1b\u2464 \u7f51\u7edc\u6570\u5b57\u5316\u6280\u672f\uff08\u4e92\u8054\u7f51\u65f6\u4ee3\u7684\u53d8\u9769\uff09\u3002"], "trap": "\u4e0d\u8981\u8bef\u9009\u201c\u8bed\u8a00\u5a92\u4ecb\u201d\u6216\u201c\u7b26\u53f7\u7cfb\u7edf\u201d\u2014\u2014\u5b83\u4eec\u53ea\u662f\u8f7d\u4f53/\u5a92\u4ecb\uff0c\u552f\u6709\u201c\u610f\u4e49\u8868\u8fbe\u201d\u88ab\u8001\u5e08\u7528\u7ea2\u5b57\u660e\u786e\u6807\u6ce8\u4e3a\u201c\u6700\u4e3a\u5b9e\u8d28\u6027\u4f5c\u7528\u201d\u3002", "slides": [{"src": "slides/slide_04.jpg", "media": "media/image4.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf P5 \u7b2c 17 \u5f20"}]}, {"id": "single_05", "code": "\u5355\u9009 05", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u793e\u4f1a\u4ea4\u5f80\u7684\u57fa\u7840", "answer": "\u751f\u4ea7\u6d3b\u52a8\uff08\u7269\u8d28\u8d44\u6599\u751f\u4ea7\u6d3b\u52a8\uff09", "source": "\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf  P4 \u7b2c 14\u201315 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P10 \u7b2c 37 \u5f20 PPT", "details": ["\u4e00\u7ec4\u6781\u6613\u6df7\u6dc6\u7684\u6210\u5bf9\u6982\u5ff5\uff1a\u2460 \u793e\u4f1a\u4ea4\u5f80\u7684\u57fa\u7840 \uff1d \u751f\u4ea7\u6d3b\u52a8\uff08\u7269\u8d28\u8d44\u6599\u751f\u4ea7\u6d3b\u52a8\uff09\uff1b\u2461 \u793e\u4f1a\u4ea4\u5f80\u7684\u6e90\u5934 \uff1d \u4eba\u7684\u9700\u8981\uff08P10 S37 \u968f\u5802\u6d4b\u539f\u9898\uff09\uff1b\u2462 \u793e\u4f1a\u4ea4\u5f80\u7684\u57fa\u672c\u6761\u4ef6\u548c\u5185\u5bb9 \uff1d \u4fe1\u606f\u6c9f\u901a\u3002"], "trap": "\u9898\u76ee\u95ee\u201c\u57fa\u7840\u201d\u9009\u751f\u4ea7\u6d3b\u52a8\uff0c\u95ee\u201c\u6e90\u5934\u201d\u9009\u4eba\u7684\u9700\u8981\uff0c\u4e24\u8005\u5728\u6559\u6750\u3001PPT \u4e0e\u968f\u5802\u6d4b\u4e2d\u4e25\u683c\u533a\u5206\uff0c\u5207\u52ff\u7b54\u53cd\u3002", "slides": [{"src": "slides/slide_05.jpg", "media": "media/image5.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf P4 \u7b2c 14 \u5f20"}, {"src": "slides/slide_06.jpg", "media": "media/image6.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf P4 \u7b2c 15 \u5f20"}]}, {"id": "single_06", "code": "\u5355\u9009 06", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u793e\u4f1a\u7fa4\u4f53\u7684\u5206\u7c7b", "answer": "\u6309 7 \u5927\u6807\u51c6\u5206\u7c7b\uff08\u91cd\u70b9\u638c\u63e1\uff1a\u6240\u5c5e/\u53c2\u7167\u3001\u5148\u8d4b/\u81ea\u81f4\u3001\u8840\u7f18/\u5730\u7f18/\u4e1a\u7f18\u3001\u521d\u7ea7/\u6b21\u7ea7\uff09", "source": "\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4f1a\u7fa4\u4f53.pdf  P6 \u7b2c 22 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P13 S51\u3001S52", "details": ["PPT \u5217\u51fa\u7684 7 \u4e2a\u5206\u7c7b\u7ef4\u5ea6\uff1a\u2460 \u4eb2\u5bc6\u7a0b\u5ea6\uff08\u521d\u7ea7\u7fa4\u4f53 vs \u6b21\u7ea7\u7fa4\u4f53\uff09\uff1b\u2461 \u6b63\u89c4\u5316\u7a0b\u5ea6\uff08\u6b63\u5f0f\u7fa4\u4f53 vs \u975e\u6b63\u5f0f\u7fa4\u4f53\uff09\uff1b\u2462 \u5fc3\u7406\u5f52\u5c5e\uff08\u5185\u7fa4\u4f53/\u6211\u7fa4 vs \u5916\u7fa4\u4f53/\u4ed6\u7fa4\uff09\uff1b\u2463 \u8eab\u4efd\u5f52\u5c5e\uff08\u6240\u5c5e\u7fa4\u4f53 vs \u53c2\u7167\u7fa4\u4f53\uff3b\u542b\u5411\u5f80\u7fa4\u4f53\u3001\u56de\u907f\u7fa4\u4f53\uff3d\uff09\uff1b\u2464 \u8d44\u683c\u83b7\u5f97\u65b9\u5f0f\uff08\u5148\u8d4b\u7fa4\u4f53\uff3b\u6027\u522b/\u65cf\u7fa4/\u5e74\u9f84\uff3dvs \u81ea\u81f4\u7fa4\u4f53\uff3b\u515a\u56e2/\u804c\u4e1a/\u793e\u56e2\uff3d\uff09\uff1b\u2465 \u53d1\u751f\u7f18\u7531\uff08\u8840\u7f18\u7fa4\u4f53\uff3b\u5bb6\u5ead/\u5bb6\u65cf/\u6c0f\u65cf/\u6c11\u65cf\uff3d\u3001\u5730\u7f18\u7fa4\u4f53\u3001\u4e1a\u7f18\u7fa4\u4f53\uff09\uff1b\u2466 \u7ef4\u7cfb\u529b\u91cf\uff08\u5229\u76ca\u7fa4\u4f53 vs \u4fe1\u4ef0\u7fa4\u4f53\uff09\u3002"], "trap": "\u968f\u5802\u6d4b\u8003\u8fc7\uff1a\u201c\u5c5e\u4e8e\u81ea\u81f4\u7fa4\u4f53\u7684\u662f\uff1f\u201d\u2192 \u515a\u56e2\u7fa4\u4f53\uff1b\u201c\u5e38\u89c1\u7684\u8840\u7f18\u7fa4\u4f53\u6709\uff1f\u201d\u2192 \u5bb6\u5ead\u3001\u6c11\u65cf\u3001\u6c0f\u65cf\u3001\u5bb6\u65cf\u3002\u6ce8\u610f\u201c\u6c11\u65cf\u201d\u5728\u672c\u8bfe\u968f\u5802\u6d4b\u91cc\u4e5f\u7b97\u8840\u7f18\u7fa4\u4f53\uff08\u4f20\u7edf\u89c6\u89d2\uff09\u3002", "slides": [{"src": "slides/slide_07.jpg", "media": "media/image7.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4f1a\u7fa4\u4f53.pdf P6 \u7b2c 22 \u5f20"}]}, {"id": "single_07", "code": "\u5355\u9009 07", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u793e\u4f1a\u7f51\u7edc\u5206\u6790\u4e3b\u8981\u7406\u8bba", "answer": "\u4e09\u5927\u7406\u8bba\uff1a\u5d4c\u5165\u7406\u8bba\u4e0e\u5f31\u5173\u7cfb\u4f18\u52bf\u7406\u8bba\uff08\u683c\u5170\u8bfa\u7ef4\u7279\uff09\u3001\u793e\u4f1a\u8d44\u6e90\u7406\u8bba\uff08\u6797\u5357\uff09\u3001\u7ed3\u6784\u6d1e\u7406\u8bba\uff08\u4f2f\u7279\uff09", "source": "\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf  P3 \u7b2c 12 \u5f20 PPT", "details": ["\u683c\u5170\u8bfa\u7ef4\u7279\uff1a\u5d4c\u5165\u7406\u8bba\uff08\u7ecf\u6d4e\u884c\u52a8\u5d4c\u5165\u4e8e\u793e\u4f1a\u5173\u7cfb\u7f51\u7edc\u4e4b\u4e2d\uff09\uff1b\u5f31\u5173\u7cfb\u4f18\u52bf\u7406\u8bba\uff08\u5f31\u5173\u7cfb\u5728\u8de8\u5708\u5b50\u4f20\u9012\u65b0\u4fe1\u606f\u5982\u6c42\u804c\u4e0a\u6bd4\u5f3a\u5173\u7cfb\u66f4\u5177\u4f18\u52bf\uff09\u3002", "\u6797\u5357\uff1a\u793e\u4f1a\u8d44\u6e90\u7406\u8bba\uff08\u793e\u4f1a\u8d44\u672c\u8574\u85cf\u5728\u793e\u4f1a\u5173\u7cfb\u7f51\u7edc\u4e2d\uff0c\u53ef\u901a\u8fc7\u5173\u7cfb\u5de5\u5177\u6027\u52a8\u5458\u83b7\u5f97\u8d44\u6e90\uff09\u3002", "\u7f57\u7eb3\u5fb7\u00b7\u4f2f\u7279\uff1a\u7ed3\u6784\u6d1e\u7406\u8bba\uff08\u5360\u636e\u7f51\u7edc\u4e2d\u4ecb\u201c\u6d1e\u201d\u4f4d\u7f6e\u7684\u8282\u70b9\u83b7\u5f97\u201c\u4fe1\u606f\u5229\u76ca\u201d\u548c\u201c\u63a7\u5236\u5229\u76ca\u201d\uff09\u3002"], "trap": "\u82e5\u5355\u9009\u95ee\u4eba\u540d\u2014\u7406\u8bba\u5bf9\u5e94\uff0c\u7262\u8bb0\uff1a\u683c\u5170\u8bfa\u7ef4\u7279\uff1d\u5d4c\u5165/\u5f31\u5173\u7cfb\uff1b\u6797\u5357\uff1d\u793e\u4f1a\u8d44\u6e90\uff1b\u4f2f\u7279\uff1d\u7ed3\u6784\u6d1e\u3002\u4e0d\u8981\u628a\u79d1\u5c14\u66fc\u3001\u5e03\u8fea\u5384\u7684\u201c\u793e\u4f1a\u8d44\u672c\u201d\u8ddf\u6797\u5357\u201c\u793e\u4f1a\u8d44\u6e90\u7406\u8bba\u201d\u6df7\u4e3a\u4e00\u8c08\u3002", "slides": [{"src": "slides/slide_08.jpg", "media": "media/image8.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf P3 \u7b2c 12 \u5f20"}]}, {"id": "single_08", "code": "\u5355\u9009 08", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u4e3b\u8981\u6280\u80fd\u4e3a\u57fa\u7840\u7684\u7ec4\u7ec7\u5f62\u5f0f", "answer": "\u804c\u80fd\u578b\u7ec4\u7ec7", "source": "\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf  P6 \u7b2c 21 \u5f20 PPT", "details": ["PPT \u539f\u53e5\u76f4\u5f15\uff1a\u804c\u80fd\u578b\u2014\u2014\u201c\u4ee5\u7ec4\u7ec7\u6210\u5458\u4e3b\u8981\u6280\u80fd\u4e3a\u57fa\u7840\u201d\u5212\u5206\u90e8\u95e8\uff08\u4f8b\u5982\u6309\u7814\u53d1\u3001\u751f\u4ea7\u3001\u8d22\u52a1\u3001\u8425\u9500\u8bbe\u804c\u80fd\u90e8\u95e8\uff09\u3002"], "trap": "\u9898\u5e72\u51fa\u73b0\u201c\u4ee5\u7ec4\u7ec7\u6210\u5458\u4e3b\u8981\u6280\u80fd\u4e3a\u57fa\u7840\u201d\u5c31\u662f\u76f4\u63a5\u5bf9\u5e94\u201c\u804c\u80fd\u578b\u7ec4\u7ec7\u201d\uff0c\u4e0d\u8981\u4e0e\u201c\u76f4\u7ebf-\u804c\u80fd\u578b\u201d\u6216\u201c\u77e9\u9635\u578b\u201d\u6df7\u6dc6\u3002", "slides": [{"src": "slides/slide_09.jpg", "media": "media/image9.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf P6 \u7b2c 21 \u5f20"}]}, {"id": "single_09", "code": "\u5355\u9009 09", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u5e38\u89c1\u7ec4\u7ec7\u5f62\u5f0f", "answer": "PPT \u5171\u5217\u51fa 6 \u7c7b\u7ec4\u7ec7\u7ed3\u6784\u5f62\u5f0f\uff1a\u76f4\u7ebf\u578b\u3001\u804c\u80fd\u578b\u3001\u76f4\u7ebf-\u804c\u80fd\u578b\u3001\u4e8b\u4e1a\u90e8\u578b\u3001\u77e9\u9635\u578b\u3001\u7f51\u7edc\u578b\uff08\u8003\u6700\u53e4\u8001\u6700\u7b80\u5355\u9009\u76f4\u7ebf\u578b\uff1b\u8003\u4ea4\u53c9\u7ba1\u7406\u9009\u77e9\u9635\u578b\uff09", "source": "\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf  P6 \u7b2c 21 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P14 \u7b2c 54 \u5f20 PPT", "details": ["\u76f4\u7ebf\u578b\uff1a\u6700\u53e4\u8001\u3001\u6700\u7b80\u5355\u7684\u7ec4\u7ec7\u5f62\u5f0f\uff0c\u804c\u4f4d\u5b8c\u5168\u6309\u7167\u5782\u76f4\u7cfb\u7edf\u6392\u5217\u3002", "\u804c\u80fd\u578b\uff1a\u4ee5\u7ec4\u7ec7\u6210\u5458\u4e3b\u8981\u6280\u80fd\u4e3a\u57fa\u7840\u3002", "\u76f4\u7ebf-\u804c\u80fd\u578b\uff1a\u7ed3\u5408\u7edf\u4e00\u9886\u5bfc\u4e0e\u4e13\u4e1a\u6280\u672f\u53d1\u6325\u3002", "\u4e8b\u4e1a\u90e8\u578b\uff1a\u73b0\u4ee3\u5927\u578b\u4f01\u4e1a\u901a\u5e38\u91c7\u7528\uff0c\u4ece\u4e8b\u4e0d\u540c\u4e8b\u4e1a\u7684\u4e8c\u7ea7\u7ec4\u7ec7\uff08\u72ec\u7acb\u6838\u7b97\uff09\u3002", "\u77e9\u9635\u578b\uff1a\u804c\u80fd\u90e8\u95e8\u4e0e\u9879\u76ee\u5c0f\u7ec4\u4ea4\u53c9\u7ba1\u7406\uff0c\u9002\u7528\u4e8e\u73b0\u4ee3\u5927\u578b\u4f01\u4e1a\u3002", "\u7f51\u7edc\u578b\uff1a\u4ee5\u5e02\u573a\u4e3a\u57fa\u7840\u7684\u7075\u6d3b\u7ec4\u7ec7\u5f62\u5f0f\uff0c\u5f3a\u8c03\u5916\u5305\u534f\u4f5c\u3002"], "trap": "\u968f\u5802\u6d4b P14 S54 \u6545\u610f\u628a\u201c\u5728\u540c\u4e00\u90e8\u95e8\u5185\u8fdb\u884c\u804c\u80fd\u4ea4\u53c9\u7ba1\u7406\u201d\u6263\u5230\u201c\u4e8b\u4e1a\u90e8\u578b\u201d\u5934\u4e0a\uff08\u9519\u8bef\uff01\u90a3\u662f\u77e9\u9635\u578b\uff09\uff0c\u52a1\u5fc5\u8bb0\u6e05\u4e00\u5bf9\u4e00\u7279\u5f81\u3002", "slides": [{"src": "slides/slide_09.jpg", "media": "media/image9.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf P6 \u7b2c 21 \u5f20"}]}, {"id": "single_10", "code": "\u5355\u9009 10", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u6211\u56fd\u65b0\u793e\u4f1a\u9636\u5c42", "answer": "\u56db\u5927\u7fa4\u4f53\uff1a\u79c1\u8425\u4f01\u4e1a\u548c\u5916\u8d44\u4f01\u4e1a\u7684\u7ba1\u7406\u4eba\u5458\u548c\u6280\u672f\u4eba\u5458\u3001\u793e\u4f1a\u7ec4\u7ec7\u4ece\u4e1a\u4eba\u5458\u3001\u81ea\u7531\u804c\u4e1a\u4eba\u5458\u3001\u65b0\u5a92\u4f53\u4ece\u4e1a\u4eba\u5458", "source": "\u7b2c\u516d\u7ae0 \u9636\u7ea7\u3001\u9636\u5c42\u4e0e \u793e\u4f1a\u6d41\u52a8.pdf  P4 \u7b2c 16 \u5f20 PPT\uff08\u589e\u8865\u7248 P5 S17\uff09", "details": ["PPT \u539f\u6587\u56db\u7c7b\u7fa4\u4f53\uff08\u84dd\u8272\u4e0b\u5212\u7ebf\u91cd\u70b9\uff09\uff1a\u2460 \u79c1\u8425\u4f01\u4e1a\u548c\u5916\u8d44\u4f01\u4e1a\u7684\u7ba1\u7406\u4eba\u5458\u548c\u6280\u672f\u4eba\u5458\uff1b\u2461 \u793e\u4f1a\u7ec4\u7ec7\u4ece\u4e1a\u4eba\u5458\uff1b\u2462 \u81ea\u7531\u804c\u4e1a\u4eba\u5458\uff1b\u2463 \u65b0\u5a92\u4f53\u4ece\u4e1a\u4eba\u5458\u3002", "\u4e09\u5927\u7279\u5f81\uff1a\u8f83\u5f3a\u7684\u7ecf\u6d4e\u6d3b\u52a8\u80fd\u529b\uff1b\u6536\u5165\u76f8\u5bf9\u8f83\u9ad8\uff0c\u4e3b\u89c2\u793e\u4f1a\u5730\u4f4d\u8bc4\u4ef7\u4e5f\u8f83\u9ad8\uff1b\u594b\u6597\u8fdb\u53d6\u7cbe\u795e\u975e\u5e38\u5f3a\u3002"], "trap": "\u6ce8\u610f\u4e0d\u662f\u201c\u4e2a\u4f53\u5de5\u5546\u6237\u201d\u6216\u201c\u79c1\u8425\u4f01\u4e1a\u4e3b\u201d\u5355\u5217\uff0c\u800c\u662f\u6309\u7edf\u6218\u53e3\u5f84\u5f52\u5165\u8fd9\u56db\u5927\u7c7b\uff1b\u5355\u9009\u9898\u82e5\u95ee\u201c\u4e0d\u5c5e\u4e8e\u65b0\u793e\u4f1a\u9636\u5c42\u7684\u662f\u201d\uff0c\u6392\u9664\u56fd\u6709\u4f01\u4e1a\u804c\u5de5\u3001\u515a\u653f\u673a\u5173\u5e72\u90e8\u3001\u4f20\u7edf\u519c\u6c11\u7b49\u3002", "slides": [{"src": "slides/slide_10.jpg", "media": "media/image10.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516d\u7ae0 \u9636\u7ea7\u3001\u9636\u5c42\u4e0e \u793e\u4f1a\u6d41\u52a8.pdf P4 \u7b2c 16 \u5f20"}]}, {"id": "single_11", "code": "\u5355\u9009 11", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u6700\u6709\u610f\u4e49\u7684\u5236\u5ea6\u9009\u62e9\u65b9\u5f0f", "answer": "\u5236\u5ea6\u521b\u65b0\uff08\u96be\u5ea6\u6700\u5927\u3001\u6700\u6709\u610f\u4e49\u7684\u5236\u5ea6\u9009\u62e9\u65b9\u5f0f\uff09", "source": "\u7b2c\u4e94\u7ae0 \u793e\u4f1a  \u5236\u5ea6.pdf  P9 \u7b2c 34 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P11 \u7b2c 44 \u5f20 PPT", "details": ["\u4e09\u79cd\u6709\u6548\u5236\u5ea6\u9009\u62e9\u65b9\u5f0f\u5bf9\u6bd4\uff08PPT \u7ea2\u5b57\u4e0b\u5212\u7ebf\u91cd\u70b9\uff09\uff1a\u2460 \u5236\u5ea6\u6a21\u4eff\u2014\u2014\u6bd4\u8f83\u5e38\u89c1\u7684\u5236\u5ea6\u9009\u62e9\u65b9\u5f0f\uff08\u5bf9\u65e2\u6709\u6210\u6548\u6a21\u5f0f\u7684\u79fb\u690d\uff09\uff1b\u2461 \u5236\u5ea6\u5b66\u4e60\u2014\u2014\u6bd4\u8f83\u6709\u6548\u7684\u5236\u5ea6\u9009\u62e9\u65b9\u5f0f\uff08\u628a\u63e1\u5148\u8fdb\u5236\u5ea6\u672c\u8d28\u57fa\u7840\u4e0a\u7684\u501f\u9274\uff09\uff1b\u2462 \u5236\u5ea6\u521b\u65b0\u2014\u2014\u96be\u5ea6\u6700\u5927\u3001\u6700\u6709\u610f\u4e49\u7684\u5236\u5ea6\u9009\u62e9\u65b9\u5f0f\uff08\u9488\u5bf9\u73b0\u5b9e\u95ee\u9898\uff0c\u63a2\u7d22\u6027\u3001\u521b\u9020\u6027\u7684\u5236\u5ea6\u9009\u62e9\uff09\u3002"], "trap": "\u968f\u5802\u6d4b P11 S44 \u591a\u9009\u9898\u201c\u6709\u6548\u65b9\u5f0f\u5305\u62ec\uff1a\u590d\u5236 / \u6a21\u4eff / \u5b66\u4e60 / \u521b\u65b0\u201d\u2192 \u6392\u9664\u201c\u590d\u5236\u201d\uff0c\u9009\u6a21\u4eff\u3001\u5b66\u4e60\u3001\u521b\u65b0\uff01\u5355\u9009\u95ee\u201c\u6700\u5e38\u89c1\u201d\uff1d\u6a21\u4eff\uff0c\u201c\u6700\u6709\u6548\u201d\uff1d\u5b66\u4e60\uff0c\u201c\u6700\u6709\u610f\u4e49/\u96be\u5ea6\u6700\u5927\u201d\uff1d\u521b\u65b0\u3002", "slides": [{"src": "slides/slide_11.jpg", "media": "media/image11.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e94\u7ae0 \u793e\u4f1a  \u5236\u5ea6.pdf P9 \u7b2c 34 \u5f20"}]}, {"id": "single_12", "code": "\u5355\u9009 12", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u6700\u6838\u5fc3\u5f71\u54cd\u793e\u4f1a\u5730\u4f4d\u4e0a\u5347\u4e0b\u964d\u7684\u56e0\u7d20", "answer": "\u7ecf\u6d4e\u56e0\u7d20\uff08PPT \u7ea2\u5b57\u6807\u201c\u6700\u6838\u5fc3\u56e0\u7d20\u201d\uff09", "source": "\u7b2c\u516d\u7ae0 \u9636\u7ea7\u3001\u9636\u5c42\u4e0e \u793e\u4f1a\u6d41\u52a8.pdf  P8 \u7b2c 31 \u5f20 PPT\uff08\u589e\u8865\u7248 P9 S33\uff09", "details": ["\u56db\u5927\u5f71\u54cd\u56e0\u7d20\u5b9a\u4f4d\uff1a\u2460 \u7ecf\u6d4e\u56e0\u7d20\u2014\u2014\u6700\u6838\u5fc3\u56e0\u7d20\uff1b\u2461 \u653f\u6cbb\u56e0\u7d20\u2014\u2014\u76f4\u63a5\u5f71\u54cd\u56e0\u7d20\uff1b\u2462 \u6587\u5316\u56e0\u7d20\uff08\u6559\u80b2\u7b49\uff09\u2014\u2014\u6f5c\u5728\u5f71\u54cd\u56e0\u7d20\uff1b\u2463 \u793e\u4f1a\u5173\u7cfb\u7f51\u7edc\uff08\u793e\u4f1a\u56e0\u7d20\uff09\u2014\u2014\u652f\u6301\u56e0\u7d20\u3002"], "trap": "\u5207\u52ff\u4e0e\u968f\u5802\u6d4b P10 S40 \u6848\u4f8b\u9898\u6df7\u6dc6\uff01\u90a3\u4e2a\u6848\u4f8b\u9898\u95ee\u201c\u6821\u53cb\u63a8\u8350\u83b7\u5f97\u9ad8\u804c\u201d\u5c5e\u4e8e\u54ea\u79cd\u56e0\u7d20 \u2192 \u9009\u201c\u793e\u4f1a\u56e0\u7d20\u201d\uff08\u5173\u7cfb\u7f51\u7edc\uff09\uff1b\u4f46\u82e5\u95ee\u201c\u6700\u6838\u5fc3\u56e0\u7d20\u201d\u4e00\u5b9a\u9009\u201c\u7ecf\u6d4e\u56e0\u7d20\u201d\u3002", "slides": [{"src": "slides/slide_12.jpg", "media": "media/image12.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516d\u7ae0 \u9636\u7ea7\u3001\u9636\u5c42\u4e0e \u793e\u4f1a\u6d41\u52a8.pdf P8 \u7b2c 31 \u5f20"}]}, {"id": "single_13", "code": "\u5355\u9009 13", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u534f\u8c03\u9636\u7ea7\u9636\u5c42\u7ed3\u6784\u6218\u7565\u8c03\u6574\u7684\u4e3b\u8981\u65b9\u9762", "answer": "5 \u4e2a\u65b9\u9762\uff1a\u4ea7\u4e1a\u7ed3\u6784\u3001\u804c\u4e1a\u7ed3\u6784\u3001\u57ce\u4e61\u7ed3\u6784\u3001\u6559\u80b2\u7ed3\u6784\u3001\u6536\u5165\u5206\u914d", "source": "\u7b2c\u516d\u7ae0 \u9636\u7ea7\u3001\u9636\u5c42\u4e0e \u793e\u4f1a\u6d41\u52a8.pdf  P5 \u7b2c 18 \u5f20 PPT\uff08\u589e\u8865\u7248 P5 S19\uff09", "details": ["\u542b\u4e49\uff1a\u968f\u7740\u4e2d\u56fd\u73b0\u4ee3\u5316\u8fdb\u7a0b\u53d1\u5c55\uff0c\u793e\u4f1a\u7ed3\u6784\u66f4\u4e3a\u4f18\u5316\uff0c\u5404\u9636\u7ea7\u3001\u9636\u5c42\u5730\u4f4d\u5dee\u8ddd\u7f29\u5c0f\uff0c\u793e\u4f1a\u4e2d\u95f4\u5c42\u6269\u5927\uff0c\u5404\u9636\u7ea7\u3001\u9636\u5c42\u66f4\u8d8b\u5411\u4e8e\u5171\u540c\u5bcc\u88d5\u7684\u72b6\u6001\u3002", "5 \u5927\u4e3b\u8981\u8c03\u6574\u65b9\u9762\uff1a\u4ea7\u4e1a\u7ed3\u6784\uff08\u6ce8\uff1a\u539f PPT \u5370\u4f5c\u201c\u4ea7\u4e1a\u673a\u6784\u201d\uff0c\u7cfb\u7b14\u8bef\uff09\u3001\u804c\u4e1a\u7ed3\u6784\u3001\u57ce\u4e61\u7ed3\u6784\u3001\u6559\u80b2\u7ed3\u6784\u3001\u6536\u5165\u5206\u914d\u3002", "\u5ef6\u4f38\uff08\u6269\u5927\u4e2d\u7b49\u6536\u5165\u7fa4\u4f53 6 \u63aa\u65bd\uff0cP6 S23\uff09\uff1a\u575a\u6301\u9ad8\u8d28\u91cf\u53d1\u5c55\u3001\u5b8c\u5584\u6536\u5165\u5206\u914d\u5236\u5ea6\u3001\u5f3a\u5316\u4eba\u529b\u8d44\u672c\u3001\u53d1\u6325\u597d\u4f01\u4e1a\u5bb6\u4f5c\u7528\u3001\u52a0\u5f3a\u4ea7\u6743\u4fdd\u62a4\u3001\u5f18\u626c\u52e4\u52b3\u81f4\u5bcc\u7cbe\u795e\uff08\u968f\u5802\u6d4b\u8bbe\u201c\u9650\u5236\u4f01\u4e1a\u5bb6\u8d22\u5bcc\u79ef\u7d2f\u201d\u4e3a\u9519\u8bef\u9879\uff09\u3002"], "trap": "\u5355\u9009\u9898\u5e38\u628a\u8fd9 5 \u4e2a\u7ed3\u6784\u4e2d\u7684 1 \u4e2a\u66ff\u6362\u4e3a\u65e0\u5173\u9879\uff08\u5982\u201c\u5b97\u6559\u7ed3\u6784\u201d\u201c\u6d88\u8d39\u7ed3\u6784\u201d\uff09\uff0c\u8bb0\u7262\u53e3\u8bc0\uff1a\u201c\u4ea7\u3001\u804c\u3001\u57ce\u3001\u6559\u3001\u6536\u201d\u3002", "slides": [{"src": "slides/slide_13.jpg", "media": "media/image13.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516d\u7ae0 \u9636\u7ea7\u3001\u9636\u5c42\u4e0e \u793e\u4f1a\u6d41\u52a8.pdf P5 \u7b2c 18 \u5f20"}]}, {"id": "single_14", "code": "\u5355\u9009 14", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u52a0\u5f3a\u57ce\u5e02\u793e\u533a\u5efa\u8bbe\u7684\u9014\u5f84", "answer": "4 \u5927\u9014\u5f84\uff1a\u52a0\u5f3a\u4e13\u4e1a\u5de5\u4f5c\u8005\u961f\u4f0d\u5efa\u8bbe\u3001\u591a\u6e20\u9053\u7b79\u96c6\u5efa\u8bbe\u8d44\u91d1\u3001\u5145\u5206\u53d1\u6325\u793e\u533a\u81ea\u6cbb\u529f\u80fd\uff08\u53bb\u884c\u653f\u5316\uff09\u3001\u521b\u65b0\u673a\u5236\u505a\u597d\u603b\u4f53\u89c4\u5212\uff08\u4e94\u793e\u8054\u52a8\uff09", "source": "\u7b2c\u4e03\u7ae0 \u793e\u533a\u4e0e\u57ce\u9547\u5316.pdf  P8 \u7b2c 32 \u5f20 PPT", "details": ["PPT 4 \u6761\u9014\u5f84\u8be6\u60c5\uff1a\u2460 \u52a0\u5f3a\u57ce\u5e02\u793e\u533a\u4e13\u4e1a\u5de5\u4f5c\u8005\u961f\u4f0d\u5efa\u8bbe\uff08\u4e13\u4e1a\u793e\u4f1a\u5de5\u4f5c\u8005\u4e3a\u4e3b\u529b\u519b\u3001\u5fd7\u613f\u8005\u670d\u52a1\u4e3a\u8f85\u52a9\uff09\uff1b\u2461 \u591a\u6e20\u9053\u7b79\u96c6\u793e\u533a\u5efa\u8bbe\u8d44\u91d1\uff08\u793e\u533a\u5efa\u8bbe\u987a\u5229\u5f00\u5c55\u7684\u4fdd\u8bc1\uff1a\u653f\u5e9c\uff0b\u793e\u4f1a\uff09\uff1b\u2462 \u5145\u5206\u53d1\u6325\u793e\u533a\u7684\u81ea\u6cbb\u529f\u80fd\uff08\u201c\u53bb\u884c\u653f\u5316\u201d\uff0c\u5b8c\u5584\u5c45\u6c11\u53c2\u4e0e\u673a\u5236\uff09\uff1b\u2463 \u521b\u65b0\u673a\u5236\uff0c\u505a\u597d\u793e\u533a\u5efa\u8bbe\u7684\u603b\u4f53\u89c4\u5212\uff08\u591a\u5143\u6a21\u5f0f\u3001\u56e0\u5730\u5236\u5b9c\u3001\u53d1\u6398\u4f18\u52bf\uff0c\u5982\u201c\u4e94\u793e\u8054\u52a8\u201d\uff09\u3002", "\u533a\u5206\u201c\u57fa\u672c\u5185\u5bb9\u201d\uff08P8 S31\uff09\uff1a\u57fa\u672c\u5185\u5bb9 5 \u9879\u662f\uff1a\u533b\u7597\u536b\u751f\u3001\u7f8e\u5316\u73af\u5883\u3001\u62d3\u5c55\u670d\u52a1\u3001\u7e41\u8363\u6587\u5316\u3001\u52a0\u5f3a\u6cbb\u5b89\uff08\u201c\u4e00\u533a\u4e00\u8b66\u201d\uff09\u3002"], "trap": "\u5343\u4e07\u522b\u628a\u201c\u57fa\u672c\u5185\u5bb9\u201d\uff08\u533b\u7597/\u73af\u5883/\u670d\u52a1/\u6587\u5316/\u6cbb\u5b89\uff09\u548c\u201c\u5efa\u8bbe\u9014\u5f84\u201d\uff08\u961f\u4f0d/\u8d44\u91d1/\u81ea\u6cbb/\u89c4\u5212\uff09\u6df7\u5728\u4e00\u8d77\uff01", "slides": [{"src": "slides/slide_14.jpg", "media": "media/image14.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e03\u7ae0 \u793e\u533a\u4e0e\u57ce\u9547\u5316.pdf P8 \u7b2c 32 \u5f20"}]}, {"id": "single_15", "code": "\u5355\u9009 15", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u793e\u4f1a\u6d41\u52a8\u7684\u7c7b\u578b", "answer": "\u6309 5 \u7ef4\u5ea6\u5212\u5206\uff1a\u89c4\u6a21\uff08\u4e2a\u4eba/\u7fa4\u4f53\uff09\u3001\u4ee3\u9645\uff08\u4ee3\u9645/\u4ee3\u5185\uff09\u3001\u65b9\u5411\uff08\u5782\u76f4/\u6c34\u5e73\uff09\u3001\u52a8\u56e0\uff08\u7ed3\u6784\u578b/\u975e\u7ed3\u6784\u578b\uff09\u3001\u901f\u7387\uff08\u6e10\u8fdb/\u9aa4\u53d8\uff09", "source": "\u7b2c\u516d\u7ae0 \u9636\u7ea7\u9636\u5c42\u4e0e\u793e\u4f1a\u6d41\u52a8.pdf  P7 \u7b2c 28 \u5f20 PPT \u53ca P8 \u7b2c 30 \u5f20 PPT \u5c0f\u7ed3\u8868", "details": ["\u6309\u6d41\u52a8\u65b9\u5411\uff1a\u5782\u76f4\u6d41\u52a8\uff08\u5730\u4f4d\u9ad8\u4f4e\u53d8\u5316\uff1a\u5411\u4e0a\u63d0\u5347 / \u5411\u4e0b\u964d\u4f4e\uff09vs \u6c34\u5e73\u6d41\u52a8\uff08\u540c\u5c42\u7ea7\u804c\u4e1a\u6216\u5730\u57df\u53d8\u52a8\uff0c\u5982\u53bf\u57ce\u4e2d\u5b66\u8001\u5e08\u8c03\u5230\u5e02\u533a\u540c\u7ea7\u4e2d\u5b66\uff09\u3002", "\u6309\u6d41\u52a8\u6210\u56e0\uff1a\u7ed3\u6784\u6027\u6d41\u52a8\uff08\u4ea7\u4e1a/\u653f\u7b56/\u65f6\u4ee3\u53d8\u9769\u5e26\u6765\u7684\u7fa4\u4f53\u540c\u6b65\u6d41\u52a8\uff0c\u5982\u57ce\u9547\u5316\u519c\u6c11\u5de5\u8fdb\u57ce\uff09vs \u975e\u7ed3\u6784\u6027/\u81ea\u7531\u6d41\u52a8\uff08\u4e2a\u4eba\u52aa\u529b\u4e0e\u673a\u9047\u5f15\u53d1\u7684\u96f6\u6563\u4e2a\u4f53\u6d41\u52a8\uff0c\u5982\u5de5\u4eba\u81ea\u5b66\u8003\u7814\uff09\u3002", "\u6309\u6bd4\u8f83\u5bf9\u8c61\uff1a\u4ee3\u9645/\u4ee3\u95f4\u6d41\u52a8\uff08\u5b50\u5973\u5bf9\u6bd4\u7236\u6bcd\uff0c\u8861\u91cf\u9636\u5c42\u56fa\u5316\uff09vs \u4ee3\u5185/\u4e00\u751f\u6d41\u52a8\uff08\u73b0\u5728\u7684\u81ea\u5df1\u5bf9\u6bd4\u8fc7\u53bb\u7684\u81ea\u5df1\uff0c\u5982\u666e\u901a\u6587\u5458\u5347\u90e8\u95e8\u4e3b\u7ba1\uff09\u3002", "\u6309\u89c4\u6a21 / \u901f\u7387\uff1a\u4e2a\u4eba\u6d41\u52a8 vs \u7fa4\u4f53\u6d41\u52a8\uff1b\u6e10\u8fdb\u7684\u6d41\u52a8 vs \u9aa4\u53d8\u7684\u6d41\u52a8\u3002"], "trap": "\u5355\u9009\u9898\u6781\u7231\u7ed9\u751f\u6d3b\u6848\u4f8b\u5224\u7c7b\u578b\uff1a\u770b\u5230\u201c\u7236\u6bcd\u52a1\u519c\u2192\u5b50\u5973\u5f53\u6559\u5e08\u201d\u9009\u4ee3\u9645\u5411\u4e0a\u5782\u76f4\u6d41\u52a8\uff1b\u770b\u5230\u201c\u540c\u7ea7\u8c03\u52a8/\u5e73\u884c\u8f6c\u5c97\u201d\u9009\u6c34\u5e73\u6d41\u52a8\uff1b\u770b\u5230\u201c\u4ea7\u4e1a\u5347\u7ea7\u50ac\u751f\u5927\u91cf\u9a91\u624b\u201d\u9009\u7ed3\u6784\u6027\u6d41\u52a8\u3002", "slides": [{"src": "slides/slide_15.jpg", "media": "media/image15.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516d\u7ae0 \u9636\u7ea7\u9636\u5c42\u4e0e\u793e\u4f1a\u6d41\u52a8.pdf P7 \u7b2c 28 \u5f20"}, {"src": "slides/slide_16.jpg", "media": "media/image16.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516d\u7ae0 \u9636\u7ea7\u9636\u5c42\u4e0e\u793e\u4f1a\u6d41\u52a8.pdf P8 \u7b2c 30 \u5f20"}]}, {"id": "single_16", "code": "\u5355\u9009 16", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u793e\u4f1a\u653f\u7b56\u7684\u4e3b\u8981\u529f\u80fd", "answer": "3 \u5927\u529f\u80fd\uff1a\u518d\u5206\u914d\u529f\u80fd\u3001\u8c03\u8282\u7ecf\u6d4e\u8fd0\u884c\u7684\u529f\u80fd\u3001\u793e\u4f1a\u63a7\u5236\u529f\u80fd", "source": "\u7b2c\u4e5d\u7ae0 \u793e\u4f1a\u53d1\u5c55\u4e0e \u793e\u4f1a\u653f\u7b56.pdf  P5 \u7b2c 20 \u5f20 PPT", "details": ["\u4e3b\u8981\u76ee\u6807\uff08\u52ff\u4e0e\u529f\u80fd\u6df7\u6dc6\uff09\uff1a\u2460 \u6ee1\u8db3\u4eba\u6c11\u7fa4\u4f17\u57fa\u672c\u9700\u8981\uff08\u4fdd\u969c\u8d2b\u56f0\u548c\u5f31\u52bf\u7fa4\u4f53\u57fa\u672c\u751f\u5b58\u6761\u4ef6\uff09\uff1b\u2461 \u4fdd\u969c\u4eba\u6743\uff08\u751f\u5b58\u6743\u5229\uff09\u3002", "3 \u5927\u4e3b\u8981\u529f\u80fd\uff1a\u2460 \u518d\u5206\u914d\u529f\u80fd\uff08\u4ece\u521d\u6b21\u5206\u914d\u5230\u518d\u5206\u914d\uff0c\u4fc3\u8fdb\u6536\u5165\u5e73\u7b49\uff09\uff1b\u2461 \u8c03\u8282\u7ecf\u6d4e\u8fd0\u884c\u7684\u529f\u80fd\uff08\u5fae\u89c2\u52b3\u52a8\u8005\u3001\u6d88\u8d39\u884c\u4e3a\u4e0e\u5e02\u573a\u4f9b\u9700\u3001\u5b8f\u89c2\u7ecf\u6d4e\u8c03\u8282\u3001\u56fd\u9645\u8d38\u6613\u3001\u4eba\u529b\u8d44\u672c 5 \u5c42\u9762\uff09\uff1b\u2462 \u793e\u4f1a\u63a7\u5236\u529f\u80fd\uff08\u9053\u5fb7\u2014\u4ef7\u503c\u8ba4\u540c\uff09\u3002"], "trap": "\u5982\u679c\u9009\u9879\u540c\u65f6\u51fa\u73b0\u201c\u6ee1\u8db3\u57fa\u672c\u9700\u8981\u201d\u548c\u201c\u518d\u5206\u914d\u529f\u80fd\u201d\uff0c\u770b\u6e05\u9898\u5e72\u95ee\u7684\u662f\u201c\u76ee\u6807\u201d\u8fd8\u662f\u201c\u529f\u80fd\u201d\u2014\u2014\u201c\u518d\u5206\u914d\u3001\u8c03\u8282\u7ecf\u6d4e\u8fd0\u884c\u3001\u793e\u4f1a\u63a7\u5236\u201d\u624d\u662f\u529f\u80fd\u3002", "slides": [{"src": "slides/slide_17.jpg", "media": "media/image17.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e5d\u7ae0 \u793e\u4f1a\u53d1\u5c55\u4e0e \u793e\u4f1a\u653f\u7b56.pdf P5 \u7b2c 20 \u5f20"}]}, {"id": "single_17", "code": "\u5355\u9009 17", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u793e\u4f1a\u53d8\u8fc1\u7684\u5206\u7c7b", "answer": "4 \u5927\u7ef4\u5ea6\uff1a\u901f\u5ea6/\u65b9\u5f0f\uff08\u6e10\u8fdb/\u6fc0\u8fdb\uff09\u3001\u8303\u56f4\u89c4\u6a21\uff08\u6574\u4f53/\u5c40\u90e8\uff09\u3001\u5c42\u6b21\uff08\u5b8f\u89c2/\u5fae\u89c2\uff09\u3001\u65b9\u5411\uff08\u6b63\u5411/\u8d1f\u5411\uff09", "source": "\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u8fc1\u73b0\u4ee3\u5316.pdf  P4 \u7b2c 16 \u5f20 PPT\uff08\u300a\u793e\u4f1a\u53d8\u73b0\u4ee3\u5316\u300bP4 S16\uff1b\u300a\u793e\u4f1a\u53d8\u8fc1\u4e0e\u73b0\u4ee3\u5316\u300bP4 S16\uff09", "details": ["\u53d8\u8fc1\u901f\u5ea6 / \u65b9\u5f0f\uff1a\u6e10\u8fdb\u793e\u4f1a\u53d8\u8fc1\uff08\u5982\u6539\u9769\uff09vs \u6fc0\u8fdb\u793e\u4f1a\u53d8\u8fc1\uff08\u5982\u9769\u547d\uff09\u3002", "\u8303\u56f4\u3001\u89c4\u6a21\uff1a\u6574\u4f53\u793e\u4f1a\u53d8\u8fc1\uff08\u6574\u4f53\u53d8\u5316\u3001\u529f\u80fd\u8f6c\u53d8\uff09vs \u5c40\u90e8\u793e\u4f1a\u53d8\u8fc1\uff08\u67d0\u4e00\u65b9\u9762\u53d8\u5316\uff09\u3002", "\u53d8\u8fc1\u5c42\u6b21\uff1a\u5b8f\u89c2\u793e\u4f1a\u53d8\u8fc1\uff08\u793e\u4f1a\u7ed3\u6784\u91cd\u5927\u8c03\u6574\uff09vs \u5fae\u89c2\u793e\u4f1a\u53d8\u8fc1\uff08\u793e\u4f1a\u884c\u4e3a\u4e0e\u884c\u4e3a\u89c4\u8303\u53d8\u5316\uff09\u3002", "\u53d8\u8fc1\u65b9\u5411\uff1a\u6b63\u5411\u793e\u4f1a\u53d8\u8fc1\uff08\u8fdb\u6b65\u53d1\u5c55\uff09vs \u8d1f\u5411\u793e\u4f1a\u53d8\u8fc1\uff08\u5012\u9000\u505c\u6ede\uff09\u3002"], "trap": "\u6ce8\u610f\u300a\u793e\u4f1a\u53d8\u8fc1\u300b\u4e2d\u201c\u53d8\u8fc1\u201d\u662f\u4e2d\u6027\u8bcd\uff0c\u65e2\u5305\u542b\u8fdb\u6b65\u53d1\u5c55\uff0c\u4e5f\u5305\u542b\u505c\u6ede\u548c\u5012\u9000\uff08\u89c1 P2 S6 \u4e0e\u968f\u5802\u6d4b P10 S38\uff09\uff01", "slides": [{"src": "slides/slide_18.jpg", "media": "media/image18.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u73b0\u4ee3\u5316.pdf P4 \u7b2c 16 \u5f20"}]}, {"id": "single_18", "code": "\u5355\u9009 18", "section": "single", "sectionName": "\u5355\u9009\u9898", "title": "\u6211\u56fd\u793e\u4f1a\u5de5\u4f5c\u53d1\u5c55\u7684\u6839\u672c\u7279\u8272\uff08\u6ce8\uff1a\u539f\u8003\u7eb2\u201c\u6211\u8fc7\u201d\u7cfb\u7b14\u8bef\uff09", "answer": "\u575a\u6301\u4e2d\u56fd\u5171\u4ea7\u515a\u7684\u9886\u5bfc", "source": "\u793e\u4f1a\u5b66\u6982\u8bba\u7b2c\u5341\u7ae0.pdf\uff08\u5b9e\u4e3a\u7b2c\u5341\u4e00\u7ae0\u300a\u793e\u4f1a\u5de5\u4f5c\u300b\uff09P10 \u7b2c 38 \u5f20 PPT", "details": ["PPT \u539f\u53e5\uff1a\u65b0\u65f6\u4ee3\u793e\u4f1a\u5de5\u4f5c\u53d1\u5c55\u57fa\u672c\u539f\u5219\u7b2c 1 \u6761\u2014\u2014\u201c\u575a\u6301\u4e2d\u56fd\u5171\u4ea7\u515a\u9886\u5bfc\uff1a\u4e2d\u56fd\u793e\u4f1a\u53d1\u5c55\u7684\u6839\u672c\u7279\u8272\u4e4b\u4e00\u5c31\u662f\u4e2d\u56fd\u5171\u4ea7\u515a\u7684\u9886\u5bfc\u3002\u201d", "\u5176\u4f59 3 \u6761\u57fa\u672c\u539f\u5219\uff1a\u2461 \u575a\u6301\u793e\u4f1a\u4e3b\u4e49\u6838\u5fc3\u4ef7\u503c\u89c2\u7684\u5f15\u9886\uff1b\u2462 \u575a\u6301\u4ee5\u4eba\u6c11\u4e3a\u4e2d\u5fc3\u7684\u53d1\u5c55\u601d\u60f3\uff1b\u2463 \u575a\u6301\u804c\u4e1a\u5316\u3001\u4e13\u4e1a\u5316\u3001\u672c\u571f\u5316\u53d1\u5c55\u8def\u5f84\uff08\u4e13\u4e1a\u5316\u6c34\u51c6\uff1d\u6700\u6838\u5fc3\uff1b\u672c\u571f\u5316\uff1d\u6700\u57fa\u7840\uff1b\u804c\u4e1a\u5316\uff1d\u6700\u5173\u952e\uff09\u3002"], "trap": "\u8be5\u77e5\u8bc6\u70b9\u85cf\u5728\u6587\u4ef6\u540d\u8bef\u6807\u4e3a\u300a\u793e\u4f1a\u5b66\u6982\u8bba\u7b2c\u5341\u7ae0.pdf\u300b\u7684\u6587\u4ef6\u91cc\uff08\u5b9e\u4e3a\u7b2c\u5341\u4e00\u7ae0\uff09\uff0c\u5207\u52ff\u5728\u300a\u7b2c\u5341\u7ae0 \u793e\u4f1a\u95ee\u9898\u4e0e\u793e\u4f1a\u6cbb\u7406.pdf\u300b\u91cc\u767d\u627e\uff0c\u4e5f\u4e0d\u8981\u8bef\u9009\u201c\u4e13\u4e1a\u5316\u201d\u6216\u201c\u672c\u571f\u5316\u201d\u3002", "slides": [{"src": "slides/slide_19.jpg", "media": "media/image19.jpg", "caption": "\u539f\u7248 PPT\uff1a\u793e\u4f1a\u5b66\u6982\u8bba\u7b2c\u5341\u7ae0.pdf P10 \u7b2c 38 \u5f20"}]}, {"id": "multi_01", "code": "\u591a\u9009 01", "section": "multi", "sectionName": "\u591a\u9009\u9898", "title": "\u793e\u4f1a\u5b66\u4ea7\u751f\u7684\u601d\u60f3\u6761\u4ef6", "answer": "\u2460 \u5386\u4ee3\u793e\u4f1a\u601d\u60f3\uff1b\u2461 \u81ea\u7136\u79d1\u5b66\u7684\u5de8\u5927\u53d1\u5c55\uff08\u5b9e\u8bc1\u4e3b\u4e49\uff09\uff1b\u2462 \u793e\u4f1a\u8c03\u67e5\u8d44\u6599\u7684\u79ef\u7d2f", "source": "\u793e\u4f1a\u5b66\u6982\u8bba.pdf  P5 \u7b2c 17 \u5f20 PPT", "details": ["01 \u5386\u4ee3\u793e\u4f1a\u601d\u60f3\uff1a\u4e2d\u56fd\u201c\u4eba\u751f\u800c\u6709\u7fa4\u201d\u7b49\uff1b\u897f\u65b9\u201c\u81ea\u7136\u72b6\u6001\u201d\u7b49\uff1b\u8fd1\u4ee3\u8d44\u4ea7\u9636\u7ea7\u542f\u8499\u8fd0\u52a8\uff1b\u6b27\u6d32\u7a7a\u60f3\u793e\u4f1a\u4e3b\u4e49\u3002", "02 \u81ea\u7136\u79d1\u5b66\u7684\u5de8\u5927\u53d1\u5c55\uff1a\u7528\u81ea\u7136\u79d1\u5b66\u7684\u7406\u8bba\u548c\u65b9\u6cd5\u53bb\u8003\u5bdf\u548c\u8ba4\u8bc6\u793e\u4f1a\uff08\u5b9e\u8bc1\u4e3b\u4e49\uff09\u3002", "03 \u793e\u4f1a\u8c03\u67e5\u8d44\u6599\u7684\u79ef\u7d2f\uff1a17 \u81f3 19 \u4e16\u7eaa\u79ef\u7d2f\u7684\u793e\u4f1a\u7edf\u8ba1\u8c03\u67e5\u548c\u5b9a\u91cf\u5206\u6790\uff0c\u5404\u7c7b\u6c11\u65cf\u5fd7\u3001\u73af\u7403\u65c5\u884c\u7b14\u8bb0\u7b49\u7ecf\u9a8c\u8d44\u6599\uff0c\u4f7f\u793e\u4f1a\u5b66\u6210\u4e3a\u4e0d\u540c\u4e8e\u601d\u8fa8\u793e\u4f1a\u54f2\u5b66\u7684\u7efc\u5408\u6027\u5177\u4f53\u793e\u4f1a\u79d1\u5b66\u3002"], "trap": "\u82e5\u9009\u9879\u6df7\u5165\u201c\u5de5\u4e1a\u9769\u547d\u201d\u201c\u8d44\u672c\u4e3b\u4e49\u5236\u5ea6\u786e\u7acb\u201d\uff0c\u90a3\u662f\u201c\u793e\u4f1a\u5386\u53f2/\u73b0\u5b9e\u80cc\u666f\u201d\uff0c\u4e0d\u662f\u201c\u601d\u60f3\u6761\u4ef6\u201d\uff0c\u6ce8\u610f\u5ba1\u9898\uff01", "slides": [{"src": "slides/slide_20.jpg", "media": "media/image20.jpg", "caption": "\u539f\u7248 PPT\uff1a\u793e\u4f1a\u5b66\u6982\u8bba.pdf P5 \u7b2c 17 \u5f20"}]}, {"id": "multi_02", "code": "\u591a\u9009 02", "section": "multi", "sectionName": "\u591a\u9009\u9898", "title": "\u6587\u5316\u7684\u529f\u80fd", "answer": "\u2460 \u589e\u8fdb\u7fa4\u4f53\u8ba4\u540c\uff1b\u2461 \u89c4\u8303\u793e\u4f1a\u884c\u4e3a\uff1b\u2462 \u4fc3\u8fdb\u793e\u4f1a\u6574\u5408\uff1b\u2463 \u6559\u80b2\u4e0e\u6559\u5316\uff08\u4eba\u7684\u793e\u4f1a\u5316\uff09", "source": "\u7b2c\u4e00\u7ae0 \u793e\u4f1a\u7684\u57fa\u7840\u4e0e\u6761\u4ef6.pdf  P12 \u7b2c 48 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P14 \u7b2c 56 \u5f20 PPT", "details": ["\u6559\u6750\u4e0e PPT 4 \u5927\u6838\u5fc3\u529f\u80fd\uff1a\u589e\u8fdb\u7fa4\u4f53\u8ba4\u540c\uff08\u7fa4\u4f53\u51dd\u805a\u529b\uff09\u3001\u89c4\u8303\u793e\u4f1a\u884c\u4e3a\uff08\u4ef7\u503c\u89c2\u4e0e\u89c4\u8303\u7ea6\u675f\uff09\u3001\u4fc3\u8fdb\u793e\u4f1a\u6574\u5408\uff08\u5171\u540c\u6587\u5316\u7ef4\u7cfb\u79e9\u5e8f\uff09\u3001\u6559\u80b2\u4e0e\u6559\u5316\uff08\u63a8\u52a8\u4e2a\u4f53\u793e\u4f1a\u5316\uff09\u3002"], "trap": "\u968f\u5802\u6d4b P14 S56 \u539f\u9898\u660e\u793a\uff1a\u201c\u63a8\u52a8\u7ecf\u6d4e\u5feb\u901f\u589e\u957f\u201d\u4e0d\u5c5e\u4e8e\u6587\u5316\u7684\u57fa\u672c\u529f\u80fd\uff0c\u89c1\u5230\u5fc5\u6392\u9664\uff01", "slides": [{"src": "slides/slide_21.jpg", "media": "media/image21.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e00\u7ae0 \u793e\u4f1a\u7684\u57fa\u7840\u4e0e\u6761\u4ef6.pdf P12 \u7b2c 48 \u5f20"}]}, {"id": "multi_03", "code": "\u591a\u9009 03", "section": "multi", "sectionName": "\u591a\u9009\u9898", "title": "\u793e\u4f1a\u5316\u6700\u57fa\u672c\u7684\u529f\u80fd", "answer": "\u2460 \u6587\u5316\u4f20\u627f\uff1b\u2461 \u4e2a\u6027\u53d1\u5c55\uff08Personality\uff09\uff1b\u2462 \u89d2\u8272\u5b66\u4e60", "source": "\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf  P7 \u7b2c 27 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P10 \u7b2c 40 \u5f20 PPT", "details": ["\u6587\u5316\u4f20\u627f\uff1a\u7ee7\u627f\u6587\u5316\u3001\u521b\u9020\u6587\u5316\u3001\u4f20\u9012\u6587\u5316\u3002", "\u4e2a\u6027\u53d1\u5c55\uff1a\u4e2a\u6027\u503e\u5411\u6027\u3001\u5fc3\u7406\u7279\u5f81\uff08\u72ec\u7279\u6027\uff09\u3001\u81ea\u6211\u610f\u8bc6\u3002", "\u89d2\u8272\u5b66\u4e60\uff1a\u793e\u4f1a\u89d2\u8272\uff08\u884c\u4e3a\u6a21\u5f0f\u3001\u884c\u4e3a\u671f\u671b\uff09\u3002"], "trap": "\u968f\u5802\u6d4b P10 S40 \u56db\u4e2a\u9009\u9879\u662f\u3010\u6587\u5316\u4f20\u627f / \u4e2a\u6027\u53d1\u5c55 / \u89d2\u8272\u5b66\u4e60 / \u4eba\u7684\u5168\u9762\u53d1\u5c55\u3011\uff0c\u6b63\u786e\u7b54\u6848\u53ea\u9009\u524d 3 \u9879\uff0c\u201c\u4eba\u7684\u5168\u9762\u53d1\u5c55\u201d\u662f\u5e72\u6270\u9879\uff01", "slides": [{"src": "slides/slide_22.jpg", "media": "media/image22.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf P7 \u7b2c 27 \u5f20"}]}, {"id": "multi_04", "code": "\u591a\u9009 04", "section": "multi", "sectionName": "\u591a\u9009\u9898", "title": "\u5bb6\u957f\u5236\u7279\u5f81", "answer": "\u2460 \u7ec4\u7ec7\u7ba1\u7406\u6743\u529b\u9ad8\u5ea6\u96c6\u4e2d\uff1b\u2461 \u7f3a\u4e4f\u516c\u5f00\u7a33\u5b9a\u89c4\u7ae0\uff0c\u7ba1\u7406\u968f\u610f\u6027\u5927\uff08\u4eba\u6cbb\u8272\u5f69\uff09\uff1b\u2462 \u5206\u5de5\u4e0d\u660e\u3001\u804c\u8d23\u4e0d\u6e05\uff08\u56e0\u4eba\u8bbe\u4f4d\uff09\uff1b\u2463 \u4efb\u4eba\u552f\u4eb2\u4e0e\u4e2a\u4eba\u6548\u5fe0\uff1b\u2464 \u5e26\u6709\u5b97\u6cd5\u8272\u5f69\u7684\u7ec8\u8eab\u5236\u4e0e\u5c01\u95ed\u6027", "source": "\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf  P9 \u7b2c 36 \u5f20 PPT\uff08\u6ce8\uff1aPPT \u4ec5\u5199\u201c\u7ba1\u7406\u7279\u70b9\uff085\u4e2a\u8868\u73b0\uff09\u201d\u672a\u9010\u6761\u5c55\u5f00\uff09\uff0b \u9a6c\u5de5\u7a0b\u7b2c\u4e8c\u7248\u6559\u6750\u8865\u5145", "details": ["PPT \u539f\u6587\u5b9a\u4e49\u4e0e\u8bc4\u4ef7\uff1a\u5efa\u7acb\u5728\u4e0a\u7ea7\u5bf9\u4e0b\u7ea7\u7c7b\u4f3c\u5bb6\u957f\u5f0f\u6743\u529b\u548c\u4e0b\u7ea7\u5bf9\u4e0a\u7ea7\u4e2a\u4eba\u6548\u5fe0\u670d\u4ece\u53ca\u4fe1\u8d56\u57fa\u7840\u4e0a\u3001\u5b9e\u884c\u5bb6\u957f\u5f0f\u7ba1\u7406\u7684\u7ec4\u7ec7\uff0c\u6e90\u4e8e\u5bb6\u5ead\u3001\u5bb6\u65cf\u7b49\u8840\u7f18\u7fa4\u4f53\u3002\u6b63\u9762\uff1a\u5efa\u7acb\u521d\u671f\u6709\u8f83\u5927\u52a8\u5458\u80fd\u529b\uff0c\u4fc3\u8fdb\u7edf\u4e00\u884c\u52a8\u4e0e\u6548\u7387\uff1b\u8d1f\u9762\uff1a\u6743\u529b\u96c6\u4e2d\u5c11\u6570\u4e0a\u5c42\uff0c\u6291\u5236\u6210\u5458\u79ef\u6781\u6027\u3001\u8d23\u4efb\u610f\u8bc6\u4e0e\u521b\u9020\u6027\uff0c\u4e0d\u80fd\u9002\u5e94\u5916\u90e8\u590d\u6742\u73af\u5883\u53d8\u5316\u3002", "\u9a6c\u5de5\u7a0b\u6559\u6750 5 \u9879\u7279\u70b9\u8868\u73b0\uff1a\u2460 \u7ec4\u7ec7\u7ba1\u7406\u6743\u529b\u9ad8\u5ea6\u96c6\u4e2d\uff08\u51b3\u7b56\u96c6\u6743\u3001\u4e2a\u4eba\u4e13\u65ad\uff09\uff1b\u2461 \u7f3a\u4e4f\u516c\u5f00\u7a33\u5b9a\u89c4\u7ae0\uff0c\u7ba1\u7406\u968f\u610f\u6027\u5927\uff08\u4eba\u6cbb\u8272\u5f69\u4e0e\u4e3b\u89c2\u6027\uff09\uff1b\u2462 \u5206\u5de5\u4e0d\u660e\u3001\u804c\u8d23\u4e0d\u6e05\uff08\u56e0\u4eba\u8bbe\u4f4d\uff0c\u6743\u8d23\u8fb9\u754c\u6a21\u7cca\uff09\uff1b\u2463 \u4efb\u4eba\u552f\u4eb2\u4e0e\u4e2a\u4eba\u6548\u5fe0\uff08\u4f9d\u8840\u7f18/\u5fe0\u8bda\u5ea6\u9009\u62d4\uff0c\u800c\u975e\u5ba2\u89c2\u6807\u51c6\uff09\uff1b\u2464 \u5e26\u6709\u5b97\u6cd5\u8272\u5f69\u7684\u7ec8\u8eab\u5236\u4e0e\u5c01\u95ed\u6027\uff08\u9002\u5e94\u5916\u90e8\u590d\u6742\u73af\u5883\u80fd\u529b\u5dee\uff09\u3002"], "trap": "\u505a\u591a\u9009\u9898\u65f6\uff0c\u53ea\u8981\u9009\u9879\u4f53\u73b0\u201c\u96c6\u6743/\u6548\u5fe0/\u7ecf\u9a8c/\u968f\u610f/\u4eba\u6cbb/\u7f3a\u4e4f\u89c4\u8303\u201d\u5c31\u9009\uff1b\u51fa\u73b0\u201c\u4e13\u4e1a\u5206\u5de5/\u975e\u4eba\u683c\u5316/\u6210\u6587\u6cd5\u89c4/\u6309\u8d44\u5386\u653f\u7ee9\u664b\u5347\u201d\u5219\u662f\u79d1\u5c42\u5236\u7279\u5f81\uff0c\u575a\u51b3\u6392\u9664\u3002", "slides": [{"src": "slides/slide_23.jpg", "media": "media/image23.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf P9 \u7b2c 36 \u5f20"}]}, {"id": "multi_05", "code": "\u591a\u9009 05", "section": "multi", "sectionName": "\u591a\u9009\u9898", "title": "\u6211\u56fd\u793e\u4f1a\u7ec4\u7ec7\u7a81\u51fa\u7684\u7279\u5f81", "answer": "\u7ec4\u7ec7\u6027\u3001\u975e\u8425\u5229\u6027\u3001\u975e\u653f\u5e9c\u6027\u3001\u5fd7\u613f\u6027\u3001\u793e\u4f1a\u6027", "source": "\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf  P12 \u7b2c 45 \u5f20 PPT", "details": ["PPT \u5b9a\u4e49\u4e0e 5 \u7279\u5f81\uff1a\u7531\u516c\u6c11\u81ea\u613f\u7ec4\u6210\uff0c\u4ee5\u5b9e\u73b0\u7279\u5b9a\u793e\u4f1a\u76ee\u6807\u4e3a\u5b97\u65e8\uff0c\u6309\u7167\u7ae0\u7a0b\u5f00\u5c55\u6d3b\u52a8\u7684\u975e\u8425\u5229\u6027\u7ec4\u7ec7\u3002\u6838\u5fc3\u7279\u5f81\u4e3a\uff1a\u2460 \u7ec4\u7ec7\u6027\uff08\u660e\u786e\u76ee\u6807\u548c\u884c\u4e3a\u89c4\u5219\uff0c\u4f9d\u6cd5\u767b\u8bb0\uff09\uff1b\u2461 \u975e\u8425\u5229\u6027\uff08\u516c\u76ca\u6027\u3001\u4e92\u76ca\u6027\uff0c\u4e0d\u4ee5\u5269\u4f59\u5229\u6da6\u5206\u914d\u4e3a\u76ee\u7684\uff09\uff1b\u2462 \u975e\u653f\u5e9c\u6027\uff08\u6c11\u95f4\u81ea\u53d1\uff09\uff1b\u2463 \u5fd7\u613f\u6027\uff08\u5229\u4ed6\u548c\u4e92\u52a9\u3001\u5fd7\u613f\u7ed3\u793e\uff09\uff1b\u2464 \u793e\u4f1a\u6027\uff08\u9762\u5411\u793e\u4f1a\u516c\u5171\u4e8b\u52a1\u4e0e\u7279\u5b9a\u7fa4\u4f53\u670d\u52a1\uff09\u3002"], "trap": "\u6781\u6613\u4e0e\u524d\u4e24\u9875\u7684\u201c\u5355\u4f4d\u7ec4\u7ec7 6 \u7279\u70b9\u201d\uff08\u529f\u80fd\u5408\u4e00\u6027\u3001\u8f83\u5f3a\u653f\u6cbb\u6027\u3001\u884c\u653f\u7b49\u7ea7\u6027\u3001\u9ad8\u5ea6\u8ba1\u5212\u6027\u3001\u8d44\u6e90\u975e\u6d41\u52a8\u6027\u3001\u6210\u5458\u4f9d\u8d56\u6027\uff09\u6df7\u6dc6\uff0c\u8003\u793e\u4f1a\u7ec4\u7ec7\u53ea\u9009\u4e0a\u8ff0 5 \u9879\uff01", "slides": [{"src": "slides/slide_24.jpg", "media": "media/image24.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf P12 \u7b2c 45 \u5f20"}]}, {"id": "multi_06", "code": "\u591a\u9009 06", "section": "multi", "sectionName": "\u591a\u9009\u9898", "title": "\u793e\u4f1a\u53d8\u8fc1\u7684\u7406\u8bba", "answer": "\u897f\u65b9 4 \u5927\u7406\u8bba\uff1a\u793e\u4f1a\u8fdb\u5316\u8bba\u3001\u5386\u53f2\u5faa\u73af\u8bba\u3001\u793e\u4f1a\u5747\u8861\u8bba\u3001\u793e\u4f1a\u51b2\u7a81\u8bba\uff1b\u9a6c\u514b\u601d\u4e3b\u4e49 3 \u9879\uff1a\u5386\u53f2\u552f\u7269\u4e3b\u4e49\u3001\u793e\u4f1a\u5f62\u6001\u6f14\u8fdb\u7406\u8bba\u3001\u65b0\u53d1\u5c55\u7406\u5ff5\uff08\u53e6\u542b\u6269\u5c55\uff1a\u73b0\u4ee3\u5316\u7406\u8bba\uff09", "source": "\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u8fc1\u4e0e\u73b0\u4ee3\u5316.pdf  P3 \u7b2c 10 \u5f20 PPT\u3001P4 \u7b2c 13 \u5f20 PPT", "details": ["\u897f\u65b9\u793e\u4f1a\u53d8\u8fc1\u7406\u8bba\uff084 \u79cd\uff09\uff1a\u2460 \u793e\u4f1a\u8fdb\u5316\u8bba\uff08\u5b54\u5fb7\u3001\u65af\u5bbe\u585e\u3001\u8d6b\u80e5\u9ece\uff1a\u7c7b\u6bd4\u751f\u7269\u6709\u673a\u4f53\u8fdb\u5316\uff0c\u6e10\u8fdb\u8fde\u7eed\uff09\uff1b\u2461 \u5386\u53f2\u5faa\u73af\u8bba\uff08\u7d22\u7f57\u91d1\uff1a\u5468\u671f\u6027\u91cd\u590d\uff09\uff1b\u2462 \u793e\u4f1a\u5747\u8861\u8bba\uff08\u5e15\u68ee\u65af\uff1a\u529f\u80fd\u4e3b\u4e49\uff0c\u7cfb\u7edf\u5185\u90e8\u81ea\u6211\u8c03\u9002\u8fbe\u5e73\u8861\uff09\uff1b\u2463 \u793e\u4f1a\u51b2\u7a81\u8bba\uff08\u8fbe\u4f26\u591a\u592b\u3001\u79d1\u8d5b\uff1a\u4e3a\u6743\u529b\u5206\u914d\u4e0e\u518d\u5206\u914d\u6597\u4e89\u5f15\u8d77\u51b2\u7a81\uff09\u3002", "\u9a6c\u514b\u601d\u4e3b\u4e49\u793e\u4f1a\u53d8\u8fc1\u7406\u8bba\uff083 \u9879\uff09\uff1a\u2460 \u5386\u53f2\u552f\u7269\u4e3b\u4e49\uff08\u7269\u8d28\u751f\u4ea7\u6d3b\u52a8\u8d77\u57fa\u7840\u6027\u3001\u51b3\u5b9a\u6027\u4f5c\u7528\uff09\uff1b\u2461 \u793e\u4f1a\u5f62\u6001\u6f14\u8fdb\u7406\u8bba\uff08\u4e9a\u7ec6\u4e9a\u3001\u53e4\u7f57\u9a6c\u3001\u5c01\u5efa\u3001\u73b0\u4ee3\u8d44\u4ea7\u9636\u7ea7\u751f\u4ea7\u65b9\u5f0f\uff09\uff1b\u2462 \u65b0\u53d1\u5c55\u7406\u5ff5\uff08\u4e94\u4f4d\u4e00\u4f53\u3001\u521b\u65b0/\u534f\u8c03/\u7eff\u8272/\u5f00\u653e/\u5171\u4eab\uff09\u3002"], "trap": "\u6ce8\u610f OCR \u66fe\u5c06\u201c\u8d6b\u80e5\u9ece\u201d\u8bef\u8bc6\u4e3a\u201c\u8d6b\u80af\u201d\uff0c\u5df2\u6838\u5bf9\u539f\u56fe\u7ea0\u6b63\u3002\u9009\u9879\u82e5\u51fa\u73b0\u67d0\u4e2a\u4eba\u540d\u2014\u7406\u8bba\u9519\u914d\uff08\u5982\u628a\u201c\u5e15\u68ee\u65af\u201d\u5b89\u5230\u201c\u51b2\u7a81\u8bba\u201d\u4e0a\uff09\u5219\u4e0d\u9009\u3002", "slides": [{"src": "slides/slide_25.jpg", "media": "media/image25.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u8fc1\u4e0e\u73b0\u4ee3\u5316.pdf P3 \u7b2c 10 \u5f20"}, {"src": "slides/slide_26.jpg", "media": "media/image26.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u8fc1\u4e0e\u73b0\u4ee3\u5316.pdf P4 \u7b2c 13 \u5f20"}]}, {"id": "multi_07", "code": "\u591a\u9009 07", "section": "multi", "sectionName": "\u591a\u9009\u9898", "title": "\u540e\u53d1\u56fd\u5bb6\u73b0\u4ee3\u5316\u7406\u8bba", "answer": "\u4f9d\u9644\u7406\u8bba\uff08\u666e\u96f7\u7ef4\u4ec0\u3001\u5361\u591a\u7d22\uff09\uff0b \u4e16\u754c\u4f53\u7cfb\u7406\u8bba\uff08\u6c83\u52d2\u65af\u5766\uff09", "source": "\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u73b0\u4ee3\u5316.pdf  P8 \u7b2c 30\u201331 \u5f20 PPT\uff08\u300a\u793e\u4f1a\u53d8\u8fc1\u4e0e\u73b0\u4ee3\u5316\u300bP7 S28\uff1b\u300a\u793e\u4f1a\u53d8\u8fc1\u73b0\u4ee3\u5316\u300bP8 S30\uff09", "details": ["\u4f9d\u9644\u7406\u8bba\uff1a\u6700\u65e9\u63d0\u51fa\u8005\u666e\u96f7\u7ef4\u4ec0\uff08\u6ce8\uff1aPPT \u5370\u4f5c\u201c\u666e\u96f7\u7ef4\u5b9e\u201d\uff09\uff0c\u62c9\u7f8e\u5b66\u8005\u5361\u591a\u7d22\u7b49\u3002\u6838\u5fc3\u89c2\u70b9\uff1a\u6838\u5fc3\u4e0e\u8fb9\u7f18\u7684\u5173\u7cfb\u662f\u4e0d\u5e73\u7b49\u7684\uff08\u5265\u524a\u3001\u4e0d\u516c\u6b63\u8d38\u6613\u6761\u4ef6\uff09\uff0c\u5f62\u6210\u201c\u5b97\u4e3b\u2014\u536b\u661f\u201d\uff08\u56fd\u5185\u3001\u5916\uff09\u8d44\u6e90\u6c72\u53d6\u4f53\u7cfb\u3002", "\u4e16\u754c\u4f53\u7cfb\u7406\u8bba\uff1a\u6c83\u52d2\u65af\u5766\u63d0\u51fa\u3002\u4e16\u754c\u662f\u4ee5\u4e16\u754c\u6027\u533a\u57df\u5206\u5de5\u4e3a\u57fa\u7840\u7684\u201c\u8d44\u672c\u4e3b\u4e49\u4e16\u754c\u7ecf\u6d4e\u4f53\u7cfb\u201d\uff0c\u5206\u4e3a\u201c\u6838\u5fc3\u201d\u201c\u534a\u8fb9\u7f18\u201d\u201c\u8fb9\u7f18\u201d\u4e09\u5c42\uff1b\u53d1\u5c55\u5373\u4ece\u8fb9\u7f18\u5411\u534a\u8fb9\u7f18\u3001\u6838\u5fc3\u5347\u8fc1\u3002", "\u5ef6\u4f38\u2014\u2014\u540e\u53d1\u56fd\u5bb6\u73b0\u4ee3\u5316\u7279\u70b9\uff08P7 S28\u3001\u968f\u5802\u6d4b P11 S41\uff09\uff1a\u56fd\u5bb6\u4e3b\u5bfc\u5236\u5ea6\u5efa\u8bbe\u4e0e\u8d44\u672c\u79ef\u7d2f\uff1b\u65f6\u95f4\u77ed\u3001\u89c4\u6a21\u5927\u3001\u5185\u5bb9\u591a\uff1b\u793e\u4f1a\u52a8\u5458\u7a0b\u5ea6\u9ad8\uff1b\u653f\u6cbb\u4e0d\u7a33\u5b9a\uff08\u6700\u6613\u8bbe\u9519\u9879\uff1a\u201c\u653f\u6cbb\u7a33\u5b9a\u201d\u662f\u9519\u7684\uff01\uff09\u3002"], "trap": "\u82e5\u591a\u9009\u9898\u95ee\u201c\u540e\u53d1\u56fd\u5bb6\u73b0\u4ee3\u5316\u7406\u8bba\u5305\u62ec\u201d\uff0c\u4f18\u5148\u9009\u201c\u4f9d\u9644\u7406\u8bba\u201d\u4e0e\u201c\u4e16\u754c\u4f53\u7cfb\u7406\u8bba\u201d\uff1b\u4e0d\u8981\u628a\u65e9\u671f\u6b27\u7f8e\u201c\u7ecf\u5178\u73b0\u4ee3\u5316\u7406\u8bba\u201d\u6df7\u4f5c\u540e\u53d1\u7406\u8bba\u3002", "slides": [{"src": "slides/slide_27.jpg", "media": "media/image27.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u73b0\u4ee3\u5316.pdf P8 \u7b2c 30 \u5f20"}, {"src": "slides/slide_28.jpg", "media": "media/image28.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u73b0\u4ee3\u5316.pdf P8 \u7b2c 31 \u5f20"}]}, {"id": "judge_01", "code": "\u5224\u65ad 01", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u793e\u4f1a\u5b66\u7814\u7a76\u9886\u57df", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a\u5206\u4e3a\u7406\u8bba\u793e\u4f1a\u5b66\uff08\u7406\u8bba\u3001\u5386\u53f2\u548c\u65b9\u6cd5\u76f8\u8054\u7cfb\uff0c\u7406\u8bba\u5c45\u4e2d\u5fc3\u5730\u4f4d\uff09\u548c\u5e94\u7528\u793e\u4f1a\u5b66\uff08\u5206\u652f\u5b66\u79d1\u8fd8\u5728\u4e0d\u65ad\u589e\u52a0\uff09", "source": "\u793e\u4f1a\u5b66\u6982\u8bba.pdf  P4 \u7b2c 13 \u5f20 PPT", "details": ["\u82e5\u9898\u5e72\u8bf4\u201c\u7406\u8bba\u793e\u4f1a\u5b66\u4e2d\u65b9\u6cd5\u5c45\u4e2d\u5fc3\u5730\u4f4d\u201d\u6216\u201c\u5e94\u7528\u793e\u4f1a\u5b66\u5206\u652f\u5df2\u7ecf\u56fa\u5b9a\u4e0d\u518d\u589e\u52a0\u201d\u2192 \u5224\u9519\uff08\u00d7\uff09\uff1b\u82e5\u8bf4\u201c\u7406\u8bba\u5c45\u4e2d\u5fc3\u5730\u4f4d\u201d\u201c\u5206\u652f\u5b66\u79d1\u8fd8\u5728\u589e\u52a0\u201d\u2192 \u5224\u5bf9\uff08\u221a\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_29.jpg", "media": "media/image29.jpg", "caption": "\u539f\u7248 PPT\uff1a\u793e\u4f1a\u5b66\u6982\u8bba.pdf P4 \u7b2c 13 \u5f20"}]}, {"id": "judge_02", "code": "\u5224\u65ad 02", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u6309\u8868\u73b0\u5f62\u6001\u6587\u5316\u7684\u5206\u7c7b", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a\u6309\u8868\u73b0\u5f62\u6001\u5206\u4e3a\u7269\u8d28\u6587\u5316\u4e0e\u975e\u7269\u8d28\u6587\u5316", "source": "\u7b2c\u4e00\u7ae0 \u793e\u4f1a\u7684\u57fa\u7840\u4e0e\u6761\u4ef6.pdf  P11 \u7b2c 44 \u5f20 PPT", "details": ["\u533a\u5206\u4e09\u79cd\u6807\u51c6\uff1a\u2460 \u6309\u8868\u73b0\u5f62\u6001\uff1d\u7269\u8d28\u6587\u5316\u3001\u975e\u7269\u8d28\u6587\u5316\uff1b\u2461 \u6309\u793e\u4f1a\u5730\u4f4d\uff1d\u4e3b\u6587\u5316\u3001\u4e9a\u6587\u5316\u3001\u53cd\u6587\u5316\uff1b\u2462 \u6309\u53ef\u6bd4\u6027\uff1d\u8bc4\u6bd4\u6027\u6587\u5316\u3001\u975e\u8bc4\u6bd4\u6027\u6587\u5316\u3002\u82e5\u9898\u5e72\u5077\u6362\u6807\u51c6\uff08\u5982\u201c\u6309\u8868\u73b0\u5f62\u6001\u5206\u4e3a\u4e3b/\u4e9a/\u53cd\u6587\u5316\u201d\uff09\u2192 \u5224\u9519\uff08\u00d7\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_30.jpg", "media": "media/image30.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e00\u7ae0 \u793e\u4f1a\u7684\u57fa\u7840\u4e0e\u6761\u4ef6.pdf P11 \u7b2c 44 \u5f20"}]}, {"id": "judge_03", "code": "\u5224\u65ad 03", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u4eba\u53e3\u8f6c\u53d8\u7406\u8bba", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a1934 \u5e74\u5170\u5fb7\u91cc\u300a\u4eba\u53e3\u9769\u547d\u300b\u63d0\u51fa\u4e09\u9636\u6bb5\uff1a\u2460 \u539f\u59cb\uff08\u9ad8\u51fa\u751f\u3001\u9ad8\u6b7b\u4ea1\u3001\u4f4e\u589e\u957f\uff09\uff1b\u2461 \u4e2d\u671f\uff08\u9ad8\u51fa\u751f\u3001\u4f4e\u6b7b\u4ea1\u3001\u9ad8\u589e\u957f\uff09\uff1b\u2462 \u73b0\u4ee3\uff08\u4f4e\u51fa\u751f\u3001\u4f4e\u6b7b\u4ea1\u3001\u4f4e\u589e\u957f\uff09", "source": "\u7b2c\u4e00\u7ae0 \u793e\u4f1a\u7684\u57fa\u7840\u4e0e\u6761\u4ef6.pdf  P4 \u7b2c 16 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P13 \u7b2c 52 \u5f20 PPT", "details": ["\u82e5\u9898\u5e72\u5c06\u9636\u6bb5\u7279\u5f81\u9519\u914d\uff08\u5982\u8bf4\u7b2c\u4e09\u9636\u6bb5\u201c\u9ad8\u51fa\u751f\u3001\u4f4e\u6b7b\u4ea1\u201d\u6216\u8bf4\u201c\u4f4e\u51fa\u751f\u3001\u9ad8\u6b7b\u4ea1\u3001\u8d1f\u589e\u957f\u201d\uff09\u6216\u6362\u9519\u4f5c\u8005\u5e74\u4efd\u2192 \u5224\u9519\uff08\u00d7\uff09\uff1b\u7b26\u5408\u4e0a\u8ff0\u4e09\u9636\u6bb5\u5bf9\u5e94\u5173\u7cfb\u2192 \u5224\u5bf9\uff08\u221a\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_31.jpg", "media": "media/image31.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e00\u7ae0 \u793e\u4f1a\u7684\u57fa\u7840\u4e0e\u6761\u4ef6.pdf P4 \u7b2c 16 \u5f20"}]}, {"id": "judge_04", "code": "\u5224\u65ad 04", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u5bb6\u5ead\u7684\u7279\u70b9", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a\u6700\u53e4\u8001\u3001\u6700\u57fa\u672c\u7684\u793e\u4f1a\u7fa4\u4f53\u4e4b\u4e00\uff08\u521d\u7ea7\u7fa4\u4f53\u7684\u5178\u578b\uff09\uff1b\u56e0\u5a5a\u59fb\u3001\u8840\u7f18\u6216\u6536\u517b\u5173\u7cfb\u4ea7\u751f\uff1b\u6700\u5bcc\u6709\u611f\u60c5\u8272\u5f69\uff1b\u5386\u53f2\u8303\u7574\uff0c\u666e\u904d\u5b58\u5728\u7684\u4e00\u79cd\u793e\u4f1a\u5236\u5ea6", "source": "\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf  P11 \u7b2c 42\u201343 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P14 \u7b2c 54 \u5f20 PPT", "details": ["\u968f\u5802\u6d4b\u539f\u9898\u5e38\u89c1\u9519\u9879\uff1a\u201c\u5bb6\u5ead\u53ea\u5b58\u5728\u4e8e\u73b0\u4ee3\u793e\u4f1a\u201d\uff08\u00d7\uff09\u3001\u201c\u5bb6\u5ead\u5173\u7cfb\u4ec5\u9650\u4e8e\u592b\u59bb\u4e4b\u95f4\u201d\uff08\u00d7\uff0c\u8fd8\u6709\u4eb2\u5b50/\u5144\u5f1f\u59d0\u59b9/\u7956\u5b59/\u4eb2\u621a\uff09\u3001\u201c\u5bb6\u5ead\u4e0d\u662f\u793e\u4f1a\u5236\u5ea6\u7684\u4e00\u90e8\u5206\u201d\uff08\u00d7\uff09\u3002\u6ce8\u610f\u5bb6\u5ead\u4e5f\u662f\u4eba\u7c7b\u5386\u53f2\u4e0a\u6700\u65e9\u51fa\u73b0\u7684\u8840\u7f18\u7fa4\u4f53\u5f62\u5f0f\uff08\u53d1\u5c55\u987a\u5e8f\uff1a\u8840\u7f18\u5bb6\u5ead\u2192\u666e\u90a3\u8def\u4e9a\u5bb6\u5ead\u2192\u5bf9\u5076\u5236\u5bb6\u5ead\u2192\u4e13\u5076\u5236\u5bb6\u5ead\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_32.jpg", "media": "media/image32.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf P11 \u7b2c 42 \u5f20"}, {"src": "slides/slide_33.jpg", "media": "media/image33.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf P11 \u7b2c 43 \u5f20"}]}, {"id": "judge_05", "code": "\u5224\u65ad 05", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u4eba\u7684\u5168\u9762\u53d1\u5c55\u7684\u7279\u5f81", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a\u53ea\u6709\u5728\u5171\u540c\u4f53\u4e2d\u624d\u80fd\u5b9e\u73b0\uff1b\u5177\u6709\u5386\u53f2\u6027\u3001\u9636\u6bb5\u6027\uff1b\u4e0e\u793e\u4f1a\u5168\u9762\u8fdb\u6b65\u5177\u6709\u4e00\u4f53\u6027\uff08\u6559\u6750\u5ef6\u4f38\uff1a\u81ea\u7531\u3001\u5168\u9762/\u5b8c\u6574\u3001\u548c\u8c10\u3001\u5145\u5206\uff09", "source": "\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf  P8 \u7b2c 32 \u5f20 PPT\u3001P9 \u7b2c 33 \u5f20 PPT", "details": ["\u82e5\u9898\u5e72\u8bf4\u201c\u4e2a\u4eba\u8131\u79bb\u5171\u540c\u4f53\u4e5f\u80fd\u5b9e\u73b0\u5168\u9762\u53d1\u5c55\u201d\uff08\u00d7\uff09\u3001\u201c\u4eba\u7684\u5168\u9762\u53d1\u5c55\u6ca1\u6709\u9636\u6bb5\u6027/\u662f\u4e00\u8e74\u800c\u5c31\u7684\u201d\uff08\u00d7\uff09\u6216\u201c\u4e0e\u793e\u4f1a\u5168\u9762\u8fdb\u6b65\u76f8\u4e92\u72ec\u7acb\u201d\uff08\u00d7\uff09\uff0c\u5747\u5224\u9519\uff01"], "trap": "", "slides": [{"src": "slides/slide_34.jpg", "media": "media/image34.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf P8 \u7b2c 32 \u5f20"}, {"src": "slides/slide_35.jpg", "media": "media/image35.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf P9 \u7b2c 33 \u5f20"}]}, {"id": "judge_06", "code": "\u5224\u65ad 06", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u5e15\u68ee\u65af\u6a21\u5f0f\u7ef4\u6301\u7ec4\u7ec7", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a\u5c5e\u4e8e\u5e15\u68ee\u65af\u6309\u7ec4\u7ec7\u627f\u62c5\u804c\u80fd\u5212\u5206\u7684\u201c\u56db\u5927\u7c7b\u201d\u4e4b\u4e00\uff08\u7ecf\u6d4e\u751f\u4ea7\u3001\u653f\u6cbb\u76ee\u6807\u3001\u6574\u5408\u3001\u6a21\u5f0f\u7ef4\u6301\uff09", "source": "\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf  P3 \u7b2c 11 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P13 \u7b2c 51 \u5f20 PPT", "details": ["\u6613\u9519\u6df7\u6dc6\uff1a\u5e15\u68ee\u65af\uff1d4 \u7c7b\uff08\u7ecf\u6d4e\u751f\u4ea7\u3001\u653f\u6cbb\u76ee\u6807\u3001\u6574\u5408\u3001\u6a21\u5f0f\u7ef4\u6301\uff09\uff1b\u827e\u5179\u5965\u5c3c\uff1d3 \u7c7b\uff08\u5f3a\u5236\u6027\u3001\u529f\u5229\u6027\u3001\u89c4\u8303\u6027\uff09\uff1b\u5e03\u52b3\uff1d4 \u7c7b\uff08\u4e92\u5229\u3001\u670d\u52a1\u3001\u7ecf\u8425\u3001\u516c\u76ca\uff09\u3002\u82e5\u9898\u5e72\u8bf4\u201c\u6a21\u5f0f\u7ef4\u6301\u7ec4\u7ec7\u5c5e\u4e8e\u827e\u5179\u5965\u5c3c\u5206\u7c7b\u201d\u6216\u6df7\u5165\u201c\u5f3a\u5236\u578b\u7ec4\u7ec7\u201d\u2192 \u5224\u9519\uff08\u00d7\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_36.jpg", "media": "media/image36.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf P3 \u7b2c 11 \u5f20"}]}, {"id": "judge_07", "code": "\u5224\u65ad 07", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u4e1a\u7f18\u7fa4\u4f53", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a\u793e\u4f1a\u5206\u5de5\u7684\u4ea7\u7269\uff0c\u5728\u8840\u7f18\u3001\u5730\u7f18\u7fa4\u4f53\u57fa\u7840\u4e0a\u53d1\u5c55\u8d77\u6765\uff1b\u5c40\u9650\u662f\u4eba\u7684\u5f02\u5316\uff1b\u672a\u6765\u95f2\u6687\u589e\u591a\u4f1a\u5f31\u5316\u4e1a\u7f18\u5173\u7cfb\u675f\u7f1a", "source": "\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf  P9 \u7b2c 34 \u5f20 PPT\u3001P10 \u7b2c 38 \u5f20 PPT", "details": ["\u82e5\u9898\u5e72\u8bf4\u201c\u4e1a\u7f18\u7fa4\u4f53\u662f\u4eba\u7c7b\u793e\u4f1a\u6700\u65e9\u51fa\u73b0\u7684\u7fa4\u4f53\u201d\u2192 \u5224\u9519\uff08\u00d7\uff0c\u6700\u65e9\u662f\u8840\u7f18\u7fa4\u4f53\uff09\uff1b\u82e5\u8bf4\u201c\u672a\u6765\u4e1a\u7f18\u5173\u7cfb\u675f\u7f1a\u4f1a\u4e0d\u65ad\u5f3a\u5316\u201d\u2192 \u5224\u9519\uff08\u00d7\uff0c\u662f\u5f31\u5316\uff0c\u76ee\u6807\u662f\u4eba\u7684\u81ea\u7531\u800c\u5168\u9762\u53d1\u5c55\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_37.jpg", "media": "media/image37.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf P9 \u7b2c 34 \u5f20"}, {"src": "slides/slide_38.jpg", "media": "media/image38.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf P10 \u7b2c 38 \u5f20"}]}, {"id": "judge_08", "code": "\u5224\u65ad 08", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u793e\u4f1a\u5236\u5ea6\u53d1\u5c55\u53d8\u5316\u7684\u6839\u672c\u539f\u56e0", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a\u793e\u4f1a\u7269\u8d28\u751f\u6d3b\u6761\u4ef6\uff0c\u7279\u522b\u662f\u7269\u8d28\u751f\u4ea7\u529b\u7684\u53d1\u5c55\u53d8\u5316\uff08\u6839\u672c\u539f\u56e0\u4e0e\u52a8\u529b\uff09", "source": "\u7b2c\u4e94\u7ae0 \u793e\u4f1a  \u5236\u5ea6.pdf  P8 \u7b2c 29\u300131 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P11 \u7b2c 43 \u5f20 PPT", "details": ["\u82e5\u9898\u5e72\u5077\u6362\u4e3a\u201c\u601d\u60f3\u89c2\u5ff5\u201d\u201c\u793e\u4f1a\u5206\u5de5\u201d\u201c\u6587\u5316\u4f20\u7edf\u201d\u6216\u201c\u653f\u6cbb\u4e0a\u5c42\u5efa\u7b51\u201d\u662f\u6839\u672c\u539f\u56e0\u2192 \u5224\u9519\uff08\u00d7\uff09\uff1b\u552f\u6709\u7269\u8d28\u751f\u4ea7/\u7269\u8d28\u751f\u4ea7\u529b\u7684\u53d1\u5c55\u53d8\u5316\u662f\u6839\u672c\u539f\u56e0\u4e0e\u52a8\u529b\u3002"], "trap": "", "slides": [{"src": "slides/slide_39.jpg", "media": "media/image39.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e94\u7ae0 \u793e\u4f1a  \u5236\u5ea6.pdf P8 \u7b2c 29 \u5f20"}, {"src": "slides/slide_40.jpg", "media": "media/image40.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e94\u7ae0 \u793e\u4f1a  \u5236\u5ea6.pdf P8 \u7b2c 31 \u5f20"}]}, {"id": "judge_09", "code": "\u5224\u65ad 09", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u6700\u7a33\u5b9a\u6700\u666e\u904d\u53d1\u751f\u4f5c\u7528\u7684\u6839\u672c\u539f\u56e0\u3010\u539f\u8003\u7eb2\u590d\u5236\u7b14\u8bef \u2192 \u5b9e\u6307\u201c\u5236\u5ea6\u201d\u3011", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a\u975e\u6b63\u5f0f\u5236\u5ea6\u662f\u6700\u7a33\u5b9a\u3001\u6700\u666e\u904d\u53d1\u751f\u4f5c\u7528\u7684\u5236\u5ea6", "source": "\u7b2c\u4e94\u7ae0 \u793e\u4f1a  \u5236\u5ea6.pdf  P3 \u7b2c 10 \u5f20 PPT\uff08\u6a59\u8272\u7bad\u5934\u601d\u8003\u9898\u539f\u8bdd\uff09", "details": ["\u539f\u8003\u7eb2\u6b64\u6761\u628a\u4e0a\u4e00\u9898\u201c\u7684\u6839\u672c\u539f\u56e0\u201d\u590d\u5236\u7c98\u8d34\u4e86\u4e0b\u6765\uff1b\u5bf9\u7167 PPT P3 S10\uff0c\u6a59\u8272\u7bad\u5934\u660e\u786e\u5199\u7740\u201c\u3010\u601d\u8003\u3011\u6700\u7a33\u5b9a\u3001\u6700\u666e\u904d\u7684\u53d1\u751f\u4f5c\u7528\u7684\u5236\u5ea6\u662f\u54ea\u4e00\u7c7b\uff1f\u201d\u2192 \u7b54\u6848\u662f\u975e\u6b63\u5f0f\u5236\u5ea6\uff01\u82e5\u9898\u5e72\u8bf4\u201c\u6b63\u5f0f\u5236\u5ea6\u662f\u6700\u7a33\u5b9a\u3001\u6700\u666e\u904d\u53d1\u751f\u4f5c\u7528\u7684\u5236\u5ea6\u201d\u2192 \u5224\u9519\uff08\u00d7\uff09\uff01"], "trap": "\u5ba1\u9898\u5207\u52ff\u88ab\u8003\u7eb2\u590d\u5236\u7c98\u8d34\u7684\u201c\u6839\u672c\u539f\u56e0\u201d\u8bef\u5bfc\u53bb\u7b54\u201c\u751f\u4ea7\u529b\u201d\u2014\u2014\u5bf9\u7167\u7b2c\u4e94\u7ae0 PPT \u539f\u8bdd\uff0c\u672c\u9898\u6307\u5411\u7684\u662f\u201c\u975e\u6b63\u5f0f\u5236\u5ea6\u201d\u3002", "slides": [{"src": "slides/slide_41.jpg", "media": "media/image41.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e94\u7ae0 \u793e\u4f1a  \u5236\u5ea6.pdf P3 \u7b2c 10 \u5f20"}]}, {"id": "judge_10", "code": "\u5224\u65ad 10", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u9636\u7ea7\u7684\u8d77\u6e90", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a\u9a6c\u514b\u601d\u3001\u6069\u683c\u65af\u8ba4\u4e3a\uff0c\u9636\u7ea7\u8d77\u6e90\u4e8e\u5206\u5de5\u3001\u79c1\u6709\u5236\u3001\u751f\u4ea7\u529b\u7684\u53d1\u5c55", "source": "\u7b2c\u516d\u7ae0 \u9636\u7ea7\u3001\u9636\u5c42\u4e0e \u793e\u4f1a\u6d41\u52a8.pdf  P2 \u7b2c 8 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P9 \u7b2c 36 \u5f20 PPT", "details": ["\u968f\u5802\u6d4b\u539f\u9898\u5e72\u6270\u9879\u4e3a\u201c\u65e0\u4ea7\u9636\u7ea7\u4e13\u653f\u201d\uff08\u00d7\uff0c\u90a3\u662f\u9636\u7ea7\u7684\u6d88\u4ea1\u6761\u4ef6\uff0c\u4e0d\u662f\u8d77\u6e90\u6761\u4ef6\uff09\u3002\u82e5\u9898\u5e72\u6df7\u5165\u201c\u5b97\u6559\u4fe1\u4ef0\u201d\u201c\u81ea\u7136\u5929\u8d4b\u201d\u6216\u201c\u65e0\u4ea7\u9636\u7ea7\u4e13\u653f\u201d\u2192 \u5224\u9519\uff08\u00d7\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_42.jpg", "media": "media/image42.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516d\u7ae0 \u9636\u7ea7\u3001\u9636\u5c42\u4e0e \u793e\u4f1a\u6d41\u52a8.pdf P2 \u7b2c 8 \u5f20"}]}, {"id": "judge_11", "code": "\u5224\u65ad 11", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u5bb6\u5ead\u793e\u4f1a\u529f\u80fd", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a5 \u5927\u529f\u80fd\uff1d\u751f\u7269\u529f\u80fd\uff08\u6027\u4e0e\u751f\u80b2\uff09\u3001\u7ecf\u6d4e\u529f\u80fd\uff08\u751f\u4ea7\u4e0e\u6d88\u8d39\uff09\u3001\u629a\u80b2\u548c\u8d61\u517b\u529f\u80fd\uff08\u5e7c\u3001\u8001\uff09\u3001\u5a31\u4e50\u548c\u60c5\u611f\u6ee1\u8db3\u529f\u80fd\u3001\u793e\u4f1a\u5316\u548c\u793e\u4f1a\u63a7\u5236\u529f\u80fd", "source": "\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf  P12 \u7b2c 46\u201347 \u5f20 PPT", "details": ["\u53e6\u6ce8\u610f\u53d8\u8fc1\u8d8b\u52bf\uff1a\u4f20\u7edf\u793e\u4f1a\u4ee5\u7ecf\u6d4e\u751f\u4ea7\u529f\u80fd\u4e3a\u6838\u5fc3\u3001\u529f\u80fd\u591a\u6837\uff1b\u73b0\u4ee3\u793e\u4f1a\u529f\u80fd\u76f8\u5bf9\u5355\u4e00\uff08\u90e8\u5206\u529f\u80fd\u5916\u79fb\uff09\u3002\u82e5\u9898\u5e72\u8bf4\u201c\u73b0\u4ee3\u793e\u4f1a\u5bb6\u5ead\u7ecf\u6d4e\u751f\u4ea7\u529f\u80fd\u4ecd\u662f\u552f\u4e00\u6838\u5fc3/\u529f\u80fd\u66f4\u52a0\u5168\u9762\u591a\u6837\u201d\u6216\u9057\u6f0f/\u5f20\u51a0\u674e\u6234\u2192 \u5224\u9519\uff08\u00d7\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_43.jpg", "media": "media/image43.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf P12 \u7b2c 46 \u5f20"}]}, {"id": "judge_12", "code": "\u5224\u65ad 12", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u6211\u56fd\u57ce\u9547\u5316\u7684\u9636\u6bb5", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a4 \u9636\u6bb5\u4e3a\u51c6\u5907\u9636\u6bb5\uff0810%\u4ee5\u524d\uff09\u3001\u53d1\u751f\u9636\u6bb5\uff0810%\uff5e30%\uff09\u3001\u5feb\u901f\u53d1\u5c55\u9636\u6bb5\uff0830%\uff5e75%\uff09\u3001\u6210\u719f\u9636\u6bb5\uff0880%\uff5e90%\uff09\uff1b\u6211\u56fd 60 \u5e74\u4ee3\u521d\u81f3\u6539\u5f00\u524d\u57fa\u672c\u505c\u6ede\uff0c\u6539\u5f00\u540e\u8fdb\u5165\u5feb\u901f\u53d1\u5c55\u9636\u6bb5\u4f46\u6c34\u5e73\u4ecd\u6bd4\u8f83\u4f4e\uff082023 \u5e74 66.2%\uff09", "source": "\u7b2c\u4e03\u7ae0 \u793e\u533a\u4e0e\u57ce\u9547\u5316.pdf  P6 \u7b2c 23 \u5f20 PPT\u3001P7 \u7b2c 27\u201328 \u5f20 PPT\uff1b\u968f\u5802\u6d4b P11 \u7b2c 43 \u5f20 PPT", "details": ["\u968f\u5802\u6d4b\u539f\u9898\u9519\u6cd5\uff1a\u6253\u4e71\u767e\u5206\u6bd4\u533a\u95f4\uff08\u5982\u201c\u5feb\u901f\u53d1\u5c55\u9636\u6bb5\u4e3a 10% \u4ee5\u524d\u201d\u201c\u53d1\u751f\u9636\u6bb5\u4e3a 75%\uff5e90%\u201d\uff09\u3002\u82e5\u9898\u5e72\u8bf4\u201c\u6211\u56fd\u76ee\u524d\u5df2\u7ecf\u8fdb\u5165\u57ce\u9547\u5316\u6210\u719f\u9636\u6bb5\uff0880%\uff5e90%\uff09\u201d\u2192 \u5224\u9519\uff08\u00d7\uff09\uff01"], "trap": "", "slides": [{"src": "slides/slide_44.jpg", "media": "media/image44.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e03\u7ae0 \u793e\u533a\u4e0e\u57ce\u9547\u5316.pdf P6 \u7b2c 23 \u5f20"}, {"src": "slides/slide_45.jpg", "media": "media/image45.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e03\u7ae0 \u793e\u533a\u4e0e\u57ce\u9547\u5316.pdf P7 \u7b2c 27 \u5f20"}]}, {"id": "judge_13", "code": "\u5224\u65ad 13", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u8d39\u5b5d\u901a-\u793e\u4f1a\u7ed3\u6784\u7684\u7c7b\u578b", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a\u8d39\u5b5d\u901a\u63d0\u51fa\u897f\u65b9\u793e\u4f1a\u4e3a\u201c\u56e2\u4f53\u683c\u5c40\u201d\uff08\u50cf\u6346\u67f4\uff0c\u754c\u9650\u5206\u660e\uff09\uff0c\u4e2d\u56fd\u4f20\u7edf\u793e\u4f1a\u4e3a\u201c\u5dee\u5e8f\u683c\u5c40\u201d\uff08\u50cf\u77f3\u5b50\u6295\u5165\u6c34\u4e2d\u6cdb\u8d77\u7684\u6ce2\u7eb9\uff0c\u4ee5\u5df1\u4e3a\u4e2d\u5fc3\u3001\u4eb2\u758f\u8fdc\u8fd1\u6709\u522b\uff09", "source": "\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf  P2 \u7b2c 7 \u5f20 PPT\uff08\u6309\u7f51\u7edc\u7ed3\u6784\u6a21\u5f0f\u5206\u4e3a\u201c\u56e2\u4f53\u683c\u5c40\u201d\u7f51\u4e0e\u201c\u5dee\u5e8f\u683c\u5c40\u201d\u7f51\u7edc\uff09", "details": ["\u82e5\u9898\u5e72\u628a\u4e2d\u897f\u683c\u5c40\u5199\u53cd\uff08\u5982\u8bf4\u4e2d\u56fd\u4e61\u571f\u793e\u4f1a\u662f\u201c\u56e2\u4f53\u683c\u5c40\u201d\uff0c\u897f\u65b9\u662f\u201c\u5dee\u5e8f\u683c\u5c40\u201d\uff09\u2192 \u5224\u9519\uff08\u00d7\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_46.jpg", "media": "media/image46.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf P2 \u7b2c 7 \u5f20"}]}, {"id": "judge_14", "code": "\u5224\u65ad 14", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u793e\u4f1a\u95ee\u9898\u7684\u7279\u5f81", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a6 \u5927\u7279\u5f81\uff1d\u4e8b\u5b9e\u6027\uff08\u5b9e\u5728\u8d1f\u9762\u5f71\u54cd\uff09\u3001\u4ef7\u503c\u6027\uff08\u4ef7\u503c\u51b2\u7a81/\u4e3b\u6d41\u610f\u8bc6\uff09\u3001\u8fc7\u7a0b\u6027\uff08\u7f18\u8d77\u3001\u6f14\u5316\u3001\u6d88\u89e3\uff09\u3001\u7834\u574f\u6027\uff08\u5a01\u80c1\u6b63\u5e38\u8fd0\u884c\uff09\u3001\u590d\u5408\u6027\uff08\u591a\u79cd\u56e0\u7d20\u5408\u529b\uff09\u3001\u666e\u904d\u6027\uff08\u65e0\u5904\u4e0d\u5728\u3001\u65e0\u65f6\u4e0d\u6709\uff0c\u4f34\u968f\u59cb\u7ec8\uff0c\u542b\u53d8\u5f02\u6027\uff09", "source": "\u7b2c\u5341\u7ae0 \u793e\u4f1a\u95ee\u9898\u4e0e\u793e\u4f1a\u6cbb\u7406.pdf  P2 \u7b2c 7 \u5f20 PPT", "details": ["\u82e5\u9898\u5e72\u8bf4\u201c\u793e\u4f1a\u95ee\u9898\u662f\u7eaf\u7cb9\u5ba2\u89c2\u3001\u4e0d\u6d89\u53ca\u4ef7\u503c\u5224\u65ad\u7684\u201d\uff08\u00d7\uff0c\u5b83\u6709\u4ef7\u503c\u6027\uff01\uff09\u3001\u201c\u793e\u4f1a\u95ee\u9898\u53ea\u5728\u7279\u5b9a\u793e\u4f1a\u9636\u6bb5\u5b58\u5728\uff0c\u7ec8\u5c06\u5f7b\u5e95\u6839\u9664\u4e0d\u518d\u51fa\u73b0\u201d\uff08\u00d7\uff0c\u5b83\u6709\u666e\u904d\u6027/\u53d8\u5f02\u6027\uff01\uff09\u6216\u201c\u6210\u56e0\u5355\u4e00\u201d\uff08\u00d7\uff0c\u662f\u590d\u5408\u6027\uff01\uff09\uff0c\u5747\u5224\u9519\u3002"], "trap": "", "slides": [{"src": "slides/slide_47.jpg", "media": "media/image47.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u5341\u7ae0 \u793e\u4f1a\u95ee\u9898\u4e0e\u793e\u4f1a\u6cbb\u7406.pdf P2 \u7b2c 7 \u5f20"}]}, {"id": "judge_15", "code": "\u5224\u65ad 15", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u793e\u4f1a\u5de5\u4f5c\u5b8f\u89c2\u5c42\u9762\u7684\u529f\u80fd", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a4 \u9879\uff1d\u7ef4\u6301\u793e\u4f1a\u79e9\u5e8f\u3001\u589e\u52a0\u793e\u4f1a\u8d44\u672c\u3001\u4fc3\u8fdb\u793e\u4f1a\u548c\u8c10\u3001\u63a8\u52a8\u793e\u4f1a\u8fdb\u6b65", "source": "\u793e\u4f1a\u5b66\u6982\u8bba\u7b2c\u5341\u7ae0.pdf\uff08\u5b9e\u4e3a\u7b2c\u5341\u4e00\u7ae0\u300a\u793e\u4f1a\u5de5\u4f5c\u300b\uff09P6 \u7b2c 21 \u5f20 PPT", "details": ["\u6781\u6613\u6df7\u6dc6\u201c\u5fae\u89c2\u529f\u80fd\u201d\u4e0e\u201c\u5b8f\u89c2\u76ee\u6807\u201d\uff01\u5fae\u89c2\u529f\u80fd\uff1d\u4fc3\u8fdb\u6b63\u5e38\u751f\u6d3b\u3001\u6062\u590d\u5f31\u5316\u529f\u80fd\u3001\u4fc3\u8fdb\u4e2a\u4f53\u53d1\u5c55\u3001\u589e\u8fdb\u73af\u5883\u9002\u5e94\uff1b\u5b8f\u89c2\u76ee\u6807\uff1d\u5f18\u626c\u4eba\u9053\u4e3b\u4e49\u3001\u89e3\u51b3\u793e\u4f1a\u95ee\u9898\u3001\u7ef4\u62a4\u793e\u4f1a\u56e2\u7ed3\u3001\u4fc3\u8fdb\u793e\u4f1a\u516c\u6b63\u3002\u9898\u5e72\u5f20\u51a0\u674e\u6234\u2192 \u5224\u9519\uff08\u00d7\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_48.jpg", "media": "media/image48.jpg", "caption": "\u539f\u7248 PPT\uff1a\u793e\u4f1a\u5b66\u6982\u8bba\u7b2c\u5341\u7ae0.pdf P6 \u7b2c 21 \u5f20"}]}, {"id": "judge_16", "code": "\u5224\u65ad 16", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u4e2d\u56fd\u793e\u4f1a\u5de5\u4f5c\u6839\u672c\u7279\u8272", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a\u4e2d\u56fd\u793e\u4f1a\u53d1\u5c55\u7684\u6839\u672c\u7279\u8272\u4e4b\u4e00\u5c31\u662f\u575a\u6301\u4e2d\u56fd\u5171\u4ea7\u515a\u7684\u9886\u5bfc", "source": "\u793e\u4f1a\u5b66\u6982\u8bba\u7b2c\u5341\u7ae0.pdf\uff08\u5b9e\u4e3a\u7b2c\u5341\u4e00\u7ae0\u300a\u793e\u4f1a\u5de5\u4f5c\u300b\uff09P10 \u7b2c 38 \u5f20 PPT", "details": ["\u82e5\u9898\u5e72\u8bf4\u201c\u4e2d\u56fd\u793e\u4f1a\u5de5\u4f5c\u7684\u6839\u672c\u7279\u8272\u662f\u53bb\u884c\u653f\u5316/\u5b8c\u5168\u7167\u642c\u897f\u65b9\u4e13\u4e1a\u6a21\u5f0f/\u804c\u4e1a\u5316\u201d\u2192 \u5224\u9519\uff08\u00d7\uff09\uff1b\u8bf4\u662f\u201c\u575a\u6301\u4e2d\u56fd\u5171\u4ea7\u515a\u7684\u9886\u5bfc\u201d\u2192 \u5224\u5bf9\uff08\u221a\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_19.jpg", "media": "media/image19.jpg", "caption": "\u539f\u7248 PPT\uff1a\u793e\u4f1a\u5b66\u6982\u8bba\u7b2c\u5341\u7ae0.pdf P10 \u7b2c 38 \u5f20"}]}, {"id": "judge_17", "code": "\u5224\u65ad 17", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u5b9a\u6027\u7814\u7a76\u89e3\u91ca\u65b9\u6cd5\uff08\u3010\u7f3a\u7b2c 12 \u7ae0 PPT\uff0c\u6309\u9a6c\u5de5\u7a0b\u6559\u6750\u539f\u6587\u8865\u5145\u3011\uff09", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a6 \u79cd\u5b9a\u6027\u7814\u7a76\u89e3\u91ca\u65b9\u6cd5\uff1d\u56e0\u679c\u5206\u6790\u3001\u529f\u80fd\u5206\u6790\u3001\u610f\u5411\u5206\u6790\u3001\u53d1\u751f\u5206\u6790\u3001\u603b\u4f53\u89e3\u91ca\u3001\u533a\u4f4d\u5206\u6790", "source": "\u9a6c\u5de5\u7a0b\u300a\u793e\u4f1a\u5b66\u6982\u8bba\u300b\uff08\u7b2c\u4e8c\u7248\uff09\u7b2c\u5341\u4e8c\u7ae0\u7b2c\u4e8c\u8282\u539f\u6587\uff0823 \u4efd PDF \u5747\u65e0\u7b2c 12 \u7ae0\u8bfe\u4ef6\uff09", "details": ["\u6b64\u9898\u6700\u6613\u6df7\u5165\u201c\u5b9a\u91cf\u7814\u7a76\u65b9\u6cd5\u201d\uff08\u7b80\u5355\u89e3\u91ca\u65b9\u6cd5\u3001\u6570\u7406\u6a21\u578b\u89e3\u91ca\u65b9\u6cd5\u3001\u6307\u6807\u63cf\u8ff0\u65b9\u6cd5\uff09\u6216\u5177\u4f53\u8d44\u6599\u6536\u96c6\u624b\u6bb5\uff08\u95ee\u5377\u6cd5\u3001\u8bbf\u8c08\u6cd5\u3001\u89c2\u5bdf\u6cd5\uff09\u3002\u770b\u5230\u201c\u7b80\u5355\u89e3\u91ca/\u6570\u7406\u6a21\u578b\u201d\u51fa\u73b0\u4e8e\u5b9a\u6027\u89e3\u91ca\u9898\u5e72\u2192 \u5224\u9519\uff08\u00d7\uff09\u3002"], "trap": "23 \u4efd PPT \u7f3a\u5931\u7b2c\u5341\u4e8c\u7ae0\u300a\u793e\u4f1a\u5b66\u7814\u7a76\u65b9\u6cd5\u300b\uff0c\u672c\u9898\u5fc5\u987b\u4ee5\u9a6c\u5de5\u7a0b\u6559\u6750\u539f\u6587\u4e3a\u51c6\uff0c\u4e0d\u8981\u7528\u901a\u7528\u793e\u79d1\u8bcd\u6c47\u4f5c\u7b54\u3002", "slides": []}, {"id": "judge_18", "code": "\u5224\u65ad 18", "section": "judge", "sectionName": "\u5224\u65ad\u9898", "title": "\u5b9a\u91cf\u7814\u7a76\u89e3\u91ca\u65b9\u6cd5\uff08\u3010\u7f3a\u7b2c 12 \u7ae0 PPT\uff0c\u6309\u9a6c\u5de5\u7a0b\u6559\u6750\u539f\u6587\u8865\u5145\u3011\uff09", "answer": "\u6b63\u786e\u8868\u8ff0\uff1a\u5b9a\u91cf\u7814\u7a76\u89e3\u91ca\u65b9\u6cd5\u5206\u4e3a 2 \u7c7b\uff1d\u7b80\u5355\u89e3\u91ca\u65b9\u6cd5\u3001\u6570\u7406\u6a21\u578b\u89e3\u91ca\u65b9\u6cd5\uff08\u6ce8\u610f\u533a\u5206\u201c\u63cf\u8ff0\u65b9\u6cd5\u201d\uff1a\u7b80\u5355\u63cf\u8ff0\u65b9\u6cd5\u3001\u6307\u6807\u63cf\u8ff0\u65b9\u6cd5\uff09", "source": "\u9a6c\u5de5\u7a0b\u300a\u793e\u4f1a\u5b66\u6982\u8bba\u300b\uff08\u7b2c\u4e8c\u7248\uff09\u7b2c\u5341\u4e8c\u7ae0\u7b2c\u4e8c\u8282\u539f\u6587\uff0823 \u4efd PDF \u5747\u65e0\u7b2c 12 \u7ae0\u8bfe\u4ef6\uff09", "details": ["\u82e5\u9898\u5e72\u628a\u201c\u7b80\u5355\u63cf\u8ff0\u65b9\u6cd5 / \u6307\u6807\u63cf\u8ff0\u65b9\u6cd5\u201d\u6df7\u4f5c\u201c\u89e3\u91ca\u65b9\u6cd5\u201d\uff0c\u6216\u8005\u628a\u201c\u56e0\u679c\u5206\u6790 / \u529f\u80fd\u5206\u6790 / \u610f\u5411\u5206\u6790 / \u53d1\u751f\u5206\u6790 / \u603b\u4f53\u89e3\u91ca / \u533a\u4f4d\u5206\u6790\u201d\u6df7\u5165\u5b9a\u91cf\u89e3\u91ca\u65b9\u6cd5\u2192 \u5224\u9519\uff08\u00d7\uff09\uff01"], "trap": "", "slides": []}, {"id": "term_01", "code": "\u540d\u8bcd\u89e3\u91ca 01", "section": "term", "sectionName": "\u540d\u8bcd\u89e3\u91ca", "title": "\u793e\u4f1a\u7fa4\u4f53", "answer": "\u5e7f\u4e49\u6307\u4e00\u5207\u901a\u8fc7\u67d0\u79cd\u793e\u4f1a\u5173\u7cfb\u7ed3\u5408\u8d77\u6765\u8fdb\u884c\u5171\u540c\u6d3b\u52a8\u5e76\u6709\u7740\u5171\u540c\u5229\u76ca\u7684\u4e2a\u4eba\u96c6\u5408\u4f53\uff1b\u72ed\u4e49\u6307\u7531\u6301\u7eed\u7684\u76f4\u63a5\u4ea4\u5f80\u800c\u8054\u7cfb\u8d77\u6765\u7684\u3001\u5177\u6709\u5171\u540c\u5229\u76ca\u548c\u60c5\u611f\u7684\u4eba\u7fa4\u3002", "source": "\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf  P5 \u7b2c 18 \u5f20 PPT", "details": ["\u7b54\u9898\u91c7\u5206\u70b9\u62c6\u89e3\uff1a\u2460 \u5e7f\u4e49\u5b9a\u4e49\uff08\u793e\u4f1a\u5173\u7cfb\uff0b\u5171\u540c\u6d3b\u52a8\uff0b\u5171\u540c\u5229\u76ca\uff0b\u4e2a\u4eba\u96c6\u5408\u4f53\uff09\uff1b\u2461 \u72ed\u4e49\u5b9a\u4e49\uff08\u6301\u7eed\u7684\u76f4\u63a5\u4ea4\u5f80\uff0b\u5171\u540c\u5229\u76ca\uff0b\u5171\u540c\u60c5\u611f\uff09\uff1b\u2462 \u8865\u5145\u8bf4\u660e\uff08\u53ef\u9009\u52a0\u5206\uff09\uff1a\u7fa4\u4f53\u7684\u4ea7\u751f\u4e0e\u5b58\u5728\u53d6\u51b3\u4e8e\u4e2a\u4eba\u4e0e\u793e\u4f1a\u7684\u53cc\u91cd\u9700\u8981\uff08\u7269\u8d28\u8d44\u6599\u751f\u4ea7\u4e0e\u4eba\u7c7b\u81ea\u8eab\u751f\u4ea7\u7684\u9700\u8981\uff09\uff0c\u5178\u578b\u4ee3\u8868\u5982\u5bb6\u5ead\u7b49\u521d\u7ea7\u7fa4\u4f53\u3002"], "trap": "", "slides": [{"src": "slides/slide_49.jpg", "media": "media/image49.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e09\u7ae0 \u793e\u4f1a\u7f51\u7edc\u4e0e\u793e\u4f1a\u7fa4\u4f53.pdf P5 \u7b2c 18 \u5f20"}]}, {"id": "term_02", "code": "\u540d\u8bcd\u89e3\u91ca 02", "section": "term", "sectionName": "\u540d\u8bcd\u89e3\u91ca", "title": "\u79d1\u5c42\u5236\uff08\u53c8\u79f0\u5b98\u50da\u5236\uff09", "answer": "\u7531\u5fb7\u56fd\u793e\u4f1a\u5b66\u5bb6\u9a6c\u514b\u65af\u00b7\u97e6\u4f2f\u63d0\u51fa\u7684\uff0c\u7ec4\u7ec7\u5185\u90e8\u804c\u4f4d\u5206\u5c42\u3001\u6743\u529b\u5206\u7b49\u3001\u5206\u79d1\u8bbe\u5c97\u3001\u5404\u53f8\u5176\u804c\u7684\u7ec4\u7ec7\u7ed3\u6784\u6a21\u5f0f\u548c\u7ba1\u7406\u65b9\u5f0f\u3002", "source": "\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf  P9 \u7b2c 36 \u5f20 PPT\u3001P10 \u7b2c 37 \u5f20 PPT", "details": ["\u516d\u5927\u7279\u5f81\uff08\u5f3a\u70c8\u5efa\u8bae\u987a\u5e26\u5199\u51fa\uff0c\u7a33\u62ff\u6ee1\u5206\uff09\uff1a\u2460 \u6e05\u6670\u5206\u5de5\uff0c\u6210\u5458\u6743\u8d23\u660e\u786e\uff1b\u2461 \u804c\u4f4d\u5206\u7b49\uff0c\u6743\u5a01\u4f53\u7cfb\u81ea\u4e0a\u800c\u4e0b\uff1b\u2462 \u7ba1\u7406\u4eba\u5458\u5177\u5907\u4e13\u4e1a\u6280\u672f\u8d44\u683c\uff08\u884c\u653f\u7ba1\u7406\uff09\uff1b\u2463 \u4e13\u804c\uff0c\u804c\u52a1\u662f\u804c\u4e1a\uff08\u5fe0\u4e8e\u804c\u5b88\u800c\u975e\u4e2a\u4eba\uff09\uff1b\u2464 \u5347\u8fc1\u6839\u636e\u5e74\u8d44\u6216\u653f\u7ee9\uff08\u4e0a\u53f8\u8bc4\u4ef7\uff09\uff1b\u2465 \u4e25\u683c\u3001\u7edf\u4e00\u7684\u7eaa\u5f8b\u4e0e\u89c4\u7ae0\u5236\u5ea6\uff0c\u975e\u4eba\u683c\u5316\u3002", "\u53cc\u91cd\u529f\u80fd\uff08\u70b9\u5230\u5373\u6b62\uff09\uff1a\u6b63\u529f\u80fd\uff1d\u7eaa\u5f8b\u6027\u3001\u9ad8\u6548\u7387\u5b9e\u73b0\u7ec4\u7ec7\u76ee\u6807\uff1b\u8d1f\u529f\u80fd\uff1d\u5b98\u50da\u4e3b\u4e49\u4eba\u683c\u3001\u8bad\u7ec3\u51fa\u6765\u7684\u65e0\u80fd\u3001\u7a0b\u5e8f\u4f18\u4e8e\u76ee\u6807\u3001\u6210\u5458\u7f3a\u4e4f\u611f\u60c5\u6c9f\u901a\u5f71\u54cd\u79ef\u6781\u6027\u3002"], "trap": "", "slides": [{"src": "slides/slide_23.jpg", "media": "media/image23.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf P9 \u7b2c 36 \u5f20"}, {"src": "slides/slide_50.jpg", "media": "media/image50.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u56db\u7ae0 \u7ec4\u7ec7\u4e0e\u7ba1\u7406.pdf P10 \u7b2c 37 \u5f20"}]}, {"id": "term_03", "code": "\u540d\u8bcd\u89e3\u91ca 03", "section": "term", "sectionName": "\u540d\u8bcd\u89e3\u91ca", "title": "\u793e\u4f1a\u6cbb\u7406\uff08social governance\uff09", "answer": "\u653f\u515a\u3001\u653f\u5e9c\u3001\u793e\u4f1a\u7ec4\u7ec7\u3001\u4f01\u4e8b\u4e1a\u5355\u4f4d\u3001\u793e\u533a\u53ca\u4e2a\u4eba\u7b49\u591a\u79cd\u4e3b\u4f53\u901a\u8fc7\u5408\u4f5c\u3001\u5bf9\u8bdd\u3001\u534f\u5546\u3001\u6c9f\u901a\u7b49\u65b9\u5f0f\uff0c\u4f9d\u6cd5\u5bf9\u793e\u4f1a\u4e8b\u52a1\u3001\u793e\u4f1a\u7ec4\u7ec7\u548c\u793e\u4f1a\u751f\u6d3b\u8fdb\u884c\u5f15\u5bfc\u548c\u89c4\u8303\uff0c\u89e3\u51b3\u793e\u4f1a\u95ee\u9898\uff0c\u52a0\u5f3a\u793e\u4f1a\u6574\u5408\u4e0e\u793e\u4f1a\u56e2\u7ed3\uff0c\u6fc0\u53d1\u793e\u4f1a\u6d3b\u529b\uff0c\u9632\u6b62\u793e\u4f1a\u89e3\u7ec4\uff0c\u5f15\u5bfc\u793e\u4f1a\u9884\u671f\uff0c\u589e\u5f3a\u793e\u4f1a\u53d1\u5c55\u52a8\u529b\uff0c\u6700\u7ec8\u5b9e\u73b0\u516c\u4f17\u5229\u76ca\u6700\u5927\u5316\u3002", "source": "\u7b2c\u5341\u7ae0 \u793e\u4f1a\u95ee\u9898\u4e0e\u793e\u4f1a\u6cbb\u7406.pdf  P7 \u7b2c 25\u201326\u300128 \u5f20 PPT", "details": ["\u8bb0\u5fc6\u6293\u624b\uff08\u201c\u8c01\uff0b\u600e\u4e48\u5e72\uff0b\u5e72\u4ec0\u4e48\uff0b\u6700\u7ec8\u76ee\u7684\u201d\uff09\uff1a\u4e3b\u4f53\uff08\u653f\u515a/\u653f\u5e9c/\u793e\u4f1a\u7ec4\u7ec7/\u4f01\u4e8b\u4e1a\u5355\u4f4d/\u793e\u533a/\u4e2a\u4eba\u591a\u5143\u4e3b\u4f53\uff09\u2192 \u65b9\u5f0f\uff08\u5408\u4f5c/\u5bf9\u8bdd/\u534f\u5546/\u6c9f\u901a\uff0c\u4f9d\u6cd5\uff09\u2192 \u4f5c\u7528\uff08\u5f15\u5bfc\u89c4\u8303\uff0b\u89e3\u51b3\u95ee\u9898\uff0b\u6574\u5408\u56e2\u7ed3\uff0b\u6fc0\u53d1\u6d3b\u529b\uff0b\u9632\u89e3\u7ec4\uff0b\u5f15\u9884\u671f\uff0b\u589e\u52a8\u529b\uff09\u2192 \u76ee\u6807\uff08\u5b9e\u73b0\u516c\u4f17\u5229\u76ca\u6700\u5927\u5316\uff09\u3002", "\u8865\u5145\u52a0\u5206\uff1a\u683c\u5c40\uff1d\u201c\u5171\u5efa\u3001\u5171\u6cbb\u3001\u5171\u4eab\u201d\uff1b28 \u5b57\u65b9\u9488\uff08\u515a\u7684\u5341\u4e5d\u5c4a\u56db\u4e2d\u5168\u4f1a\uff0c2019 \u5e74 10 \u6708\uff0c\u6ce8\uff1a\u539f PPT \u5370\u4f5c\u201c\u4e09\u4e2d\u5168\u4f1a\u201d\uff09\uff1a\u515a\u59d4\u9886\u5bfc\u3001\u653f\u5e9c\u8d1f\u8d23\u3001\u6c11\u4e3b\u534f\u5546\u3001\u793e\u4f1a\u534f\u540c\u3001\u516c\u4f17\u53c2\u4e0e\u3001\u6cd5\u6cbb\u4fdd\u969c\u3001\u79d1\u6280\u652f\u6491\uff08\u201c\u4e00\u6838\u591a\u5143\u201d\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_51.jpg", "media": "media/image51.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u5341\u7ae0 \u793e\u4f1a\u95ee\u9898\u4e0e\u793e\u4f1a\u6cbb\u7406.pdf P7 \u7b2c 25 \u5f20"}, {"src": "slides/slide_52.jpg", "media": "media/image52.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u5341\u7ae0 \u793e\u4f1a\u95ee\u9898\u4e0e\u793e\u4f1a\u6cbb\u7406.pdf P7 \u7b2c 26 \u5f20"}]}, {"id": "short_01", "code": "\u7b80\u7b54 01", "section": "short", "sectionName": "\u7b80\u7b54\u9898", "title": "\u793e\u4f1a\u5316\u7684\u5185\u6db5\u3001\u9636\u6bb5\u3001\u4e3b\u8981\u573a\u6240", "answer": "\u5185\u6db5\uff08\u5b9a\u4e49\uff0b3 \u65b9\u9762\uff09\uff0b \u9636\u6bb5\uff084 \u9636\u6bb5\uff09\uff0b \u4e3b\u8981\u573a\u6240\uff08\u521d\u7ea7/\u6b21\u7ea7\u4e24\u7c7b\uff09", "source": "\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf  P6 \u7b2c 22\u300124 \u5f20 PPT\uff0cP7 \u7b2c 25 \u5f20 PPT", "details": ["\u4e00\u3001\u793e\u4f1a\u5316\u7684\u5185\u6db5\uff1a\u6307\u4e00\u4e2a\u4eba\u4ece\u6700\u521d\u7684\u81ea\u7136\u7684\u751f\u7269\u4e2a\u4f53\u8f6c\u53d8\u4e3a\u793e\u4f1a\u4eba\u7684\u8fc7\u7a0b\u3002\u5305\u542b\u4e09\u4e2a\u57fa\u672c\u65b9\u9762\uff1a\u2460 \u6587\u5316\u7684\u5185\u5316\uff08\u5b9e\u8d28\uff0c\u6587\u5316\u89d2\u5ea6\uff09\uff1b\u2461 \u5f62\u6210\u6709\u4e2a\u6027\u7684\u4eba\uff08\u4e2a\u6027\u89d2\u5ea6\uff09\uff1b\u2462 \u89d2\u8272\u5b66\u4e60\uff08\u793e\u4f1a\u6027\uff0c\u793e\u4f1a\u7ed3\u6784\u89d2\u5ea6\uff09\u3002\uff08\u53e6\uff1a\u73b0\u4ee3\u793e\u4f1a\u793e\u4f1a\u5316\u7684 2 \u4e2a\u91cd\u8981\u65b9\u9762\u4e3a\u793e\u4f1a\u5408\u4f5c\u80fd\u529b\u63d0\u9ad8\u4e0e\u521b\u65b0\u80fd\u529b\u57f9\u80b2\u3002\uff09", "\u4e8c\u3001\u793e\u4f1a\u5316\u7684\u9636\u6bb5\uff084 \u4e2a\uff09\uff1a\u2460 \u513f\u7ae5\u671f\u7684\u793e\u4f1a\u5316\uff1a\u6574\u4e2a\u793e\u4f1a\u5316\u7684\u57fa\u7840\uff08\u4f8b\uff1a\u201c\u4e09\u5c81\u770b\u5c0f\uff0c\u4e03\u5c81\u770b\u8001\u201d\uff09\uff1b\u2461 \u9752\u5e74\u671f\u7684\u793e\u4f1a\u5316\uff0811\uff5e21 \u5c81\uff09\uff1a\u7279\u6b8a\u65f6\u671f\uff0c\u9762\u4e34\u6210\u957f\u56f0\u6270\uff0c\u6838\u5fc3\u4efb\u52a1\u662f\u81ea\u6211\u8ba4\u540c\uff1b\u2462 \u6210\u5e74\u671f\u7684\u793e\u4f1a\u5316\uff0818\uff5e60 \u5c81\uff09\uff1a\u627f\u62c5\u4e3b\u8981\u793e\u4f1a\u89d2\u8272\uff08\u4f8b\uff1a\u6210\u5bb6\u3001\u7acb\u4e1a\uff09\uff1b\u2463 \u8001\u5e74\u671f\u7684\u793e\u4f1a\u5316\uff1a\u751f\u547d\u7684\u5b89\u5b81\u6216\u6d88\u6c89\u671f\uff08\u201c\u8001\u6709\u6240\u517b\u3001\u8001\u6709\u6240\u4f9d\u201d\uff09\u3002", "\u4e09\u3001\u793e\u4f1a\u5316\u7684\u4e3b\u8981\u573a\u6240\uff082 \u5927\u7c7b\uff09\uff1a\u2460 \u521d\u7ea7\u793e\u4f1a\u5316\u573a\u6240\uff1a\u5bb6\u5ead\u3001\u90bb\u91cc\u3001\u540c\u9f84\u7fa4\u4f53\u3001\u521d\u7ea7\u6559\u80b2\u673a\u6784\uff1b\u2461 \u6b21\u7ea7\u793e\u4f1a\u5316\u573a\u6240\uff1a\u5b66\u6821\u3001\u5de5\u4f5c\u5355\u4f4d\u3001\u804c\u4e1a\u7fa4\u4f53\u3001\u5174\u8da3\u7fa4\u4f53\u3001\u793e\u56e2\u3001\u4f20\u5a92\u3001\u7f51\u7edc\u3002"], "trap": "", "slides": [{"src": "slides/slide_53.jpg", "media": "media/image53.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf P6 \u7b2c 22 \u5f20"}, {"src": "slides/slide_54.jpg", "media": "media/image54.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf P6 \u7b2c 24 \u5f20"}, {"src": "slides/slide_55.jpg", "media": "media/image55.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e8c\u7ae0 \u4e2a\u4eba\u4e0e\u793e\u4f1a.pdf P7 \u7b2c 25 \u5f20"}]}, {"id": "short_02", "code": "\u7b80\u7b54 02", "section": "short", "sectionName": "\u7b80\u7b54\u9898", "title": "\u73b0\u4ee3\u5316\u4e3b\u8981\u7279\u5f81", "answer": "PPT \u5171\u5217\u51fa 7 \u5927\u7279\u5f81\uff08\u6309\u201c\u8fc7\u7a0b\u6027\u8d28\uff0b\u8303\u56f4\uff0b\u5173\u7cfb\uff0b\u5168\u7403\u89c6\u91ce\u201d\u5206\u70b9\u4f5c\u7b54\uff09", "source": "\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u73b0\u4ee3\u5316.pdf  P7 \u7b2c 25 \u5f20 PPT", "details": ["1. \u5267\u70c8\u7684\u8f6c\u53d8\u8fc7\u7a0b\uff1a\u4f20\u7edf\u4e0e\u73b0\u4ee3\u4e4b\u95f4\u5b58\u5728\u6df1\u523b\u65ad\u88c2\u548c\u91cd\u6784\uff0c\u800c\u975e\u7b80\u5355\u7ebf\u6027\u5ef6\u7eed\u3002", "2. \u7cfb\u7edf\u7684\u53d8\u9769\u8fc7\u7a0b\uff1a\u6d89\u53ca\u7ecf\u6d4e\u3001\u653f\u6cbb\u3001\u6587\u5316\u3001\u793e\u4f1a\u751f\u6d3b\u5404\u9886\u57df\u3001\u5404\u65b9\u9762\u7684\u5168\u9762\u6539\u53d8\uff0c\u800c\u975e\u4ec5\u9650\u4e8e\u7ecf\u6d4e\u9886\u57df\u3002", "3. \u957f\u671f\u7684\u8fc7\u7a0b\uff1a\u975e\u77ed\u6682\u65f6\u95f4\u53ef\u5b8c\u6210\uff0c\u800c\u662f\u6301\u7eed\u6f14\u8fdb\u7684\u5386\u53f2\u8fc7\u7a0b\u3002", "4. \u5185\u5728\u7684\u8fc7\u7a0b\uff1a\u987b\u5177\u5907\u793e\u4f1a\u5185\u90e8\u52a8\u529b\u548c\u6761\u4ef6\u624d\u80fd\u53d1\u751f\u548c\u6301\u7eed\uff08\u7531\u6b64\u533a\u5206\u5148\u53d1\u5185\u6e90\u578b vs \u540e\u53d1\u5916\u6e90\u578b\uff09\u3002", "5. \u5168\u7403\u5316\u7684\u8fc7\u7a0b\uff1a\u5377\u5165\u73b0\u4ee3\u5316\u7684\u56fd\u5bb6\u548c\u5730\u533a\u88ab\u7eb3\u5165\u7d27\u5bc6\u8054\u7cfb\u7684\u4e16\u754c\u6574\u4f53\uff0c\u5b58\u5728\u897f\u65b9\u6587\u5316\u4e0e\u672c\u571f\u6587\u5316\u7684\u7d27\u5f20\u5173\u7cfb\u3002", "6. \u529f\u8fc7\u5e76\u5b58\u7684\u8fc7\u7a0b\uff1a\u5e26\u6765\u7269\u8d28\u6587\u660e\u4e0e\u8fdb\u6b65\u7684\u540c\u65f6\uff0c\u4e5f\u4f34\u968f\u7740\u73af\u5883\u3001\u4f26\u7406\u4e0e\u793e\u4f1a\u95ee\u9898\uff0c\u5f15\u53d1\u5bf9\u73b0\u4ee3\u5316\u7684\u53cd\u601d\u548c\u6279\u5224\u3002", "7. \u5076\u7136\u9996\u5148\u5728\u897f\u65b9\u56fd\u5bb6\u53d1\u751f\uff1a\u5386\u53f2\u4e0a\u73b0\u4ee3\u5316\u9996\u5148\u5728\u897f\u65b9\u5174\u8d77\u662f\u591a\u79cd\u5076\u7136\u56e0\u7d20\u53e0\u52a0\u7684\u7ed3\u679c\uff0c\u5e76\u4e0d\u610f\u5473\u7740\u73b0\u4ee3\u5316\u7b49\u540c\u4e8e\u201c\u897f\u65b9\u5316\u201d\u3002"], "trap": "\u968f\u5802\u6d4b P10 S40 \u8003\u6cd5\uff1a\u5f3a\u8c03\u201c\u7cfb\u7edf\u3001\u957f\u671f\u3001\u6d89\u53ca\u5404\u9886\u57df\u201d\u6b63\u786e\uff1b\u8bf4\u201c\u53ea\u53d1\u751f\u4e8e\u7ecf\u6d4e\u9886\u57df\u201d\u201c\u65f6\u95f4\u77ed\u201d\u201c\u4f20\u7edf\u4e0e\u73b0\u4ee3\u65e0\u65ad\u88c2\u201d\u201c\u4ec5\u5728\u4e1c\u65b9\u53d1\u751f\u201d\u5168\u9519\u3002", "slides": [{"src": "slides/slide_56.jpg", "media": "media/image56.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u73b0\u4ee3\u5316.pdf P7 \u7b2c 25 \u5f20"}]}, {"id": "short_03", "code": "\u7b80\u7b54 03", "section": "short", "sectionName": "\u7b80\u7b54\u9898", "title": "\u793e\u4f1a\u5236\u5ea6\u6784\u6210\u8981\u7d20\u53ca\u529f\u80fd", "answer": "4 \u5927\u6784\u6210\u8981\u7d20 \uff0b 5 \u5927\u591a\u91cd\u529f\u80fd", "source": "\u7b2c\u4e94\u7ae0 \u793e\u4f1a  \u5236\u5ea6.pdf  P5 \u7b2c 20 \u5f20 PPT\u3001P6 \u7b2c 23 \u5f20 PPT", "details": ["\u4e00\u3001\u793e\u4f1a\u5236\u5ea6\u7684 4 \u5927\u6784\u6210\u8981\u7d20\uff1a\u2460 \u4ef7\u503c\u7406\u5ff5\uff08\u5236\u5ea6\u80cc\u540e\u7684\u4fe1\u5ff5\u4e0e\u539f\u5219\uff0c\u5982\u5a5a\u59fb\u81ea\u7531\u3001\u7537\u5973\u5e73\u7b49\uff1b\u5956\u91d1\u5236\u5ea6\u8ffd\u6c42\u9ad8\u6548\u5de5\u4f5c\uff09\uff1b\u2461 \u884c\u52a8\u89c4\u5219\uff08\u5236\u7ea6\u793e\u4f1a\u884c\u52a8\u7684\u6743\u5229\u3001\u8d23\u4efb\u3001\u4e49\u52a1\u3001\u884c\u4e3a\u65b9\u5f0f\u4e0e\u64cd\u4f5c\u7a0b\u5e8f\uff0c\u5206\u4e3a\u660e\u786e\u89c4\u5219\u4e0e\u6a21\u7cca\u89c4\u5219\uff09\uff1b\u2462 \u5236\u7ea6\u5bf9\u8c61\uff08\u5236\u5ea6\u6240\u89c4\u8303\u7684\u4eba\u6216\u7fa4\u4f53\uff0c\u5982\u6625\u8282\u62dc\u5e74\u4e60\u4fd7\u7684\u5bf9\u8c61\uff09\uff1b\u2463 \u9884\u671f\u76ee\u6807\uff08\u5236\u5ea6\u60f3\u8fbe\u6210\u7684\u7ed3\u679c\u548c\u5e0c\u671b\u5b9e\u73b0\u7684\u72b6\u6001\uff0c\u5982\u9ad8\u8003\u3001\u9009\u4e3e\uff09\u3002", "\u4e8c\u3001\u793e\u4f1a\u5236\u5ea6\u7684 5 \u5927\u591a\u91cd\u529f\u80fd\uff1a\u2460 \u5236\u7ea6\u529f\u80fd\uff08\u6700\u57fa\u672c\u529f\u80fd\uff1a\u5bf9\u4eba\u4eec\u7684\u793e\u4f1a\u884c\u52a8\u4f5c\u51fa\u9650\u5b9a\u6216\u660e\u786e\u754c\u9650\uff09\uff1b\u2461 \u534f\u8c03\u529f\u80fd\uff08\u534f\u8c03\u793e\u4f1a\u5173\u7cfb\u3001\u5f62\u6210\u793e\u4f1a\u79e9\u5e8f\u3001\u63d0\u9ad8\u8fd0\u884c\u6548\u7387\uff09\uff1b\u2462 \u9884\u6d4b\u529f\u80fd\uff08\u9650\u5236\u793e\u4f1a\u751f\u6d3b\u4e2d\u7684\u5076\u7136\u6027\u548c\u4e0d\u786e\u5b9a\u6027/\u98ce\u9669\uff09\uff1b\u2463 \u6574\u5408\u529f\u80fd\uff08\u7ef4\u7cfb\u7fa4\u4f53\u4e0e\u793e\u4f1a\u7a33\u5b9a\u8fd0\u884c\uff09\uff1b\u2464 \u6392\u65a5\u529f\u80fd\uff08\u4f34\u968f\u652f\u6301\u529f\u80fd\u51fa\u73b0\uff0c\u5bf9\u8fdd\u80cc\u89c4\u8303\u6216\u7279\u5b9a\u5bf9\u8c61\u4e88\u4ee5\u6392\u65a5\uff0c\u5982\u9000\u4f11\u5236\u5ea6\u7684\u53cc\u5411\u6548\u5e94\uff09\u3002"], "trap": "", "slides": [{"src": "slides/slide_57.jpg", "media": "media/image57.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e94\u7ae0 \u793e\u4f1a  \u5236\u5ea6.pdf P5 \u7b2c 20 \u5f20"}, {"src": "slides/slide_58.jpg", "media": "media/image58.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e94\u7ae0 \u793e\u4f1a  \u5236\u5ea6.pdf P6 \u7b2c 23 \u5f20"}]}, {"id": "essay_01", "code": "\u8bba\u8ff0 01", "section": "essay", "sectionName": "\u8bba\u8ff0\u9898", "title": "\u793e\u4f1a\u53d8\u8fc1\u7684\u5185\u6db5\u3001\u4e3b\u8981\u5f71\u54cd\u56e0\u7d20", "answer": "\u5185\u6db5\uff082 \u6761\u5b9a\u4e49\uff0b\u7279\u5f81/\u89c4\u5f8b\uff09\uff0b 7 \u5927\u4e3b\u8981\u5f71\u54cd\u56e0\u7d20\uff08\u9010\u6761\u7ed3\u5408\u4e2d\u56fd\u73b0\u5b9e\u4e3e\u4f8b\u5c55\u5f00\uff09", "source": "\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u73b0\u4ee3\u5316.pdf  P2 \u7b2c 6\u30018 \u5f20 PPT\uff1b\u300a\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u8fc1\u73b0\u4ee3\u5316.pdf\u300bP4 \u7b2c 15 \u5f20 PPT", "details": ["\u4e00\u3001\u793e\u4f1a\u53d8\u8fc1\u7684\u5185\u6db5\uff1a\u2460 \u4e00\u822c\u5b9a\u4e49\uff1a\u4e00\u5207\u793e\u4f1a\u73b0\u8c61\u53d1\u751f\u53d8\u5316\u7684\u8fc7\u7a0b\u548c\u7ed3\u679c\uff0c\u65e2\u5305\u542b\u793e\u4f1a\u53d1\u5c55\u548c\u8fdb\u6b65\uff0c\u53c8\u5305\u542b\u793e\u4f1a\u505c\u6ede\u548c\u5012\u9000\uff08\u4e2d\u6027\u6982\u5ff5\uff09\u3002\u2461 \u793e\u4f1a\u5b66\u610f\u4e49\u5b9a\u4e49\uff1a\u793e\u4f1a\u7cfb\u7edf\u7684\u7ed3\u6784\u548c\u529f\u80fd\u751f\u6210\u53d8\u5316\u7684\u52a8\u6001\u8fc7\u7a0b\u53ca\u7ed3\u679c\uff08\u7ed3\u6784\u53d8\u8fc1\u9762\u4e34\u89e3\u4f53\u4e0e\u91cd\u7ec4\uff0c\u529f\u80fd\u53d8\u8fc1\u9762\u4e34\u5206\u5316\u4e0e\u6574\u5408\uff09\u3002\u2462 \u7279\u70b9\uff1a\u4e2d\u6027\u3001\u5ba2\u89c2\u6027\uff08\u4e0d\u5b8c\u5168\u4ee5\u4eba\u7684\u610f\u5fd7\u4e3a\u8f6c\u79fb\uff0c\u81ea\u7136\u5386\u53f2\u8fc7\u7a0b\uff09\u3001\u7fa4\u4f53\u6027\u3001\u5fc5\u7136\u6027\u3001\u5168\u9762\u6027\u3001\u524d\u8fdb\u6027\u3001\u975e\u7ebf\u6027\u7b49\u3002\u2463 \u4e00\u822c\u89c4\u5f8b\uff1a\u5b8f\u89c2\uff08\u751f\u4ea7\u529b\u4e0e\u751f\u4ea7\u5173\u7cfb\u3001\u7ecf\u6d4e\u57fa\u7840\u4e0e\u4e0a\u5c42\u5efa\u7b51\u77db\u76fe\u8fd0\u52a8\uff09\u3001\u4e2d\u89c2\uff08\u5206\u5316\u6574\u5408\u3001\u6280\u672f\u4f20\u64ad\u4e0e\u6587\u5316\u9002\u5e94\uff09\u3001\u5fae\u89c2\uff08\u884c\u4e3a\u6a21\u5f0f\u8f6c\u5316\u53ca\u89d2\u8272\u53d8\u5316\uff09\u3002", "\u4e8c\u3001\u793e\u4f1a\u53d8\u8fc1\u7684 7 \u5927\u4e3b\u8981\u5f71\u54cd\u56e0\u7d20\uff08\u52a1\u5fc5\u5c55\u5f00\u5e76\u4e3e\u4f8b\uff09\uff1a\uff081\uff09\u73af\u5883\u53d8\u8fc1\uff1a\u57fa\u672c\u524d\u63d0\uff08\u6761\u4ef6\uff09\u2014\u2014\u81ea\u7136\u8d44\u6e90\u3001\u6c14\u5019\u751f\u6001\u53d8\u5316\u7ea6\u675f\u793e\u4f1a\u53d1\u5c55\uff08\u5982\u53cc\u78b3\u76ee\u6807\u4e0e\u7eff\u8272\u8f6c\u578b\uff09\uff1b\n\uff082\uff09\u7ecf\u6d4e\u53d1\u5c55\uff1a\u6700\u91cd\u8981\u56e0\u7d20\u3001\u6700\u4e3b\u8981\u5185\u5bb9\u2014\u2014\u751f\u4ea7\u529b\u63d0\u5347\u4e0e\u4ea7\u4e1a\u5347\u7ea7\u9a71\u52a8\u793e\u4f1a\u8dc3\u8fc1\uff08\u5982\u6539\u9769\u5f00\u653e\u4e0e\u6570\u5b57\u7ecf\u6d4e\uff09\uff1b\n\uff083\uff09\u4eba\u53e3\u53d8\u52a8\uff1a\u4eba\u53e3\u89c4\u6a21\u3001\u5e74\u9f84\u7ed3\u6784\u3001\u8fc1\u79fb\u6d41\u52a8\uff08\u5982\u5c11\u5b50\u5316\u3001\u8001\u9f84\u5316\u5012\u903c\u517b\u8001\u4e0e\u751f\u80b2\u653f\u7b56\u8c03\u6574\uff09\uff1b\n\uff084\uff09\u793e\u4f1a\u7ed3\u6784\u53d8\u8fc1\uff1a\u793e\u4f1a\u529f\u80fd\u6027\u7ed3\u6784\u3001\u793e\u4f1a\u6210\u5458\u5730\u4f4d\u7ed3\u6784\u7684\u53d8\u52a8\uff08\u5982\u4e2d\u4ea7\u7fa4\u4f53\u58ee\u5927\u3001\u65b0\u793e\u4f1a\u9636\u5c42\u5174\u8d77\uff09\uff1b\n\uff085\uff09\u751f\u6d3b\u65b9\u5f0f\u53d8\u8fc1\uff1a\u884c\u4e3a\u4e60\u60ef\u7684\u6f14\u53d8\uff08\u5982\u51fa\u884c\u65b9\u5f0f\u4ece\u6b65\u884c/\u81ea\u884c\u8f66\u5230\u9ad8\u94c1/\u65b0\u80fd\u6e90\u6c7d\u8f66\u4e0e\u79fb\u52a8\u652f\u4ed8\uff09\uff1b\n\uff086\uff09\u79d1\u5b66\u6280\u672f\u8fdb\u6b65\uff1a\u77e5\u8bc6\u7cfb\u7edf\u66f4\u65b0\u5e26\u6765\u9769\u547d\u6027\u5f71\u54cd\uff08\u5982\u4e92\u8054\u7f51\u3001\u4eba\u5de5\u667a\u80fd\u91cd\u5851\u751f\u4ea7\u4e0e\u4ea4\u5f80\u65b9\u5f0f\uff09\uff1b\n\uff087\uff09\u6587\u5316\u5b17\u53d8\uff1a\u6587\u5316\u5185\u5bb9\u6216\u7ed3\u6784\u7684\u53d8\u5316\uff08\u6838\u5fc3\u662f\u4ef7\u503c\u89c2\u6f14\u53d8\uff0c\u5982\u6d88\u8d39\u89c2\u3001\u5a5a\u604b\u89c2\u7684\u73b0\u4ee3\u8f6c\u578b\uff09\u3002", "\u4e09\u3001\u603b\u7ed3\u5347\u534e\uff08\u8bba\u8ff0\u52a0\u5206\uff09\uff1a\u793e\u4f1a\u53d8\u8fc1\u662f\u591a\u91cd\u56e0\u7d20\u4ea4\u7ec7\u5408\u529b\u7684\u7cfb\u7edf\u7ed3\u679c\uff1b\u5728\u4e2d\u56fd\u5f0f\u73b0\u4ee3\u5316\u8fdb\u7a0b\u4e2d\uff0c\u5e94\u4ee5\u65b0\u53d1\u5c55\u7406\u5ff5\uff08\u521b\u65b0\u3001\u534f\u8c03\u3001\u7eff\u8272\u3001\u5f00\u653e\u3001\u5171\u4eab\uff09\u4e3a\u5148\u5bfc\uff0c\u7edf\u7b79\u53d1\u5c55\u4e0e\u7a33\u5b9a\u3002"], "trap": "", "slides": [{"src": "slides/slide_59.jpg", "media": "media/image59.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u73b0\u4ee3\u5316.pdf P2 \u7b2c 6 \u5f20"}, {"src": "slides/slide_60.jpg", "media": "media/image60.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u516b\u7ae0 \u793e\u4f1a\u53d8\u8fc1\u73b0\u4ee3\u5316.pdf P4 \u7b2c 15 \u5f20"}]}, {"id": "essay_02", "code": "\u8bba\u8ff0 02", "section": "essay", "sectionName": "\u8bba\u8ff0\u9898", "title": "\u5206\u6790\u5f53\u4ee3\u4e2d\u56fd\u4e3b\u8981\u793e\u4f1a\u95ee\u9898", "answer": "\u6982\u5ff5\u4e0e\u7279\u5f81\u5207\u5165 \uff0b 9 \u5927\u4e3b\u8981\u793e\u4f1a\u95ee\u9898\u9010\u9879\u5256\u6790 \uff0b \u6cbb\u7406\u5bf9\u7b56\u6536\u5c3e", "source": "\u7b2c\u5341\u7ae0 \u793e\u4f1a\u95ee\u9898\u4e0e\u793e\u4f1a\u6cbb\u7406.pdf  P2 \u7b2c 7 \u5f20 PPT\u3001P4 \u7b2c 15\u201318 \u5f20 PPT\u3001P7 \u7b2c 26 \u5f20 PPT", "details": ["\u4e00\u3001\u5207\u5165\u4e0e\u7279\u5f81\uff1a\u793e\u4f1a\u95ee\u9898\u5177\u6709\u4e8b\u5b9e\u6027\u3001\u4ef7\u503c\u6027\u3001\u8fc7\u7a0b\u6027\u3001\u7834\u574f\u6027\u3001\u590d\u5408\u6027\u3001\u666e\u904d\u6027\uff08\u53d8\u5f02\u6027\uff09\u3002\u5f53\u4ee3\u4e2d\u56fd\u5904\u4e8e\u5feb\u901f\u793e\u4f1a\u8f6c\u578b\u671f\uff0c\u4f20\u7edf\u4e0e\u73b0\u4ee3\u95ee\u9898\u53e0\u52a0\u4ea4\u7ec7\u3002", "\u4e8c\u3001\u5f53\u4ee3\u4e2d\u56fd 9 \u5927\u4e3b\u8981\u793e\u4f1a\u95ee\u9898\uff08\u6309 PPT \u5e8f\u53f7\u5168\u9762\u8986\u76d6\uff0c\u62e9 4\uff5e5 \u9879\u91cd\u70b9\u6df1\u6316\uff09\uff1a\u2460 \u4eba\u53e3\u95ee\u9898\uff1a\u51fa\u751f\u7387\u964d\u4f4e\u3001\u52b3\u52a8\u529b\u4eba\u53e3\u51cf\u5c11\u3001\u8001\u9f84\u4eba\u53e3\u5360\u6bd4\u4e0a\u5347\uff08\u53ef\u7ed3\u5408\u8ba1\u5212\u751f\u80b2\u2192\u4e8c\u5b69\u2192\u4e09\u5b69\u53ca\u751f\u80b2\u53cb\u597d\u578b\u793e\u4f1a\u5efa\u8bbe\u4f5c\u7b54\uff09\uff1b\n\u2461 \u8d2b\u56f0\u95ee\u9898\uff1a\u8131\u8d2b\u653b\u575a\u540e\u5b9e\u73b0\u4ece\u201c\u7edd\u5bf9\u8d2b\u56f0\u201d\u5411\u201c\u76f8\u5bf9\u8d2b\u56f0\u201d\u7684\u5386\u53f2\u6027\u8f6c\u53d8\uff0c\u91cd\u5728\u5efa\u7acb\u9632\u8fd4\u8d2b\u4e0e\u5171\u540c\u5bcc\u88d5\u957f\u6548\u673a\u5236\uff1b\n\u2462 \u6536\u5165\u5dee\u8ddd\u95ee\u9898\uff1a\u57ce\u4e61\u6536\u5165\u5dee\u8ddd\u3001\u533a\u57df\u5dee\u8ddd\u4e0e\u5c45\u6c11\u5185\u90e8\u5dee\u8ddd\u5e76\u5b58\uff0c\u9700\u5b8c\u5584\u521d\u6b21\u5206\u914d\u3001\u518d\u5206\u914d\u4e0e\u7b2c\u4e09\u6b21\u5206\u914d\uff1b\n\u2463 \u4f4f\u623f\u95ee\u9898\uff1a\u5927\u57ce\u5e02\u9ad8\u623f\u4ef7\u4e0e\u5c45\u4f4f\u6210\u672c\u3001\u4fdd\u969c\u6027\u4f4f\u623f\u4f9b\u7ed9\u53ca\u57ce\u9547\u4f4f\u623f\u7ed3\u6784\u5931\u8861\uff08PPT \u63d0\u201c\u4e09\u79cd\u8868\u73b0\u201d\uff09\uff1b\n\u2464 \u8150\u8d25\u95ee\u9898\uff1a\u6743\u529b\u5bfb\u79df\u5f15\u53d1\u7684\u793e\u4f1a\u95ee\u9898\uff0c\u4fb5\u8680\u653f\u6cbb\u751f\u6001\u4e0e\u793e\u4f1a\u4fe1\u4efb\uff0c\u987b\u4ee5\u96f6\u5bb9\u5fcd\u6001\u5ea6\u63a8\u8fdb\u81ea\u6211\u9769\u547d\uff1b\n\u2465 \u72af\u7f6a\u95ee\u9898\uff1a\u7c7b\u578b\u65e5\u8d8b\u7e41\u591a\u590d\u6742\uff08\u5c24\u5176\u9700\u5173\u6ce8\u672a\u6210\u5e74\u4eba\u8fdd\u6cd5\u72af\u7f6a\u4e0e\u65b0\u578b\u7535\u4fe1\u7f51\u7edc\u72af\u7f6a\uff09\uff1b\n\u2466 \u7f51\u7edc\u793e\u4f1a\u95ee\u9898\uff1a\u8f6c\u578b\u4f34\u751f\u7684\u65b0\u578b\u793e\u4f1a\u95ee\u9898\uff08\u8c23\u8a00\u3001\u7f51\u66b4\u3001\u9690\u79c1\u6cc4\u9732\u3001\u7b97\u6cd5\u6210\u763e\u4e0e\u4fe1\u606f\u8327\u623f\uff09\uff1b\n\u2467 \u79d1\u6280\u793e\u4f1a\u95ee\u9898\uff1a\u79d1\u6280\u6539\u53d8\u751f\u6d3b\u7684\u540c\u65f6\u51b2\u51fb\u4f26\u7406\u9053\u5fb7\u89c4\u8303\uff08\u5982 AI \u4f26\u7406\u3001\u57fa\u56e0\u6280\u672f\u8fb9\u754c\u3001\u5c31\u4e1a\u66ff\u4ee3\u7126\u8651\uff09\uff1b\n\u2468 \u7a81\u53d1\u516c\u5171\u4e8b\u4ef6\u95ee\u9898\uff1a\u81ea\u7136\u707e\u5bb3\u3001\u4e8b\u6545\u707e\u96be\u3001\u516c\u5171\u536b\u751f\u4e8b\u4ef6\u3001\u793e\u4f1a\u5b89\u5168\u4e8b\u4ef6\u7b49\u98ce\u9669\u9632\u63a7\u6311\u6218\u3002", "\u4e09\u3001\u6cbb\u7406\u8def\u5f84\u6536\u5c3e\uff1a\u4f9d\u6258\u201c\u5171\u5efa\u3001\u5171\u6cbb\u3001\u5171\u4eab\u201d\u793e\u4f1a\u6cbb\u7406\u683c\u5c40\uff0c\u8d2f\u5f7b 28 \u5b57\u65b9\u9488\uff08\u515a\u59d4\u9886\u5bfc\u3001\u653f\u5e9c\u8d1f\u8d23\u3001\u6c11\u4e3b\u534f\u5546\u3001\u793e\u4f1a\u534f\u540c\u3001\u516c\u4f17\u53c2\u4e0e\u3001\u6cd5\u6cbb\u4fdd\u969c\u3001\u79d1\u6280\u652f\u6491\uff09\uff0c\u5efa\u8bbe\u4eba\u4eba\u6709\u8d23\u3001\u4eba\u4eba\u5c3d\u8d23\u3001\u4eba\u4eba\u4eab\u6709\u7684\u793e\u4f1a\u6cbb\u7406\u5171\u540c\u4f53\u3002"], "trap": "", "slides": [{"src": "slides/slide_61.jpg", "media": "media/image61.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u5341\u7ae0 \u793e\u4f1a\u95ee\u9898\u4e0e\u793e\u4f1a\u6cbb\u7406.pdf P4 \u7b2c 15 \u5f20"}]}, {"id": "case_01", "code": "\u7efc\u5408\u5206\u6790 01", "section": "case", "sectionName": "\u7efc\u5408\u5206\u6790\u9898", "title": "\u5206\u6790\u5f53\u4ee3\u6211\u56fd\u57ce\u4e61\u53d1\u5c55\u73b0\u72b6", "answer": "\u7406\u8bba\u80cc\u666f\uff08\u9a6c\u514b\u601d/\u5218\u6613\u65af\u4e8c\u5143\u7ed3\u6784\uff09\uff0b PPT 3 \u5927\u6838\u5fc3\u73b0\u72b6 \uff0b \u6570\u636e\u4e0e\u6df1\u5c42\u6210\u56e0\u5256\u6790", "source": "\u7b2c\u4e03\u7ae0 \u793e\u533a\u4e0e\u57ce\u9547\u5316.pdf  P7 \u7b2c 27\u201328 \u5f20 PPT\u3001P9 \u7b2c 35\u201336 \u5f20 PPT\u3001P10 \u7b2c 37 \u5f20 PPT", "details": ["\u4e00\u3001\u5386\u53f2\u4e0e\u7406\u8bba\u80cc\u666f\uff1a\u9a6c\u514b\u601d\u8bba\u8ff0\u8fc7\u793e\u4f1a\u751f\u4ea7\u529b\u53d1\u5c55\u5f15\u8d77\u57ce\u4e61\u5206\u79bb\u3001\u6700\u7ec8\u8d70\u5411\u57ce\u4e61\u878d\u5408\u7684\u89c4\u5f8b\uff1b\u963f\u745f\u00b7\u5218\u6613\u65af\u63d0\u51fa\u201c\u4e8c\u5143\u7ecf\u6d4e\u7ed3\u6784\u7406\u8bba\u201d\uff08\u4f20\u7edf\u519c\u4e1a\u519c\u6751\u90e8\u95e8 vs \u73b0\u4ee3\u57ce\u5e02\u5de5\u4e1a\u90e8\u95e8\uff09\u3002\u6211\u56fd\u5386\u53f2\u4e0a\u5f62\u6210\u7684\u57ce\u4e61\u5206\u5272\u4e8c\u5143\u7ed3\u6784\u662f\u5f53\u524d\u73b0\u72b6\u7684\u6df1\u5c42\u5236\u5ea6\u6839\u6e90\u3002", "\u4e8c\u3001\u5f53\u4ee3\u6211\u56fd\u57ce\u4e61\u53d1\u5c55\u73b0\u72b6\uff08PPT 3 \u6761\u6838\u5fc3\u7ed3\u8bba\uff0c\u5fc5\u987b\u5b8c\u6574\u5199\u51fa\uff09\uff1a1. \u5de5\u519c\u4e1a\u53d1\u5c55\u548c\u5931\u8c03\u5e76\u5b58\uff1a\u5de5\u4e1a\u5316\u4e0e\u57ce\u9547\u5316\u5feb\u901f\u63a8\u8fdb\uff082023 \u5e74\u57ce\u9547\u5316\u7387\u8fbe 66.2%\uff0c\u6539\u9769\u5f00\u653e\u540e\u8fdb\u5165\u5feb\u901f\u53d1\u5c55\u9636\u6bb5\uff0c\u4f46\u6574\u4f53\u6c34\u5e73\u4ecd\u76f8\u5bf9\u504f\u4f4e\uff09\uff0c\u540c\u65f6\u519c\u4e1a\u73b0\u4ee3\u5316\u6ede\u540e\u4e8e\u5de5\u4e1a\u5316\uff1b\n2. \u57ce\u4e61\u5dee\u8ddd\u4f9d\u7136\u5f88\u5927\uff1a\u4f53\u73b0\u5728\u5c45\u6c11\u4eba\u5747\u53ef\u652f\u914d\u6536\u5165\u3001\u57fa\u7840\u8bbe\u65bd\u5efa\u8bbe\u3001\u6559\u80b2\u533b\u7597\u7b49\u57fa\u672c\u516c\u5171\u670d\u52a1\u3001\u793e\u4f1a\u4fdd\u969c\u4e0e\u6587\u5316\u751f\u6d3b\u7b49\u591a\u4e2a\u7ef4\u5ea6\uff1b\n3. \u53d1\u5c55\u8981\u7d20\u4ece\u519c\u6751\u5411\u57ce\u5e02\u5355\u5411\u6d41\u52a8\uff1a\u52b3\u52a8\u529b\uff08\u9752\u58ee\u5e74\u5916\u6d41\u5e26\u6765\u519c\u6751\u201c\u7a7a\u5fc3\u5316\u201d\u4e0e\u7559\u5b88\u95ee\u9898\uff09\u3001\u571f\u5730\u3001\u8d44\u91d1\u4e0e\u4eba\u624d\u957f\u671f\u7531\u519c\u6751\u5355\u5411\u6d41\u5411\u57ce\u5e02\uff0c\u96be\u4ee5\u5f62\u6210\u53cc\u5411\u5faa\u73af\u3002", "\u4e09\u3001\u7efc\u5408\u8bc4\u4ef7\uff1a\u57ce\u4e61\u4e8c\u5143\u7ed3\u6784\u867d\u5728\u8131\u8d2b\u653b\u575a\u548c\u4e61\u6751\u632f\u5174\u4e2d\u660e\u663e\u7f13\u89e3\uff0c\u4f46\u53d1\u5c55\u4e0d\u5e73\u8861\u4e0d\u5145\u5206\u4ecd\u662f\u5236\u7ea6\u4e2d\u56fd\u5f0f\u73b0\u4ee3\u5316\u4e0e\u5171\u540c\u5bcc\u88d5\u7684\u7a81\u51fa\u77ed\u677f\uff0c\u56e0\u6b64\u5fc5\u987b\u4ece\u201c\u57ce\u5e02\u504f\u5411\u3001\u57ce\u4e61\u5206\u6cbb\u201d\u8f6c\u5411\u201c\u57ce\u4e61\u7edf\u7b79\u4e0e\u878d\u5408\u53d1\u5c55\u201d\u3002"], "trap": "", "slides": [{"src": "slides/slide_62.jpg", "media": "media/image62.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e03\u7ae0 \u793e\u533a\u4e0e\u57ce\u9547\u5316.pdf P10 \u7b2c 37 \u5f20"}]}, {"id": "case_02", "code": "\u7efc\u5408\u5206\u6790 02", "section": "case", "sectionName": "\u7efc\u5408\u5206\u6790\u9898", "title": "\u5982\u4f55\u7edf\u7b79\u63a8\u8fdb\u57ce\u4e61\u53d1\u5c55", "answer": "\u4e09\u5927\u539f\u5219 \uff0b \u516d\u5927\u4e3b\u8981\u63aa\u65bd \uff0b \u8054\u7cfb\u4e61\u6751\u632f\u5174\u4e0e\u65b0\u578b\u57ce\u9547\u5316\u843d\u5730", "source": "\u7b2c\u4e03\u7ae0 \u793e\u533a\u4e0e\u57ce\u9547\u5316.pdf  P10 \u7b2c 38\u201339 \u5f20 PPT", "details": ["\u4e00\u3001\u5fc5\u987b\u575a\u6301\u7684 3 \u5927\u539f\u5219\uff08\u4f53\u5236\u521b\u65b0\u524d\u63d0\uff09\uff1a1. \u57ce\u4e61\u4f18\u52bf\u4e92\u8865\u539f\u5219\uff1a\u63a8\u52a8\u53d1\u5c55\u8981\u7d20\u5728\u57ce\u4e61\u4e4b\u95f4\u5408\u7406\u53cc\u5411\u6d41\u52a8\u3001\u4f18\u5316\u7ec4\u5408\uff0c\u6700\u7ec8\u5b9e\u73b0\u57ce\u4e61\u4e00\u4f53\u5316\uff1b\n2. \u56e0\u5730\u5236\u5b9c\u3001\u5206\u7c7b\u6307\u5bfc\u539f\u5219\uff1a\u6b63\u89c6\u533a\u57df\u5dee\u5f02\uff0c\u63a2\u7d22\u5404\u5177\u7279\u8272\u3001\u7b26\u5408\u5b9e\u9645\u7684\u53d1\u5c55\u4e4b\u8def\uff08\u907f\u514d\u201c\u4e00\u5200\u5207\u201d\uff09\uff1b\n3. \u653f\u5e9c\u5f15\u5bfc\u3001\u5e02\u573a\u8fd0\u4f5c\u539f\u5219\uff1a\u5c06\u7edf\u7b79\u57ce\u4e61\u89c6\u4e3a\u7cfb\u7edf\u5de5\u7a0b\uff0c\u653f\u5e9c\u4e3b\u5bfc\u89c4\u5212\u4e0e\u5236\u5ea6\u4f9b\u7ed9\uff0c\u5145\u5206\u53d1\u6325\u5e02\u573a\u914d\u7f6e\u8d44\u6e90\u7684\u51b3\u5b9a\u6027\u4f5c\u7528\u3002", "\u4e8c\u3001\u7edf\u7b79\u57ce\u4e61\u7ecf\u6d4e\u793e\u4f1a\u878d\u5408\u53d1\u5c55\u7684 6 \u5927\u4e3b\u8981\u63aa\u65bd\uff08PPT \u539f\u6761\u9010\u9879\u5c55\u5f00\uff09\uff1a1. \u7edf\u7b79\u57ce\u4e61\u571f\u5730\u5229\u7528\u548c\u57ce\u4e61\u89c4\u5212\uff1a\u7834\u9664\u57ce\u4e61\u5206\u6cbb\u89c4\u5212\u58c1\u5792\uff0c\u5efa\u7acb\u7a7a\u95f4\u534f\u8c03\u7684\u591a\u89c4\u5408\u4e00\u683c\u5c40\uff0c\u63d0\u9ad8\u571f\u5730\u96c6\u7ea6\u5229\u7528\u6548\u7387\uff1b\n2. \u7edf\u7b79\u57ce\u4e61\u4ea7\u4e1a\u53d1\u5c55\uff1a\u63a8\u8fdb\u519c\u6751\u4e00\u4e8c\u4e09\u4ea7\u4e1a\u878d\u5408\uff0c\u6784\u5efa\u201c\u4ee5\u5de5\u4fc3\u519c\u3001\u4ee5\u57ce\u5e26\u4e61\u201d\u73b0\u4ee3\u4ea7\u4e1a\u4f53\u7cfb\uff08\u53e6\u636e PPT P5 S20 \u63d0\u9192\uff0c\u4e61\u6751\u632f\u5174\u8def\u5f84\u7684\u201c\u6838\u5fc3\u662f\u4e61\u6751\u6cbb\u7406\u95ee\u9898\u201d\uff0c\u4ea7\u4e1a\u53d1\u5c55\u5c5e\u4e09\u4ea7\u878d\u5408\u4e0e\u652f\u6301\u4fdd\u62a4\u7ef4\u5ea6\uff09\uff1b\n3. \u7edf\u7b79\u57ce\u4e61\u57fa\u7840\u8bbe\u65bd\u5efa\u8bbe\u548c\u516c\u5171\u670d\u52a1\uff1a\u52a0\u5feb\u6c34\u7535\u7f51\u8def\u3001\u51b7\u94fe\u7269\u6d41\u5411\u519c\u6751\u5ef6\u4f38\uff0c\u63a8\u52a8\u6559\u80b2\u3001\u533b\u7597\u3001\u517b\u8001\u7b49\u57fa\u672c\u516c\u5171\u670d\u52a1\u5747\u7b49\u5316\uff1b\n4. \u7edf\u7b79\u57ce\u4e61\u52b3\u52a8\u5c31\u4e1a\uff1a\u6d88\u9664\u5c31\u4e1a\u6b67\u89c6\u4e0e\u5236\u5ea6\u969c\u788d\uff0c\u52a0\u5f3a\u519c\u6c11\u5de5\u804c\u4e1a\u6280\u80fd\u57f9\u8bad\uff0c\u5b8c\u5584\u57ce\u4e61\u4e00\u4f53\u5316\u5c31\u4e1a\u5e02\u573a\u4e0e\u6743\u76ca\u4fdd\u969c\uff1b\n5. \u7edf\u7b79\u57ce\u4e61\u793e\u4f1a\u6cbb\u7406\uff1a\u5065\u5168\u515a\u59d4\u9886\u5bfc\u3001\u81ea\u6cbb\u6cd5\u6cbb\u5fb7\u6cbb\u76f8\u7ed3\u5408\u7684\u57fa\u5c42\u6cbb\u7406\u4f53\u7cfb\uff0c\u6fc0\u6d3b\u201c\u4e94\u793e\u8054\u52a8\u201d\u4e0e\u6751\u6c11\u81ea\u6cbb\u6d3b\u529b\uff1b\n6. \u63a8\u8fdb\u6237\u7c4d\u5236\u5ea6\u6539\u9769\uff1a\u6709\u5e8f\u63a8\u8fdb\u519c\u4e1a\u8f6c\u79fb\u4eba\u53e3\u5e02\u6c11\u5316\uff0c\u7834\u9664\u9644\u7740\u5728\u6237\u7c4d\u4e0a\u7684\u798f\u5229\u4e0e\u516c\u5171\u670d\u52a1\u5dee\u522b\uff0c\u6253\u901a\u57ce\u4e61\u8981\u7d20\u53cc\u5411\u6d41\u52a8\u901a\u9053\u3002", "\u4e09\u3001\u603b\u7ed3\u843d\u811a\uff1a\u7edf\u7b79\u57ce\u4e61\u53d1\u5c55\u4e0d\u4ec5\u662f\u7f29\u5c0f\u6536\u5165\u5dee\u8ddd\u7684\u7ecf\u6d4e\u5de5\u7a0b\uff0c\u66f4\u662f\u5b9e\u73b0\u4e2d\u56fd\u5f0f\u73b0\u4ee3\u5316\u3001\u8fc8\u5411\u5171\u540c\u5bcc\u88d5\u4e0e\u6784\u5efa\u548c\u8c10\u793e\u4f1a\u7ed3\u6784\u7684\u5168\u5c40\u6027\u6218\u7565\u3002"], "trap": "", "slides": [{"src": "slides/slide_63.jpg", "media": "media/image63.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e03\u7ae0 \u793e\u533a\u4e0e\u57ce\u9547\u5316.pdf P10 \u7b2c 38 \u5f20"}, {"src": "slides/slide_64.jpg", "media": "media/image64.jpg", "caption": "\u539f\u7248 PPT\uff1a\u7b2c\u4e03\u7ae0 \u793e\u533a\u4e0e\u57ce\u9547\u5316.pdf P10 \u7b2c 39 \u5f20"}]}], "quizzes": [{"id": "quiz_01", "chapter": "\u5bfc\u8bba", "qtype": "\u5355\u9009", "prompt": "1834 \u5e74\u201c\u793e\u4f1a\u5b66\u201d\u8bde\u751f\u5176\u521b\u59cb\u4eba\u662f\uff1f", "answer": "\u5965\u53e4\u65af\u7279\u00b7\u5b54\u5fb7", "source": "\u5bfc\u8bba P6 S21"}, {"id": "quiz_02", "chapter": "\u5bfc\u8bba", "qtype": "\u591a\u9009", "prompt": "\u897f\u65b9\u793e\u4f1a\u5b66\u201c\u4e09\u9a7e\u9a6c\u8f66\u201d\u4ee3\u8868\u4eba\u7269\uff1f", "answer": "\u6d82\u5c14\u5e72\u3001\u9a6c\u514b\u601d\u3001\u97e6\u4f2f\uff08\u6392\u9664\u5e15\u68ee\u65af\uff09", "source": "\u5bfc\u8bba P10 S38"}, {"id": "quiz_03", "chapter": "\u5bfc\u8bba", "qtype": "\u5355\u9009", "prompt": "\u8d39\u5b5d\u901a\u5b9a\u4e49\u793e\u4f1a\u5b66\u7814\u7a76\u7684\u4e3b\u8981\u5bf9\u8c61\uff1f", "answer": "\u793e\u4f1a\u7684\u7ed3\u6784\u548c\u529f\u80fd\uff08\u6ce8\uff1a\u826f\u6027\u8fd0\u884c\u7cfb\u90d1\u676d\u751f\uff09", "source": "\u5bfc\u8bba P10 S39"}, {"id": "quiz_04", "chapter": "\u5bfc\u8bba", "qtype": "\u5355\u9009", "prompt": "\u4e2d\u5171\u6700\u65e9\u6ce8\u91cd\u793e\u4f1a\u8c03\u67e5\u7684\u9886\u5bfc\u4eba\u4e4b\u4e00\uff1f\uff08D \u9879\u4e3a\u674e\u8fbe\uff09", "answer": "\u6bdb\u6cfd\u4e1c", "source": "\u5bfc\u8bba P10 S40"}, {"id": "quiz_05", "chapter": "\u5bfc\u8bba", "qtype": "\u591a\u9009", "prompt": "\u5b66\u4e60\u793e\u4f1a\u5b66\u7684\u610f\u4e49\u5305\u62ec\uff1f", "answer": "\u8ba4\u8bc6\u89c4\u5f8b/\u793e\u4f1a\u6cbb\u7406/\u4e61\u6751\u632f\u5174/\u73b0\u4ee3\u5316\u5f3a\u56fd\uff08\u5168\u9009\uff09", "source": "\u5bfc\u8bba P11 S41"}, {"id": "quiz_06", "chapter": "\u7b2c1\u7ae0", "qtype": "\u5355\u9009", "prompt": "65 \u5c81\u53ca\u4ee5\u4e0a\u4eba\u53e3\u5360\uff08\uff09\u8868\u793a\u8fdb\u5165\u8001\u5e74\u578b\u793e\u4f1a\uff1f", "answer": "7%\uff08\u8fdb\u5165/\u8f7b\u5ea6\u8001\u5e74\u578b\uff09", "source": "\u7b2c1\u7ae0 P13 S51"}, {"id": "quiz_07", "chapter": "\u7b2c1\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u5170\u5fb7\u91cc\u4eba\u53e3\u8f6c\u53d8\u7406\u8bba\u7b2c\u4e09\u9636\u6bb5\u7279\u5f81\uff1f", "answer": "\u4f4e\u51fa\u751f\u7387\u3001\u4f4e\u6b7b\u4ea1\u7387\u3001\u4f4e\u589e\u957f\u7387", "source": "\u7b2c1\u7ae0 P13 S52"}, {"id": "quiz_08", "chapter": "\u7b2c1\u7ae0", "qtype": "\u591a\u9009*", "prompt": "\u201c\u4eba\u56e0\u5177\u5907\u6587\u5316\u800c\u72ec\u4e00\u65e0\u4e8c\u201d\u4f53\u73b0\uff08\uff09\u4ef7\u503c\u89c2\uff1f", "answer": "\u4ec5\u201c\u4eba\u7c7b\u4f8b\u5916\u8303\u5f0f\u201d\uff08\u539f\u9898\u8bef\u6807\u591a\u9009\uff09", "source": "\u7b2c1\u7ae0 P14 S53"}, {"id": "quiz_09", "chapter": "\u7b2c1\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u4e3a\u4ec0\u4e48\u7269\u8d28\u8d44\u6599\u751f\u4ea7\u662f\u793e\u4f1a\u5b58\u5728\u548c\u53d1\u5c55\u7684\u57fa\u7840\uff1f", "answer": "\u662f\u6700\u57fa\u672c\u7684\u5b9e\u8df5\u6d3b\u52a8\uff0c\u63d0\u4f9b\u751f\u5b58\u6240\u9700", "source": "\u7b2c1\u7ae0 P14 S54"}, {"id": "quiz_10", "chapter": "\u7b2c1\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u6587\u5316\u7684\u7279\u5f81\u5305\u62ec\u4ee5\u4e0b\u54ea\u4e9b\uff1f", "answer": "\u8d85\u751f\u7269\u6027/\u5168\u62ec\u6574\u4f53\u6027/\u8c61\u5f81\u6027/\u4f20\u64ad\u53d8\u8fc1\u6027\uff08\u6392\u4e2a\u4f53\u79c1\u6709\u6027\uff09", "source": "\u7b2c1\u7ae0 P14 S55"}, {"id": "quiz_11", "chapter": "\u7b2c1\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u4e0b\u5217\u54ea\u4e00\u9879\u4e0d\u5c5e\u4e8e\u6587\u5316\u7684\u57fa\u672c\u529f\u80fd\uff1f", "answer": "\u63a8\u52a8\u7ecf\u6d4e\u5feb\u901f\u589e\u957f", "source": "\u7b2c1\u7ae0 P14 S56"}, {"id": "quiz_12", "chapter": "\u7b2c2\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u9a6c\u514b\u601d\u4e3b\u4e49\u8ba4\u4e3a\u4eba\u7684\u672c\u8d28\u662f\u4ec0\u4e48\uff1f", "answer": "\u793e\u4f1a\u5173\u7cfb\u7684\u603b\u548c", "source": "\u7b2c2\u7ae0 P9 S35\uff08\u91cd\u590d\u89c1\u5f02\u7248S36\uff09"}, {"id": "quiz_13", "chapter": "\u7b2c2\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u793e\u4f1a\u7ed3\u6784\u7684\u8981\u7d20\u6216\u57fa\u672c\u5355\u4f4d\u6709\uff1f", "answer": "\u7fa4\u4f53\u3001\u7ec4\u7ec7\u3001\u89d2\u8272\u3001\u793e\u533a\uff08\u5168\u9009\uff09", "source": "\u7b2c2\u7ae0 P9 S36"}, {"id": "quiz_14", "chapter": "\u7b2c2\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u793e\u4f1a\u4ea4\u5f80\u7684\u6e90\u5934\u662f\uff1f", "answer": "\u4eba\u7684\u9700\u8981\uff08\u6ce8\u610f\u4e0e\u201c\u57fa\u7840\uff1d\u751f\u4ea7\u6d3b\u52a8\u201d\u533a\u5206\uff09", "source": "\u7b2c2\u7ae0 P10 S37"}, {"id": "quiz_15", "chapter": "\u7b2c2\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u5e38\u89c1\u7684\u793e\u4f1a\u5316\u7c7b\u578b\u4e0d\u5305\u62ec\uff1f", "answer": "\u9006\u793e\u4f1a\u5316\uff08PPT \u4fa7\u91cd\u521d\u7ea7/\u7ee7\u7eed/\u518d\u4e09\u7c7b\uff09", "source": "\u7b2c2\u7ae0 P10 S38"}, {"id": "quiz_16", "chapter": "\u7b2c2\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u201c\u4e09\u5c81\u770b\u5927\uff0c\u4e03\u5c81\u770b\u8001\u201d\u4f53\u73b0\u4e86\uff1f", "answer": "\u513f\u7ae5\u671f\u7684\u793e\u4f1a\u5316", "source": "\u7b2c2\u7ae0 P10 S39"}, {"id": "quiz_17", "chapter": "\u7b2c2\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u793e\u4f1a\u5316\u7684\u57fa\u672c\u529f\u80fd\u5305\u62ec\uff1f", "answer": "\u6587\u5316\u4f20\u627f\u3001\u4e2a\u6027\u53d1\u5c55\u3001\u89d2\u8272\u5b66\u4e60\uff08\u6392\u4eba\u7684\u5168\u9762\u53d1\u5c55\uff09", "source": "\u7b2c2\u7ae0 P10 S40"}, {"id": "quiz_18", "chapter": "\u7b2c3\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u793e\u4f1a\u7f51\u7edc\u5206\u6790\u65b9\u6cd5\u4e3b\u8981\u901a\u8fc7\uff08\uff09\u63ed\u793a\u7279\u5f81\u529f\u80fd\uff1f", "answer": "\u6570\u91cf\u3001\u65b9\u5411\u3001\u8d28\u91cf\u3001\u5f3a\u5ea6\uff08\u5168\u9009\uff09", "source": "\u7b2c3\u7ae0 P13 S50"}, {"id": "quiz_19", "chapter": "\u7b2c3\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u4e0b\u5217\u5c5e\u4e8e\u81ea\u81f4\u7fa4\u4f53\u7684\u662f\uff1f", "answer": "\u515a\u56e2\u7fa4\u4f53\uff08\u5176\u4f59\u6027\u522b/\u65cf\u7fa4/\u5e74\u9f84\u4e3a\u5148\u8d4b\uff09", "source": "\u7b2c3\u7ae0 P13 S51"}, {"id": "quiz_20", "chapter": "\u7b2c3\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u4eba\u7c7b\u793e\u4f1a\u5e38\u89c1\u7684\u8840\u7f18\u7fa4\u4f53\u6709\uff1f", "answer": "\u5bb6\u5ead\u3001\u6c11\u65cf\u3001\u6c0f\u65cf\u3001\u5bb6\u65cf\uff08\u5168\u9009\uff09", "source": "\u7b2c3\u7ae0 P13 S52"}, {"id": "quiz_21", "chapter": "\u7b2c3\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u5f53\u4ee3\u4e2d\u56fd\u793e\u4f1a\u7fa4\u4f53\u51b2\u7a81\u589e\u591a\u80cc\u666f\u4e0d\u5305\u62ec\uff1f", "answer": "\u793e\u4f1a\u53d1\u5c55\u5404\u7cfb\u7edf\u53d1\u5c55\u5747\u8861\uff08\u5e94\u4e3a\u4e0d\u5747\u8861\uff09", "source": "\u7b2c3\u7ae0 P14 S53"}, {"id": "quiz_22", "chapter": "\u7b2c3\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u4e0b\u5217\u5173\u4e8e\u5bb6\u5ead\u7684\u8bf4\u6cd5\u54ea\u9879\u6b63\u786e\uff1f", "answer": "\u662f\u4eba\u7c7b\u793e\u4f1a\u6700\u53e4\u8001\u3001\u6700\u57fa\u672c\u7684\u793e\u4f1a\u7fa4\u4f53\u4e4b\u4e00", "source": "\u7b2c3\u7ae0 P14 S54\uff08\u91cd\u590d\u89c1\u5f02\u7248S56\uff09"}, {"id": "quiz_23", "chapter": "\u7b2c3\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u4e2d\u56fd\u73b0\u9636\u6bb5\u4e3b\u8981\u5bb6\u5ead\u7ed3\u6784\u7c7b\u578b\u662f\uff1f", "answer": "\u6838\u5fc3\u5bb6\u5ead", "source": "\u7b2c3\u7ae0 P14 S55"}, {"id": "quiz_24", "chapter": "\u7b2c4\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u4e0b\u5217\u5173\u4e8e\u7ec4\u7ec7\u542b\u4e49\u7684\u8bf4\u6cd5\u54ea\u9879\u6b63\u786e\uff1f", "answer": "\u5e7f\u4e49\u4e0a\u6307\u4eba\u4eec\u4ece\u4e8b\u5171\u540c\u6d3b\u52a8\u7684\u6240\u6709\u7fa4\u4f53\u5f62\u5f0f\uff08\u6ce8\uff1a\u72ed\u4e49\u4e3a\u7279\u5b9a\u76ee\u6807\uff09", "source": "\u7b2c4\u7ae0 P13 S50"}, {"id": "quiz_25", "chapter": "\u7b2c4\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u5e15\u68ee\u65af\u628a\u793e\u4f1a\u7ec4\u7ec7\u5206\u4e3a\uff1f", "answer": "\u7ecf\u6d4e\u751f\u4ea7/\u653f\u6cbb\u76ee\u6807/\u6574\u5408\u76ee\u6807/\u6a21\u5f0f\u7ef4\u6301\uff08\u6392\u5f3a\u5236\u578b\uff09", "source": "\u7b2c4\u7ae0 P13 S51"}, {"id": "quiz_26", "chapter": "\u7b2c4\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u5728\u7ec4\u7ec7\u4e2d\u5e38\u89c1\u7684\u975e\u6b63\u5f0f\u5173\u7cfb\u4e0d\u5305\u62ec\uff1f", "answer": "\u9879\u76ee\u7ec4\u6210\u5458\u5173\u7cfb\uff08\u5176\u4f59\u8840\u7f18/\u6821\u53cb/\u8001\u4e61\u5747\u4e3a\u975e\u6b63\u5f0f\uff09", "source": "\u7b2c4\u7ae0 P13 S52"}, {"id": "quiz_27", "chapter": "\u7b2c4\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u8ba4\u4e3a\u591a\u6570\u6210\u5458\u613f\u610f\u4e3a\u5de5\u4f5c\u8d1f\u8d23\u800c\u975e\u61d2\u60f0\u7684\u7406\u8bba\u662f\uff1f", "answer": "X-Y \u7406\u8bba\uff08\u9ea6\u683c\u96f7\u6208 Y \u7406\u8bba\u89c2\u70b9\uff09", "source": "\u7b2c4\u7ae0 P14 S53"}, {"id": "quiz_28", "chapter": "\u7b2c4\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u5173\u4e8e\u7ec4\u7ec7\u7ed3\u6784\u7c7b\u578b\u63cf\u8ff0\u6b63\u786e\u7684\u6709\uff1f", "answer": "\u76f4\u7ebf\u578b/\u77e9\u9635\u578b/\u7f51\u7edc\u578b\u6b63\u786e\uff08\u6392\u4e8b\u4e1a\u90e8\u578b\u4ea4\u53c9\u7ba1\u7406\uff09", "source": "\u7b2c4\u7ae0 P14 S54"}, {"id": "quiz_29", "chapter": "\u7b2c4\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u5355\u4f4d\u7ec4\u7ec7\u7684\u7279\u70b9\u5305\u62ec\uff1f", "answer": "\u529f\u80fd\u5408\u4e00\u6027/\u9ad8\u5ea6\u8ba1\u5212\u6027/\u8f83\u5f3a\u653f\u6cbb\u6027\uff08\u6392\u8d44\u6e90\u6d41\u52a8\u6027\uff09", "source": "\u7b2c4\u7ae0 P14 S55"}, {"id": "quiz_30", "chapter": "\u7b2c5\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u4ece\u4f5c\u7528\u673a\u5236\u89d2\u5ea6\u53ef\u5c06\u793e\u4f1a\u5236\u5ea6\u5206\u4e3a\uff1f", "answer": "\u6b63\u5f0f\u5236\u5ea6\u3001\u975e\u6b63\u5f0f\u5236\u5ea6\u3001\u5185\u5728\u5236\u5ea6\u3001\u5916\u5728\u5236\u5ea6\uff08\u5168\u9009\uff09", "source": "\u7b2c5\u7ae0 P11 S41"}, {"id": "quiz_31", "chapter": "\u7b2c5\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u793e\u4f1a\u5236\u5ea6\u7684\u6784\u6210\u8981\u7d20\u4e00\u822c\u5305\u62ec\uff1f", "answer": "\u4ef7\u503c\u7406\u5ff5\u3001\u884c\u52a8\u89c4\u5219\u3001\u5236\u7ea6\u5bf9\u8c61\u3001\u9884\u671f\u76ee\u6807\uff08\u5168\u9009\uff09", "source": "\u7b2c5\u7ae0 P11 S42"}, {"id": "quiz_32", "chapter": "\u7b2c5\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u9a6c\u514b\u601d\u4e3b\u4e49\u8ba4\u4e3a\u793e\u4f1a\u5236\u5ea6\u53d8\u8fc1\u7684\u6839\u672c\u52a8\u529b\u662f\uff1f", "answer": "\u7269\u8d28\u751f\u4ea7", "source": "\u7b2c5\u7ae0 P11 S43"}, {"id": "quiz_33", "chapter": "\u7b2c5\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u4eba\u7c7b\u5b9e\u73b0\u793e\u4f1a\u5236\u5ea6\u9009\u62e9\u7684\u6709\u6548\u65b9\u5f0f\u5305\u62ec\uff1f", "answer": "\u6a21\u4eff\u3001\u5b66\u4e60\u3001\u521b\u65b0\uff08\u6392\u590d\u5236\uff09", "source": "\u7b2c5\u7ae0 P11 S44"}, {"id": "quiz_34", "chapter": "\u7b2c6\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u9a6c\u514b\u601d\u3001\u6069\u683c\u65af\u8ba4\u4e3a\u9636\u7ea7\u7684\u4ea7\u751f\u8d77\u6e90\u4e8e\uff1f", "answer": "\u5206\u5de5\u3001\u79c1\u6709\u5236\u3001\u751f\u4ea7\u529b\u7684\u53d1\u5c55\uff08\u6392\u65e0\u4ea7\u9636\u7ea7\u4e13\u653f\uff09", "source": "\u7b2c6\u7ae0 P9 S36"}, {"id": "quiz_35", "chapter": "\u7b2c6\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u5173\u4e8e\u9636\u7ea7\u4e0e\u9636\u5c42\u7684\u63cf\u8ff0\u54ea\u9879\u6b63\u786e\uff1f", "answer": "\u90fd\u662f\u793e\u4f1a\u5206\u5c42\u6216\u793e\u4f1a\u7fa4\u4f53\u5730\u4f4d\u5dee\u5f02\u7684\u8868\u73b0", "source": "\u7b2c6\u7ae0 P10 S37"}, {"id": "quiz_36", "chapter": "\u7b2c6\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u97e6\u4f2f\u591a\u5143\u5206\u5c42\u7406\u8bba\u7684\u57fa\u672c\u65b9\u9762\u4e0d\u5305\u62ec\uff1f", "answer": "\u751f\u4ea7\u529b\uff08\u4e09\u5927\u7ef4\u5ea6\u4e3a\u8d22\u5bcc/\u6743\u529b/\u58f0\u671b\uff09", "source": "\u7b2c6\u7ae0 P10 S38"}, {"id": "quiz_37", "chapter": "\u7b2c6\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u6269\u5927\u4e2d\u7b49\u6536\u5165\u7fa4\u4f53\u6218\u7565\u7684\u5173\u952e\u63aa\u65bd\u4e0d\u5305\u62ec\uff1f", "answer": "\u9650\u5236\u4f01\u4e1a\u5bb6\u8d22\u5bcc\u79ef\u7d2f", "source": "\u7b2c6\u7ae0 P10 S39"}, {"id": "quiz_38", "chapter": "\u7b2c6\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u901a\u8fc7\u6821\u53cb\u63a8\u8350\u83b7\u9ad8\u7ea7\u804c\u4f4d\u4f53\u73b0\uff08\uff09\u5bf9\u6d41\u52a8\u7684\u5f71\u54cd\uff1f", "answer": "\u793e\u4f1a\u56e0\u7d20\uff08\u793e\u4f1a\u5173\u7cfb\u7f51\u7edc\uff09", "source": "\u7b2c6\u7ae0 P10 S40"}, {"id": "quiz_39", "chapter": "\u7b2c6\u7ae0", "qtype": "\u5355\u9009", "prompt": "1956 \u5e74\u201c\u4e24\u4e2a\u9636\u7ea7\u4e00\u4e2a\u9636\u5c42\u201d\u4e2d\u7684\u9636\u5c42\u662f\uff1f", "answer": "\u77e5\u8bc6\u5206\u5b50\u9636\u5c42", "source": "\u7b2c6\u7ae0 P11 S41"}, {"id": "quiz_40", "chapter": "\u7b2c7\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u793e\u533a\u7684\u5b9a\u4e49\u6700\u65e9\u7531\u54ea\u4f4d\u793e\u4f1a\u5b66\u5bb6\u63d0\u51fa\uff1f", "answer": "\u6ed5\u5c3c\u65af\uff081881 \u5e74\uff09", "source": "\u7b2c7\u7ae0 P10 S40"}, {"id": "quiz_41", "chapter": "\u7b2c7\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u793e\u533a\u7684\u57fa\u672c\u6784\u6210\u8981\u7d20\u5305\u62ec\uff1f", "answer": "\u4eba\u53e3\u3001\u6587\u5316\u3001\u8bbe\u65bd\u3001\u7ed3\u6784\uff08\u5168\u9009\uff1b\u53e6\u52a0\u5730\u57df\uff09", "source": "\u7b2c7\u7ae0 P11 S41"}, {"id": "quiz_42", "chapter": "\u7b2c7\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u4e0b\u5217\u4e0d\u7b26\u5408\u519c\u6751\u793e\u533a\u7279\u70b9\u7684\u662f\uff1f", "answer": "\u4eba\u53e3\u5bc6\u5ea6\u9ad8\uff0c\u5f02\u8d28\u6027\u5f3a", "source": "\u7b2c7\u7ae0 P11 S42"}, {"id": "quiz_43", "chapter": "\u7b2c7\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u5173\u4e8e\u57ce\u9547\u5316\u9636\u6bb5\u6027\u7279\u5f81\u63cf\u8ff0\u6b63\u786e\u7684\u662f\uff1f", "answer": "\u6210\u719f\u9636\u6bb5\u7684\u57ce\u9547\u5316\u7387\u4e3a 80%\uff5e90%", "source": "\u7b2c7\u7ae0 P11 S43"}, {"id": "quiz_44", "chapter": "\u7b2c7\u7ae0", "qtype": "\u5355\u9009", "prompt": "1958 \u5e74\u5efa\u7acb\u7684\u201c\u653f\u793e\u5408\u4e00\u201d\u5927\u793e\u533a\u662f\uff1f", "answer": "\u4eba\u6c11\u516c\u793e", "source": "\u7b2c7\u7ae0 P11 S44"}, {"id": "quiz_45", "chapter": "\u7b2c7\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u4e61\u6751\u632f\u5174\u7684\u6838\u5fc3\u95ee\u9898\u662f\uff1f", "answer": "\u4e61\u6751\u6cbb\u7406\uff08P5 S20 \u7ea2\u5b57\u6807\u201c\u6838\u5fc3\u662f\u4e61\u6751\u6cbb\u7406\u95ee\u9898\u201d\uff0c\u6613\u8bef\u9009\u4ea7\u4e1a\u632f\u5174\uff09", "source": "\u7b2c7\u7ae0 P12 S45 / P5 S20"}, {"id": "quiz_46", "chapter": "\u7b2c8\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u4e0b\u5217\u5173\u4e8e\u793e\u4f1a\u53d8\u8fc1\u7684\u8bf4\u6cd5\u54ea\u9879\u6b63\u786e\uff1f", "answer": "\u65e2\u5305\u542b\u53d1\u5c55\u548c\u8fdb\u6b65\uff0c\u4e5f\u5305\u62ec\u505c\u6ede\u548c\u5012\u9000", "source": "\u7b2c8\u7ae0 P10 S38"}, {"id": "quiz_47", "chapter": "\u7b2c8\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u793e\u4f1a\u53d8\u8fc1\u7684\u4e3b\u8981\u5f71\u54cd\u56e0\u7d20\u6709\uff1f", "answer": "\u73af\u5883\u53d8\u8fc1/\u7ecf\u6d4e\u53d1\u5c55/\u6587\u5316\u5b17\u53d8/\u79d1\u6280\u8fdb\u6b65\uff08\u5b97\u6559\u901a\u5e38\u4e0d\u9009\uff09", "source": "\u7b2c8\u7ae0 P10 S39"}, {"id": "quiz_48", "chapter": "\u7b2c8\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u5173\u4e8e\u73b0\u4ee3\u5316\u4e3b\u8981\u7279\u5f81\u8bf4\u6cd5\u6b63\u786e\u7684\u662f\uff1f", "answer": "\u7cfb\u7edf\u7684\u3001\u957f\u671f\u7684\u53d8\u9769\u8fc7\u7a0b\uff0c\u6d89\u53ca\u793e\u4f1a\u5404\u9886\u57df", "source": "\u7b2c8\u7ae0 P10 S40"}, {"id": "quiz_49", "chapter": "\u7b2c8\u7ae0", "qtype": "\u591a\u9009", "prompt": "\u540e\u53d1\u5c55\u56fd\u5bb6\u73b0\u4ee3\u5316\u8fc7\u7a0b\u7684\u7279\u70b9\u6b63\u786e\u7684\u6709\uff1f", "answer": "\u56fd\u5bb6\u4e3b\u5bfc/\u65f6\u95f4\u77ed\u89c4\u6a21\u5927\u5185\u5bb9\u591a/\u7fa4\u4f17\u52a8\u5458\uff08\u6392\u653f\u6cbb\u7a33\u5b9a\uff09", "source": "\u7b2c8\u7ae0 P11 S41"}, {"id": "quiz_50", "chapter": "\u7b2c8\u7ae0", "qtype": "\u5355\u9009", "prompt": "\u4e2d\u56fd\u73b0\u4ee3\u5316\u7684\u521d\u59cb\u9636\u6bb5\u662f\uff1f", "answer": "19 \u4e16\u7eaa\u4e0b\u534a\u53f6\u5230 20 \u4e16\u7eaa\u521d", "source": "\u7b2c8\u7ae0 P11 S42"}], "traps": [{"tag": "\u5e74\u4efd/\u4eba\u7269", "title": "\u4e2d\u56fd\u793e\u4f1a\u5b66\u53d1\u7aef\uff1a1891 \u5eb7\u6709\u4e3a", "content": "\u5fc5\u9009 1891 \u5e74\u5eb7\u6709\u4e3a\u201c\u7fa4\u5b66\u201d\u63d0\u51fa\u4e0e\u897f\u65b9\u8457\u4f5c\u7ffb\u8bd1\uff1b\u52ff\u9009\u4e25\u590d\u300a\u7fa4\u5b66\u8084\u8a00\u300b\u6216 1897 \u5e74\u3002\u539f PPT \u5370\u4f5c\u201c1981\u201d\u7cfb\u7b14\u8bef\uff0c\u5b9e\u4e3a 1903 \u5e74\u3002"}, {"tag": "\u4eba\u540d\u533a\u5206", "title": "\u793e\u4f1a\u5b66\u4e4b\u7236 vs \u4e09\u9a7e\u9a6c\u8f66", "content": "\u201c\u793e\u4f1a\u5b66\u4e4b\u7236\u201d\uff1d\u5965\u53e4\u65af\u7279\u00b7\u5b54\u5fb7\uff081838\uff0c\u968f\u5802\u6d4b\u8bef\u53701834\u4e0d\u5f71\u54cd\u9009\u5b54\u5fb7\uff09\uff1b\u897f\u65b9\u201c\u4e09\u9a7e\u9a6c\u8f66\u201d\uff1d\u6d82\u5c14\u5e72\u3001\u9a6c\u514b\u601d\u3001\u97e6\u4f2f\uff08\u4e0d\u542b\u5b54\u5fb7\u3001\u5e15\u68ee\u65af\uff09\u3002"}, {"tag": "\u6570\u5b57\u7ea2\u7ebf", "title": "\u8001\u9f84\u5316\u4e24\u6863\u6807\u51c6\u5207\u52ff\u770b\u9519", "content": "\u8fdb\u5165\u8001\u5e74\u578b\uff08\u8f7b\u5ea6\uff09\uff1a65\u5c81+ \u22657% \u6216 60\u5c81+ \u226510%\uff1b\u4e2d\u5ea6\u8001\u5e74\u578b\uff1a65\u5c81+ \u226514% \u6216 60\u5c81+ \u226520%\uff1b\u91cd\u5ea6\uff1a65\u5c81+ \u226520% \u6216 60\u5c81+ \u226530%\u3002"}, {"tag": "\u6982\u5ff5\u5bf9\u8fa8", "title": "\u793e\u4f1a\u4ea4\u5f80\uff1a\u57fa\u7840 / \u6e90\u5934 / \u6700\u5b9e\u8d28\u65b9\u5f0f", "content": "\u57fa\u7840\uff1d\u751f\u4ea7\u6d3b\u52a8\uff1b\u6e90\u5934\uff1d\u4eba\u7684\u9700\u8981\uff1b\u57fa\u672c\u6761\u4ef6\u548c\u5185\u5bb9\uff1d\u4fe1\u606f\u6c9f\u901a\uff1b\u6700\u5b9e\u8d28\u6027\u4f5c\u7528\u65b9\u5f0f\uff1d\u610f\u4e49\u8868\u8fbe\uff08\u975e\u8bed\u8a00/\u7b26\u53f7\uff09\u3002"}, {"tag": "\u539f\u7eb2\u7b14\u8bef", "title": "\u6700\u7a33\u5b9a\u3001\u6700\u666e\u904d\u53d1\u751f\u4f5c\u7528\u7684\u5236\u5ea6", "content": "\u5224\u65ad 09 \u539f\u8003\u7eb2\u590d\u5236\u7b14\u8bef\u5199\u201c\u6839\u672c\u539f\u56e0\u201d\uff0c\u5b9e\u6307\u201c\u5236\u5ea6\u201d\u2192 \u7b54\u6848\u662f\u3010\u975e\u6b63\u5f0f\u5236\u5ea6\u3011\uff01\u800c\u5236\u5ea6\u53d8\u8fc1\u7684\u3010\u6839\u672c\u539f\u56e0/\u52a8\u529b\u3011\u624d\u662f\u7269\u8d28\u751f\u4ea7\u529b\u3002"}, {"tag": "\u5236\u5ea6\u9009\u62e9", "title": "\u6a21\u4eff / \u5b66\u4e60 / \u521b\u65b0\uff08\u6392\u590d\u5236\uff09", "content": "\u6700\u5e38\u89c1\uff1d\u5236\u5ea6\u6a21\u4eff\uff1b\u6700\u6709\u6548\uff1d\u5236\u5ea6\u5b66\u4e60\uff1b\u96be\u5ea6\u6700\u5927\u3001\u6700\u6709\u610f\u4e49\uff1d\u5236\u5ea6\u521b\u65b0\u3002\u968f\u5802\u6d4b\u591a\u9009\u6392\u9664\u201c\u590d\u5236\u201d\u3002"}, {"tag": "\u793e\u4f1a\u6d41\u52a8", "title": "\u6700\u6838\u5fc3\u56e0\u7d20 vs \u6848\u4f8b\u9898", "content": "\u5f71\u54cd\u793e\u4f1a\u5730\u4f4d\u5347\u964d\u6700\u6838\u5fc3\u56e0\u7d20\uff1d\u7ecf\u6d4e\u56e0\u7d20\uff1b\u653f\u6cbb\uff1d\u76f4\u63a5\uff1b\u6587\u5316\uff1d\u6f5c\u5728\uff1b\u793e\u4f1a\u5173\u7cfb\u7f51\u7edc\uff1d\u652f\u6301\uff08\u6821\u53cb\u63a8\u8350\u5347\u804c\u9009\u201c\u793e\u4f1a\u56e0\u7d20\u201d\uff09\u3002"}, {"tag": "\u57ce\u5e02\u793e\u533a", "title": "\u57fa\u672c\u5185\u5bb9 5 \u9879 vs \u5efa\u8bbe\u9014\u5f84 4 \u9879", "content": "\u57fa\u672c\u5185\u5bb9\uff1d\u533b\u7597\u3001\u73af\u5883\u3001\u670d\u52a1\u3001\u6587\u5316\u3001\u6cbb\u5b89\uff1b\u5efa\u8bbe\u9014\u5f84\uff1d\u961f\u4f0d\u3001\u8d44\u91d1\u3001\u81ea\u6cbb\uff08\u53bb\u884c\u653f\u5316\uff09\u3001\u89c4\u5212\uff08\u4e94\u793e\u8054\u52a8\uff09\u3002\u4e61\u6751\u632f\u5174\u6838\u5fc3\uff1d\u4e61\u6751\u6cbb\u7406\uff08\u975e\u4ea7\u4e1a\u632f\u5174\uff09\u3002"}, {"tag": "\u7ec4\u7ec7\u5206\u7c7b", "title": "\u5e15\u68ee\u65af / \u827e\u5179\u5965\u5c3c / \u5e03\u52b3 + 6\u5927\u7ed3\u6784", "content": "\u5e15\u68ee\u65af 4 \u7c7b\u542b\u201c\u6a21\u5f0f\u7ef4\u6301\u201d\uff08\u6392\u5f3a\u5236\u578b\uff09\uff1b\u4ee5\u6210\u5458\u4e3b\u8981\u6280\u80fd\u4e3a\u57fa\u7840\uff1d\u804c\u80fd\u578b\uff1b\u6700\u53e4\u8001\u6700\u7b80\u5355\uff1d\u76f4\u7ebf\u578b\uff1b\u804c\u80fd\u4e0e\u9879\u76ee\u4ea4\u53c9\u7ba1\u7406\uff1d\u77e9\u9635\u578b\uff08\u975e\u4e8b\u4e1a\u90e8\u578b\uff09\u3002"}, {"tag": "\u793e\u4f1a\u653f\u7b56", "title": "\u4e3b\u8981\u76ee\u6807 2 \u9879 vs \u4e3b\u8981\u529f\u80fd 3 \u9879", "content": "\u76ee\u6807\uff1d\u6ee1\u8db3\u57fa\u672c\u9700\u8981\u3001\u4fdd\u969c\u4eba\u6743\uff1b\u529f\u80fd\uff1d\u518d\u5206\u914d\u3001\u8c03\u8282\u7ecf\u6d4e\u8fd0\u884c\u3001\u793e\u4f1a\u63a7\u5236\u3002\u5ba1\u9898\u770b\u6e05\u95ee\u76ee\u6807\u8fd8\u662f\u529f\u80fd\uff01"}, {"tag": "\u53d8\u8fc1/\u540e\u53d1", "title": "\u793e\u4f1a\u53d8\u8fc1\u4e2d\u6027\u8bcd & \u540e\u53d1\u56fd\u5bb6\u7279\u70b9", "content": "\u793e\u4f1a\u53d8\u8fc1\u65e2\u542b\u8fdb\u6b65\u53d1\u5c55\u4e5f\u542b\u505c\u6ede\u5012\u9000\u3002\u540e\u53d1\u56fd\u5bb6\u73b0\u4ee3\u5316\u7406\u8bba\uff1d\u4f9d\u9644\u7406\u8bba\uff08\u666e\u96f7\u7ef4\u4ec0\uff0cPPT\u8bef\u5370\u666e\u96f7\u7ef4\u5b9e\uff09\uff0b\u4e16\u754c\u4f53\u7cfb\u7406\u8bba\uff08\u6c83\u52d2\u65af\u5766\uff09\uff1b\u540e\u53d1\u7279\u70b9\u662f\u3010\u653f\u6cbb\u4e0d\u7a33\u5b9a\u3011\uff01"}, {"tag": "\u793e\u4f1a\u5de5\u4f5c", "title": "\u6839\u672c\u7279\u8272 & \u5b8f\u89c2\u529f\u80fd", "content": "\u6839\u672c\u7279\u8272\uff1d\u575a\u6301\u4e2d\u56fd\u5171\u4ea7\u515a\u7684\u9886\u5bfc\uff08\u5728\u8bef\u6807\u4e3a\u7b2c\u5341\u7ae0\u7684\u7b2c\u5341\u4e00\u7ae0 PPT \u4e2d\uff09\u3002\u5b8f\u89c2\u529f\u80fd\uff1d\u7ef4\u6301\u79e9\u5e8f\u3001\u589e\u52a0\u8d44\u672c\u3001\u4fc3\u8fdb\u548c\u8c10\u3001\u63a8\u52a8\u8fdb\u6b65\uff08\u83ab\u6df7\u5fae\u89c2\u529f\u80fd\u4e0e\u5b8f\u89c2\u76ee\u6807\uff09\u3002"}, {"tag": "PPT \u7b14\u8bef", "title": "\u56db\u5927\u539f\u4ef6\u5370\u5237\u7b14\u8bef\u9632\u6284\u9519", "content": "\u2460 \u4ea7\u4e1a\u673a\u6784\u2192\u4ea7\u4e1a\u7ed3\u6784\uff08\u53e3\u8bc0\uff1a\u4ea7\u804c\u57ce\u6559\u6536\uff09\uff1b\u2461 \u666e\u96f7\u7ef4\u5b9e\u2192\u666e\u96f7\u7ef4\u4ec0\uff1b\u2462 \u5341\u4e5d\u5c4a\u4e09\u4e2d\u5168\u4f1a\u2192\u5341\u4e5d\u5c4a\u56db\u4e2d\u5168\u4f1a\uff082019.10 \u793e\u4f1a\u6cbb\u740628\u5b57\u65b9\u9488\uff09\uff1b\u2463 \u6211\u8fc7\u2192\u6211\u56fd\u3002"}, {"tag": "\u7f3a\u7ae0\u8865\u80cc", "title": "\u7b2c 12 \u7ae0\u5b9a\u6027 6 \u6cd5 vs \u5b9a\u91cf 2 \u89e3\u91ca\u6cd5", "content": "\u5b9a\u6027\u89e3\u91ca 6 \u6cd5\uff1a\u56e0\u679c\u3001\u529f\u80fd\u3001\u610f\u5411\u3001\u53d1\u751f\u3001\u603b\u4f53\u3001\u533a\u4f4d\u5206\u6790\u3002\u5b9a\u91cf\u89e3\u91ca 2 \u6cd5\uff1a\u7b80\u5355\u89e3\u91ca\u3001\u6570\u7406\u6a21\u578b\u89e3\u91ca\uff08\u52ff\u6df7\u7b80\u5355\u63cf\u8ff0/\u6307\u6807\u63cf\u8ff0\uff09\u3002"}]}</script>
+  <script id="slides-inline" type="application/json">{}</script>
+
+  <script>
+    const DATA = JSON.parse(document.getElementById('app-data').textContent);
+    const INLINE_SLIDES = JSON.parse(document.getElementById('slides-inline').textContent);
+    const STORAGE_KEY = 'sociology_1day_ios_v2';
+
+    let state = {
+      theme: 'light',
+      layout: 'phone',
+      maskMode: true,
+      qStatus: {}, qStar: {}, qRecall: {},
+      qzStatus: {}, qzRecall: {}
+    };
+
+    let currentTab = 'sprint', studySection = 'all', studyStatus = 'all';
+    let revealedSet = new Set();
+    let quizChapter = 'all', quizShuffle = false, quizOnlyTodo = false;
+    let quizRevealedSet = new Set(), shuffledQuizOrder = null;
+    let reviewSubTab = 'mistakes';
+    let slideModalSlides = [], slideModalIdx = 0, slideZoomed = false;
+    let fcList = [], fcIndex = 0, fcRevealed = false, fcTouchStartX = 0;
+    let timerPresetMin = 25, timerSecLeft = 25 * 60, timerRunning = false, timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('sociology_1day_ios_v1');
+        if (raw) state = Object.assign(state, JSON.parse(raw));
+      } catch (e) {}
+      applyTheme(); applyLayout(); updateMaskBtn();
+    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function showToast(msg) {
+      const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+    function resolveSlideSrc(src) {
+      if (DATA.mode === 'standalone' && INLINE_SLIDES[src]) return INLINE_SLIDES[src];
+      return './' + src;
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('theme-btn').textContent = state.theme === 'dark' ? '\u2600\ufe0f' : '\ud83c\udf19';
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#080d1a' : '#eaf2ff');
+    }
+    function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); }
+
+    function applyLayout() {
+      document.documentElement.setAttribute('data-layout', state.layout);
+      document.getElementById('layout-btn').textContent = state.layout === 'wide' ? '\ud83d\udcbb' : '\ud83d\udcf1';
+    }
+    function toggleLayout() {
+      state.layout = state.layout === 'wide' ? 'phone' : 'wide';
+      saveState(); applyLayout();
+      showToast(state.layout === 'wide' ? '\u5df2\u5207\u6362\u5e73\u677f/\u5bbd\u5c4f\u53cc\u680f\u89c6\u56fe' : '\u5df2\u5207\u6362 iPhone \u7ad6\u5c4f\u89c6\u56fe');
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      document.querySelectorAll('.dock-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (tab === 'sprint') renderSprint();
+      if (tab === 'study') renderStudy();
+      if (tab === 'quiz') renderQuiz();
+      if (tab === 'review') renderReview();
+    }
+
+    const STAGES = [
+      { time: '09:00\u201310:15', title: '\u9636\u6bb5 1\uff1a\u5355\u9009\u9898 18 \u9898\u901f\u901a', desc: '\u62ff\u4e0b\u4eba\u540d\uff08\u5b54\u5fb7/\u5eb7\u6709\u4e3a/\u683c\u5170\u8bfa\u7ef4\u7279/\u6797\u5357/\u4f2f\u7279\uff09\u3001\u8001\u9f84\u5316\u6807\u51c6\u3001\u7ec4\u7ec7\u4e0e\u5236\u5ea6\u6838\u5fc3\u5355\u9009\u3002', action: () => { studySection = 'single'; studyStatus = 'all'; switchTab('study'); }, calc: () => calcQProgress(q => q.section === 'single') },
+      { time: '10:30\u201311:45', title: '\u9636\u6bb5 2\uff1a\u5224\u65ad\u9898 18 \u9898\u6392\u96f7', desc: '\u4e13\u653b\u6982\u5ff5\u5077\u6362\u3001\u975e\u6b63\u5f0f\u5236\u5ea6\u3001\u57ce\u9547\u5316\u9636\u6bb5\u767e\u5206\u6bd4\u3001\u793e\u4f1a\u95ee\u9898 6 \u7279\u5f81\u4e0e\u7b2c 12 \u7ae0\u8865\u6ce8\u3002', action: () => { studySection = 'judge'; studyStatus = 'all'; switchTab('study'); }, calc: () => calcQProgress(q => q.section === 'judge') },
+      { time: '14:00\u201315:00', title: '\u9636\u6bb5 3\uff1a\u591a\u9009 7 \u9898 + \u540d\u8bcd\u89e3\u91ca 3 \u9898', desc: '\u7528\u9ed8\u5199\u6846\u80cc\u719f\u793e\u4f1a\u7fa4\u4f53\u3001\u79d1\u5c42\u5236\u3001\u793e\u4f1a\u6cbb\u7406\u5b9a\u4e49\u4e0e\u591a\u9009\u6838\u5fc3\u53e3\u8bc0\u3002', action: () => { studySection = 'multi'; studyStatus = 'all'; switchTab('study'); }, calc: () => calcQProgress(q => q.section === 'multi' || q.section === 'term') },
+      { time: '15:15\u201317:15', title: '\u9636\u6bb5 4\uff1a\u7b80\u7b54 3 + \u8bba\u8ff0 2 + \u7efc\u5408\u5206\u6790 2', desc: '\u5bf9\u7167\u539f\u7248 PPT \u7167\u7247\u80cc\u5206\u70b9\u9aa8\u67b6\uff1a\u793e\u4f1a\u5316\u3001\u73b0\u4ee3\u5316 7 \u7279\u5f81\u3001\u5236\u5ea6\u8981\u7d20\u529f\u80fd\u3001\u5f53\u4ee3 9 \u5927\u95ee\u9898\u3001\u57ce\u4e61\u7edf\u7b79\u3002', action: () => { studySection = 'short'; studyStatus = 'all'; switchTab('study'); }, calc: () => calcQProgress(q => ['short','essay','case'].includes(q.section)) },
+      { time: '18:30\u201320:00', title: '\u9636\u6bb5 5\uff1a50 \u9053 PPT \u968f\u5802\u6d4b\u5b9e\u6218', desc: '\u9010\u7ae0\u5237\u6216\u5f00\u542f\u300c\u4e71\u5e8f\u62bd\u6d4b\u300d\uff0c\u628a\u8001\u5e08\u96e8\u8bfe\u5802\u51fa\u8fc7\u7684\u539f\u9898\u5206\u5168\u90e8\u6536\u5165\u56ca\u4e2d\u3002', action: () => { switchTab('quiz'); }, calc: () => ({ done: DATA.quizzes.filter(z => state.qzStatus[z.id] === 'right').length, total: DATA.quizzes.length }) },
+      { time: '20:30\u201322:00', title: '\u9636\u6bb5 6\uff1a\u9519\u9898\u6e05\u96f6 + 14 \u6761\u9ad8\u9891\u907f\u5751', desc: '\u6e05\u7a7a\u9519\u9898\u672c\u4e0e\u6a21\u7cca\u8003\u70b9\uff0c\u901a\u8bfb\u907f\u5751\u901f\u67e5\u5361\uff0c\u518d\u7528\u5168\u5c4f\u95ea\u5361\u6781\u901f\u8fc7\u4e00\u904d\u3002', action: () => { reviewSubTab = 'traps'; switchTab('review'); }, calc: () => ({ done: DATA.questions.filter(q => state.qStatus[q.id] === 'mastered').length + DATA.quizzes.filter(z => state.qzStatus[z.id] === 'right').length, total: DATA.questions.length + DATA.quizzes.length }) }
+    ];
+    function calcQProgress(pred) {
+      const list = DATA.questions.filter(pred);
+      return { done: list.filter(q => state.qStatus[q.id] === 'mastered').length, total: list.length };
+    }
+
+    function updateGlobalCounters() {
+      const qOk = DATA.questions.filter(q => state.qStatus[q.id] === 'mastered').length;
+      const qzOk = DATA.quizzes.filter(z => state.qzStatus[z.id] === 'right').length;
+      const wrongCount = DATA.questions.filter(q => state.qStatus[q.id] === 'wrong' || state.qStatus[q.id] === 'fuzzy').length
+                       + DATA.quizzes.filter(z => state.qzStatus[z.id] === 'wrong').length;
+      const pct = Math.round(((qOk + qzOk) / (DATA.questions.length + DATA.quizzes.length)) * 100);
+      document.getElementById('total-pct').textContent = pct + '%';
+      document.getElementById('ring-fg').style.strokeDashoffset = 263.89 * (1 - pct / 100);
+      document.getElementById('stat-q-ok').textContent = `${qOk}/53`;
+      document.getElementById('stat-qz-ok').textContent = `${qzOk}/50`;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      const badge = document.getElementById('dock-wrong-badge');
+      badge.style.display = wrongCount > 0 ? 'inline-block' : 'none';
+      if (wrongCount > 0) badge.textContent = wrongCount > 99 ? '99+' : wrongCount;
+    }
+
+    function renderSprint() {
+      updateGlobalCounters();
+      document.getElementById('sprint-stages').innerHTML = STAGES.map((st, idx) => {
+        const { done, total } = st.calc();
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        return `
+          <div class="stage-card glass">
+            <div>
+              <div class="stage-top"><span class="stage-time">\u23f0 ${st.time}</span><span class="stage-pct">${done}/${total} (${pct}%)</span></div>
+              <div class="stage-title">${st.title}</div>
+              <div class="stage-desc">${st.desc}</div>
+              <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+            </div>
+            <button class="glass-btn ${pct===100?'ok':'primary'}" style="width:100%;" onclick="STAGES[${idx}].action()">
+              ${pct===100 ? '\u2713 \u672c\u9636\u6bb5\u5df2\u901a\u5173 \u00b7 \u590d\u76d8' : '\u8fdb\u5165\u672c\u9636\u6bb5\u590d\u4e60 \u2192'}
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    // Timer
+    function fmtTime(sec) { return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`; }
+    function updateTimerUI() {
+      const txt = fmtTime(timerSecLeft);
+      document.getElementById('timer-display').textContent = txt;
+      const mini = document.getElementById('mini-timer');
+      mini.textContent = '\u23f1 ' + txt; mini.classList.toggle('show', timerRunning);
+      document.getElementById('timer-toggle-btn').textContent = timerRunning ? '\u6682\u505c\u4e13\u6ce8' : '\u5f00\u59cb\u4e13\u6ce8';
+    }
+    function setTimerPreset(min, btn) {
+      timerPresetMin = min; timerSecLeft = min * 60; timerRunning = false; clearInterval(timerInterval);
+      document.querySelectorAll('.timer-presets .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateTimerUI();
+    }
+    function toggleTimer() {
+      if (timerRunning) { timerRunning = false; clearInterval(timerInterval); }
+      else {
+        if (timerSecLeft <= 0) timerSecLeft = timerPresetMin * 60;
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          timerSecLeft--;
+          if (timerSecLeft <= 0) { timerSecLeft = 0; timerRunning = false; clearInterval(timerInterval); showToast('\ud83c\udf45 \u672c\u8f6e\u4e13\u6ce8\u5b8c\u6210\uff01'); }
+          updateTimerUI();
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+    function resetTimer() { timerRunning = false; clearInterval(timerInterval); timerSecLeft = timerPresetMin * 60; updateTimerUI(); }
+
+    // Study 53 View
+    const SECTION_FILTERS = [['all','\u5168\u90e8 53'],['single','\u5355\u9009 18'],['multi','\u591a\u9009 7'],['judge','\u5224\u65ad 18'],['term','\u540d\u8bcd 3'],['short','\u7b80\u7b54 3'],['essay','\u8bba\u8ff0 2'],['case','\u7efc\u5408 2']];
+    const STATUS_FILTERS = [['all','\u5168\u90e8\u72b6\u6001'],['todo','\u672a\u638c\u63e1'],['wrong','\u4e0d\u4f1a'],['fuzzy','\u6a21\u7cca'],['mastered','\u5df2\u638c\u63e1'],['starred','\u2605 \u6536\u85cf']];
+
+    function updateMaskBtn() {
+      const btn = document.getElementById('mask-toggle-btn');
+      if (btn) btn.textContent = state.maskMode ? '\ud83d\ude48 \u906e\u7f69:\u5f00' : '\ud83d\udc41 \u906e\u7f69:\u5173';
+    }
+    function toggleMaskMode() {
+      state.maskMode = !state.maskMode; revealedSet.clear(); saveState(); updateMaskBtn(); renderStudy();
+      showToast(state.maskMode ? '\u5df2\u5f00\u542f\u80cc\u8bf5\u906e\u7f69\uff08\u70b9\u51fb\u5361\u7247\u663e\u793a\u7b54\u6848\u4e0e PPT \u7167\u7247\uff09' : '\u5df2\u5207\u6362\u4e3a\u5168\u5c55\u5f00\u6d4f\u89c8\u6a21\u5f0f');
+    }
+
+    function renderStudy() {
+      document.getElementById('section-pills').innerHTML = SECTION_FILTERS.map(([k,l]) => `<button class="chip ${studySection===k?'active':''}" onclick="studySection='${k}';renderStudy()">${l}</button>`).join('');
+      document.getElementById('status-pills').innerHTML = STATUS_FILTERS.map(([k,l]) => `<button class="chip ${studyStatus===k?'active':''}" onclick="studyStatus='${k}';renderStudy()">${l}</button>`).join('');
+      const kw = (document.getElementById('study-search').value || '').trim().toLowerCase();
+      const filtered = DATA.questions.filter(q => {
+        if (studySection !== 'all' && q.section !== studySection) return false;
+        const st = state.qStatus[q.id] || 'new';
+        if (studyStatus === 'todo' && st === 'mastered') return false;
+        if (studyStatus === 'wrong' && st !== 'wrong') return false;
+        if (studyStatus === 'fuzzy' && st !== 'fuzzy') return false;
+        if (studyStatus === 'mastered' && st !== 'mastered') return false;
+        if (studyStatus === 'starred' && !state.qStar[q.id]) return false;
+        if (kw && !(q.code+' '+q.title+' '+q.answer+' '+q.details.join(' ')+' '+q.trap).toLowerCase().includes(kw)) return false;
+        return true;
+      });
+      const box = document.getElementById('study-list');
+      box.innerHTML = filtered.length ? filtered.map(q => renderQuestionCard(q)).join('') : '<div class="empty-state glass">\ud83c\udf89 \u5f53\u524d\u7b5b\u9009\u6761\u4ef6\u4e0b\u6ca1\u6709\u9898\u76ee\u5566</div>';
+    }
+
+    function renderInlineSlides(q) {
+      if (!q.slides || !q.slides.length) {
+        return '<div style="font-size:12px;color:var(--text-muted);margin:6px 0;">\u2139\ufe0f \u672c\u9898\uff08\u7b2c 12 \u7ae0\uff09\u539f\u8bfe\u4ef6\u672a\u9644 PPT \u622a\u56fe\uff0c\u5df2\u6309\u9a6c\u5de5\u7a0b\u6559\u6750\u539f\u6587\u8865\u6ce8\u3002</div>';
+      }
+      return `
+        <div class="ppt-inline-wrap">
+          <div class="ppt-inline-head">
+            <span>\ud83d\uddbc \u539f\u7248\u4e0a\u8bfe PPT \u7167\u7247\uff08${q.slides.length} \u5f20\uff09</span>
+            <span style="font-size:11px;opacity:0.8;">\u70b9\u51fb\u7167\u7247\u5168\u5c4f\u653e\u5927</span>
+          </div>
+          <div class="ppt-thumb-grid">
+            ${q.slides.map((s, idx) => `
+              <div class="ppt-thumb-item" onclick="openSlideModal('${q.id}', ${idx})">
+                <img src="${resolveSlideSrc(s.src)}" loading="lazy" alt="${esc(s.caption)}">
+                <div class="ppt-thumb-cap">
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.caption)}</span>
+                  <span>\ud83d\udd0d</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestionCard(q) {
+      const st = state.qStatus[q.id] || '', starred = !!state.qStar[q.id];
+      const isRevealed = !state.maskMode || revealedSet.has(q.id);
+      const statusBadge = st === 'mastered' ? '<span class="badge status-mastered">\u5df2\u638c\u63e1</span>'
+                        : st === 'fuzzy' ? '<span class="badge status-fuzzy">\u6a21\u7cca</span>'
+                        : st === 'wrong' ? '<span class="badge status-wrong">\u4e0d\u4f1a/\u9519\u9898</span>' : '';
+      const recallVal = state.qRecall[q.id] || '';
+      const placeholder = ['term','short','essay','case'].includes(q.section)
+        ? '\u270d\ufe0f \u5148\u9ed8\u5199\u6838\u5fc3\u91c7\u5206\u70b9/\u9aa8\u67b6\uff0c\u518d\u70b9\u4e0b\u65b9\u6838\u5bf9\u7b54\u6848\u4e0e\u539f\u7248 PPT...'
+        : '\u270d\ufe0f \u5148\u51ed\u8bb0\u5fc6\u8f93\u5165\u5173\u952e\u8bcd\u81ea\u6d4b\uff08\u53ef\u9009\uff09\uff0c\u518d\u70b9\u4e0b\u65b9\u63ed\u6653...';
+
+      const answerContent = `
+        <div class="core-ans">\u3010\u6838\u5fc3\u7b54\u6848\u3011${esc(q.answer)}</div>
+        ${q.source ? `<div class="ppt-src">\ud83d\udccd PPT\u51fa\u5904\uff1a${esc(q.source)}</div>` : ''}
+        ${q.details.length ? `<div class="q-details">${q.details.map(d => `<p>${esc(d)}</p>`).join('')}</div>` : ''}
+        ${q.trap ? `<div class="q-trap"><strong>\u26a0\ufe0f \u6613\u9519\u63d0\u793a\uff1a</strong>${esc(q.trap)}</div>` : ''}
+        ${renderInlineSlides(q)}
+        ${state.maskMode ? `<div class="q-actions"><button class="glass-btn" onclick="hideQuestionAnswer('${q.id}')">\ud83d\ude48 \u91cd\u65b0\u906e\u6321\u7b54\u6848</button></div>` : ''}
+      `;
+
+      return `
+        <article class="q-card glass" id="card-${q.id}">
+          <div class="q-head">
+            <div style="flex:1;">
+              <div class="q-badges">
+                <span class="badge">${esc(q.code)}</span>
+                ${q.slides && q.slides.length ? `<span class="badge" style="background:rgba(29,95,214,0.12);color:var(--blue-src);">\ud83d\uddbc ${q.slides.length}\u5f20PPT</span>` : ''}
+                ${statusBadge}
+              </div>
+              <div class="q-title">${esc(q.title)}</div>
+            </div>
+            <button class="star-btn ${starred?'starred':''}" onclick="toggleStar('${q.id}')">${starred ? '\u2605' : '\u2606'}</button>
+          </div>
+          <div class="recall-box">
+            <textarea class="recall-input" placeholder="${placeholder}" oninput="saveQRecall('${q.id}', this.value)">${esc(recallVal)}</textarea>
+          </div>
+          <div>
+            ${isRevealed ? answerContent : `<div class="spoiler-cover" onclick="revealQuestionAnswer('${q.id}')">\ud83d\udc46 \u70b9\u51fb\u63ed\u6653\u6838\u5fc3\u7b54\u6848\u3001\u6613\u9519\u63d0\u793a\u4e0e\u539f\u7248 PPT \u7167\u7247</div>`}
+          </div>
+          <div class="rate-row">
+            <button class="glass-btn danger ${st==='wrong'?'active':''}" onclick="rateQuestion('${q.id}','wrong')">\u4e0d\u4f1a</button>
+            <button class="glass-btn warn ${st==='fuzzy'?'active':''}" onclick="rateQuestion('${q.id}','fuzzy')">\u6a21\u7cca</button>
+            <button class="glass-btn ok ${st==='mastered'?'active':''}" onclick="rateQuestion('${q.id}','mastered')">\u5df2\u638c\u63e1 \u2713</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function saveQRecall(id, val) { state.qRecall[id] = val; saveState(); }
+    function revealQuestionAnswer(id) { revealedSet.add(id); if (currentTab==='study') renderStudy(); else if (currentTab==='review') renderReview(); }
+    function hideQuestionAnswer(id) { revealedSet.delete(id); if (currentTab==='study') renderStudy(); else if (currentTab==='review') renderReview(); }
+    function toggleStar(id) {
+      if (state.qStar[id]) delete state.qStar[id]; else state.qStar[id] = true;
+      saveState(); showToast(state.qStar[id] ? '\u2605 \u5df2\u52a0\u5165\u6536\u85cf\u5939' : '\u5df2\u53d6\u6d88\u6536\u85cf');
+      if (currentTab==='study') renderStudy(); else if (currentTab==='review') renderReview();
+    }
+    function rateQuestion(id, status) {
+      state.qStatus[id] = status; saveState(); updateGlobalCounters();
+      showToast(status==='mastered'?'\u2713 \u5df2\u6807\u8bb0\u638c\u63e1\uff01':status==='fuzzy'?'\u5df2\u52a0\u5165\u300c\u6a21\u7cca\u300d\u5f85\u4e8c\u5237':'\u5df2\u6536\u5165\u300c\u9519\u9898\u672c\u300d\u91cd\u70b9\u653b\u514b');
+      if (currentTab==='study') renderStudy(); else if (currentTab==='review') renderReview();
+    }
+
+    // Lightbox with Zoom
+    function openSlideModal(qid, startIdx = 0) {
+      const q = DATA.questions.find(x => x.id === qid);
+      if (!q || !q.slides || !q.slides.length) return;
+      slideModalSlides = q.slides;
+      slideModalIdx = startIdx;
+      slideZoomed = false;
+      document.getElementById('slide-modal-title').textContent = `${q.code} \u00b7 \u539f\u7248\u4e0a\u8bfe PPT`;
+      renderSlideModal();
+      document.getElementById('slide-modal').classList.add('open');
+    }
+    function toggleSlideZoom() {
+      slideZoomed = !slideZoomed;
+      const img = document.getElementById('modal-slide-img');
+      if (img) img.classList.toggle('zoomed', slideZoomed);
+      document.getElementById('zoom-btn').textContent = slideZoomed ? '\ud83d\udd0e \u8fd8\u539f' : '\ud83d\udd0d \u653e\u5927';
+    }
+    function renderSlideModal() {
+      const s = slideModalSlides[slideModalIdx];
+      document.getElementById('zoom-btn').textContent = slideZoomed ? '\ud83d\udd0e \u8fd8\u539f' : '\ud83d\udd0d \u653e\u5927';
+      document.getElementById('slide-modal-body').innerHTML = `
+        <div class="slide-img-wrap">
+          <img id="modal-slide-img" class="slide-img ${slideZoomed?'zoomed':''}" src="${resolveSlideSrc(s.src)}" onclick="toggleSlideZoom()" alt="PPT\u622a\u56fe">
+        </div>
+        <div class="slide-caption">${esc(s.caption)} (${slideModalIdx+1} / ${slideModalSlides.length}) \u00b7 \u70b9\u51fb\u56fe\u7247\u53ef\u653e\u5927/\u8fd8\u539f</div>
+      `;
+      const nav = document.getElementById('slide-modal-nav');
+      nav.innerHTML = slideModalSlides.length > 1
+        ? `<button class="glass-btn" onclick="stepSlide(-1)">\u2190 \u4e0a\u4e00\u5f20 PPT</button><button class="glass-btn" onclick="stepSlide(1)">\u4e0b\u4e00\u5f20 PPT \u2192</button>`
+        : '<div style="font-size:12px;color:var(--text-muted);width:100%;text-align:center;">\u63d0\u793a\uff1a\u70b9\u51fb\u7a7a\u767d\u5904\u5373\u53ef\u5173\u95ed</div>';
+    }
+    function stepSlide(d) { slideModalIdx = (slideModalIdx + d + slideModalSlides.length) % slideModalSlides.length; slideZoomed = false; renderSlideModal(); }
+    function closeSlideModal() { document.getElementById('slide-modal').classList.remove('open'); }
+
+    // Quiz 50 View
+    function toggleQuizShuffle() {
+      quizShuffle = !quizShuffle;
+      shuffledQuizOrder = quizShuffle ? [...DATA.quizzes].sort(() => Math.random() - 0.5) : null;
+      document.getElementById('quiz-shuffle-btn').classList.toggle('active', quizShuffle);
+      showToast(quizShuffle ? '\ud83d\udd00 \u5df2\u5f00\u542f\u4e71\u5e8f\u62bd\u6d4b' : '\u5df2\u6062\u590d\u7ae0\u8282\u987a\u5e8f');
+      renderQuiz();
+    }
+    function toggleQuizOnlyTodo() {
+      quizOnlyTodo = !quizOnlyTodo;
+      document.getElementById('quiz-unmastered-btn').classList.toggle('active', quizOnlyTodo);
+      renderQuiz();
+    }
+    function renderQuiz() {
+      const chapters = ['all', ...Array.from(new Set(DATA.quizzes.map(z => z.chapter)))];
+      document.getElementById('quiz-chapter-pills').innerHTML = chapters.map(c => `<button class="chip ${quizChapter===c?'active':''}" onclick="quizChapter='${c}';renderQuiz()">${c==='all'?'\u5168\u90e8 50':c}</button>`).join('');
+      const rightCount = DATA.quizzes.filter(z => state.qzStatus[z.id] === 'right').length;
+      const pct = Math.round((rightCount / DATA.quizzes.length) * 100);
+      document.getElementById('quiz-stats-bar').textContent = `\u968f\u5802\u6d4b\u539f\u9898 \u00b7 ${rightCount}/50 \u5df2\u7b54\u5bf9 (${pct}%)`;
+      document.getElementById('quiz-prog-fill').style.width = pct + '%';
+      const sourceList = quizShuffle && shuffledQuizOrder ? shuffledQuizOrder : DATA.quizzes;
+      const list = sourceList.filter(z => (quizChapter==='all' || z.chapter===quizChapter) && (!quizOnlyTodo || state.qzStatus[z.id]!=='right'));
+      const box = document.getElementById('quiz-list');
+      box.innerHTML = list.length ? list.map(z => renderQuizCard(z)).join('') : '<div class="empty-state glass">\ud83c\udf89 \u8fd9\u4e00\u6279\u968f\u5802\u6d4b\u5df2\u7ecf\u5168\u90e8\u7b54\u5bf9\u5566\uff01</div>';
+    }
+    function renderQuizCard(z) {
+      const st = state.qzStatus[z.id] || '', rev = quizRevealedSet.has(z.id), val = state.qzRecall[z.id] || '';
+      const stBadge = st==='right' ? '<span class="badge status-mastered">\u5df2\u7b54\u5bf9</span>' : st==='wrong' ? '<span class="badge status-wrong">\u66fe\u7b54\u9519</span>' : '';
+      return `
+        <article class="q-card glass">
+          <div class="q-badges"><span class="badge">${esc(z.chapter)} \u00b7 ${esc(z.qtype)}</span>${stBadge}</div>
+          <div class="q-title" style="margin-bottom:10px;">${esc(z.prompt)}</div>
+          <div class="recall-box"><input class="search-input" style="width:100%;" type="text" placeholder="\u270d\ufe0f \u5148\u8f93\u5165\u6216\u5fc3\u91cc\u9ed8\u5ff5\u7b54\u6848..." value="${esc(val)}" oninput="saveQzRecall('${z.id}', this.value)"></div>
+          ${rev ? `<div class="core-ans">\u3010\u53c2\u8003\u7b54\u6848\u3011${esc(z.answer)}</div><div class="ppt-src">\ud83d\udccd PPT\u51fa\u5904\uff1a${esc(z.source)}</div>` : `<div class="spoiler-cover" onclick="revealQuiz('${z.id}')">\ud83d\udc46 \u70b9\u51fb\u6838\u5bf9\u968f\u5802\u6d4b\u53c2\u8003\u7b54\u6848</div>`}
+          <div class="rate-row-2">
+            <button class="glass-btn danger ${st==='wrong'?'active':''}" onclick="rateQuiz('${z.id}','wrong')">\u7b54\u9519 \u2717\uff08\u5165\u9519\u9898\uff09</button>
+            <button class="glass-btn ok ${st==='right'?'active':''}" onclick="rateQuiz('${z.id}','right')">\u7b54\u5bf9 \u2713</button>
+          </div>
+        </article>`;
+    }
+    function saveQzRecall(id, val) { state.qzRecall[id] = val; saveState(); }
+    function revealQuiz(id) { quizRevealedSet.add(id); if (currentTab==='quiz') renderQuiz(); else if (currentTab==='review') renderReview(); }
+    function rateQuiz(id, st) {
+      state.qzStatus[id] = st; quizRevealedSet.add(id); saveState(); updateGlobalCounters();
+      showToast(st==='right'?'\u2713 \u539f\u9898\u62ff\u4e0b\uff01':'\u5df2\u52a0\u5165\u9519\u9898\u672c');
+      if (currentTab==='quiz') renderQuiz(); else if (currentTab==='review') renderReview();
+    }
+
+    // Review View
+    function setReviewTab(tab, btn) {
+      reviewSubTab = tab;
+      document.querySelectorAll('#review-subtabs .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderReview();
+    }
+    function renderReview() {
+      const tabs = ['mistakes', 'starred', 'traps', 'tools'];
+      document.querySelectorAll('#review-subtabs .chip').forEach((c, i) => c.classList.toggle('active', tabs[i] === reviewSubTab));
+      const box = document.getElementById('review-content');
+      if (reviewSubTab === 'mistakes') {
+        const badQ = DATA.questions.filter(q => state.qStatus[q.id]==='wrong' || state.qStatus[q.id]==='fuzzy');
+        const badQz = DATA.quizzes.filter(z => state.qzStatus[z.id]==='wrong');
+        if (!badQ.length && !badQz.length) { box.innerHTML = '<div class="empty-state glass">\ud83c\udf89 \u76ee\u524d\u6ca1\u6709\u9519\u9898\u6216\u6a21\u7cca\u8003\u70b9\uff01</div>'; return; }
+        let s = '';
+        if (badQ.length) s += `<div class="sec-heading"><span>\ud83d\udea8 \u6838\u5fc3\u8003\u70b9\u9519\u9898/\u6a21\u7cca (${badQ.length})</span><button class="chip active" onclick="openFlashcards('mistakes')">\u26a1\ufe0f \u95ea\u5361\u7a81\u51fb</button></div><div class="cards-grid">` + badQ.map(q => renderQuestionCard(q)).join('') + '</div>';
+        if (badQz.length) s += `<div class="sec-heading" style="margin-top:16px;"><span>\u270d\ufe0f \u968f\u5802\u6d4b\u9519\u9898 (${badQz.length})</span></div><div class="cards-grid">` + badQz.map(z => renderQuizCard(z)).join('') + '</div>';
+        box.innerHTML = s;
+      } else if (reviewSubTab === 'starred') {
+        const stars = DATA.questions.filter(q => state.qStar[q.id]);
+        box.innerHTML = stars.length ? `<div class="cards-grid">${stars.map(q => renderQuestionCard(q)).join('')}</div>` : '<div class="empty-state glass">\u2b50\ufe0f \u6536\u85cf\u5939\u4e3a\u7a7a\uff0c\u70b9\u9898\u76ee\u53f3\u4e0a\u89d2 \u2606 \u6536\u85cf\u91cd\u70b9\u3002</div>';
+      } else if (reviewSubTab === 'traps') {
+        box.innerHTML = `<div class="sec-heading"><span>\ud83d\udd25 \u8003\u524d\u5fc5\u770b \u00b7 14 \u6761\u9ad8\u9891\u6613\u9519\u4e0e\u7b14\u8bef\u907f\u5751</span></div>` + DATA.traps.map((t,i) => `<div class="trap-card glass"><span class="badge status-wrong">#${i+1} ${esc(t.tag)}</span><div class="trap-title">${esc(t.title)}</div><div class="trap-body">${esc(t.content)}</div></div>`).join('');
+      } else {
+        box.innerHTML = `
+          <div class="q-card glass" style="margin-bottom:12px;">
+            <div class="q-title" style="margin-bottom:8px;">\ud83d\udcf1 \u5982\u4f55\u50cf\u539f\u751f App \u4e00\u6837\u88c5\u8fdb iPhone \u684c\u9762\uff1f</div>
+            <div class="q-details">
+              <p><strong>\u65b9\u5f0f\u4e00\uff08\u6700\u63a8\u8350 \u00b7 \u5168\u5c4f\u79bb\u7ebf App\uff09\uff1a</strong>\u628a\u538b\u7f29\u5305\u91cc\u7684\u6587\u4ef6\u5939\u62d6\u5230 <strong>Netlify Drop / GitHub Pages / Cloudflare Pages</strong> \u2192 \u7528 iPhone <strong>Safari</strong> \u6253\u5f00 \u2192 \u70b9\u5e95\u90e8 <strong>\u5206\u4eab \u2191</strong> \u2192 <strong>\u300c\u6dfb\u52a0\u5230\u4e3b\u5c4f\u5e55\u300d</strong>\u3002\u9996\u6b21\u6253\u5f00\u4f1a\u81ea\u52a8\u79bb\u7ebf\u7f13\u5b58\u5168\u90e8 64 \u5f20\u539f\u7248 PPT\uff01</p>
+              <p><strong>\u65b9\u5f0f\u4e8c\uff08\u5355\u6587\u4ef6\u96f6\u8054\u7f51\uff09\uff1a</strong>\u628a <code>\u793e\u4f1a\u5b66\u6982\u8bba\u4e00\u5929\u901f\u901a_\u5185\u5d4c\u539f\u7248PPT\u7248.html</code> \u5b58\u8fdb iPhone\u300c\u6587\u4ef6\u300dApp \u6216\u7528\u672c\u5730 HTML \u6d4f\u89c8\u5668\u76f4\u63a5\u6253\u5f00\u5373\u53ef\u3002</p>
+            </div>
+          </div>
+          <div class="q-card glass">
+            <div class="q-title" style="margin-bottom:8px;">\ud83d\udcbe \u5b66\u4e60\u8fdb\u5ea6\u5907\u4efd\u4e0e\u91cd\u7f6e</div>
+            <div class="q-actions">
+              <button class="glass-btn" onclick="exportProgress()">\ud83d\udccb \u590d\u5236\u8fdb\u5ea6\u5907\u4efd</button>
+              <button class="glass-btn" onclick="importProgress()">\ud83d\udce5 \u6062\u590d\u8fdb\u5ea6</button>
+              <button class="glass-btn danger" onclick="resetProgress()">\ud83d\uddd1 \u6e05\u7a7a\u5168\u90e8\u8fdb\u5ea6</button>
+            </div>
+          </div>`;
+      }
+    }
+    function exportProgress() {
+      const txt = JSON.stringify(state);
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast('\u2713 \u5df2\u590d\u5236\u8fdb\u5ea6\u5907\u4efd'));
+      else prompt('\u590d\u5236\u5907\u4efd JSON\uff1a', txt);
+    }
+    function importProgress() {
+      const txt = prompt('\u7c98\u8d34\u5907\u4efd JSON\uff1a'); if (!txt) return;
+      try { state = Object.assign(state, JSON.parse(txt)); saveState(); applyTheme(); applyLayout(); updateGlobalCounters(); renderReview(); showToast('\u2713 \u8fdb\u5ea6\u5df2\u6062\u590d'); }
+      catch(e) { showToast('\u2717 \u683c\u5f0f\u65e0\u6548'); }
+    }
+    function resetProgress() {
+      if (!confirm('\u786e\u5b9a\u6e05\u7a7a\u5168\u90e8\u638c\u63e1\u8fdb\u5ea6\u3001\u9519\u9898\u4e0e\u9ed8\u5199\u5185\u5bb9\uff1f')) return;
+      state.qStatus={}; state.qStar={}; state.qRecall={}; state.qzStatus={}; state.qzRecall={};
+      saveState(); updateGlobalCounters(); renderReview(); showToast('\u5df2\u6e05\u7a7a\u8fdb\u5ea6');
+    }
+
+    // Flashcards (with inline PPT thumbnail on flipped back!)
+    function openFlashcards(scope) {
+      if (scope === 'mistakes') {
+        fcList = DATA.questions.filter(q => state.qStatus[q.id]==='wrong' || state.qStatus[q.id]==='fuzzy');
+        if (!fcList.length) { showToast('\u6682\u65e0\u9519\u9898\uff0c\u5df2\u52a0\u8f7d\u5168\u90e8 53 \u8003\u70b9'); fcList = [...DATA.questions]; }
+      } else fcList = [...DATA.questions];
+      fcIndex = 0; fcRevealed = false; renderFlashcard();
+      document.getElementById('fc-modal').classList.add('open');
+    }
+    function shuffleFlashcards() { fcList.sort(() => Math.random()-0.5); fcIndex=0; fcRevealed=false; renderFlashcard(); showToast('\ud83d\udd00 \u95ea\u5361\u5df2\u6253\u4e71'); }
+    function closeFlashcards() { document.getElementById('fc-modal').classList.remove('open'); if (currentTab==='sprint') renderSprint(); if (currentTab==='study') renderStudy(); if (currentTab==='review') renderReview(); }
+    function stepFlashcard(d) { fcIndex = (fcIndex + d + fcList.length) % fcList.length; fcRevealed = false; renderFlashcard(); }
+    function rateFlashcard(st) {
+      state.qStatus[fcList[fcIndex].id] = st; saveState(); updateGlobalCounters();
+      if (fcIndex < fcList.length - 1) stepFlashcard(1);
+      else { showToast('\ud83c\udf89 \u672c\u8f6e\u95ea\u5361\u5df2\u5237\u5b8c\u4e00\u904d\uff01'); renderFlashcard(); }
+    }
+    function renderFlashcard() {
+      const q = fcList[fcIndex], st = state.qStatus[q.id] || '';
+      document.getElementById('fc-progress').textContent = `\u26a1\ufe0f \u95ea\u5361 ${fcIndex + 1} / ${fcList.length}`;
+      document.getElementById('fc-prog-fill').style.width = `${Math.round(((fcIndex + 1) / fcList.length) * 100)}%`;
+      const fcSlideHtml = (q.slides && q.slides.length) ? `
+        <div class="ppt-thumb-item" style="margin-top:8px;" onclick="openSlideModal('${q.id}', 0)">
+          <img src="${resolveSlideSrc(q.slides[0].src)}" alt="PPT">
+          <div class="ppt-thumb-cap"><span>${esc(q.slides[0].caption)} ${q.slides.length>1?'(\u5171'+q.slides.length+'\u5f20)':''}</span><span>\ud83d\udd0d \u653e\u5927</span></div>
+        </div>` : '';
+      document.getElementById('fc-stage').innerHTML = `
+        <div class="fc-card glass" id="fc-touch-box">
+          <div>
+            <div class="q-badges">
+              <span class="badge">${esc(q.code)}</span>
+              ${st==='mastered'?'<span class="badge status-mastered">\u5df2\u638c\u63e1</span>':st==='fuzzy'?'<span class="badge status-fuzzy">\u6a21\u7cca</span>':st==='wrong'?'<span class="badge status-wrong">\u4e0d\u4f1a</span>':''}
+            </div>
+            <div class="q-title" style="font-size:18px;margin:8px 0 12px;">${esc(q.title)}</div>
+            ${fcRevealed ? `
+              <div class="core-ans">${esc(q.answer)}</div>
+              ${q.details.length ? `<div class="q-details" style="max-height:130px;overflow-y:auto;">${q.details.map(d => `<p>${esc(d)}</p>`).join('')}</div>` : ''}
+              ${q.trap ? `<div class="q-trap"><strong>\u26a0\ufe0f \u6613\u9519\uff1a</strong>${esc(q.trap)}</div>` : ''}
+              ${fcSlideHtml}
+            ` : `
+              <div class="spoiler-cover" style="padding:40px 16px;" onclick="fcRevealed=true;renderFlashcard()">
+                \ud83e\udde0 \u5148\u5728\u8111\u4e2d\u56de\u60f3\u7b54\u6848<br><span style="font-size:12px;font-weight:500;">\u70b9\u51fb\u7ffb\u9762\u6838\u5bf9\u7b54\u6848\u4e0e\u539f\u7248 PPT \u00b7 \u652f\u6301\u5de6\u53f3\u6ed1\u52a8\u5207\u9898</span>
+              </div>
+            `}
+          </div>
+          <div class="rate-row" style="margin-top:14px;">
+            <button class="glass-btn danger ${st==='wrong'?'active':''}" onclick="rateFlashcard('wrong')">\u4e0d\u4f1a</button>
+            <button class="glass-btn warn ${st==='fuzzy'?'active':''}" onclick="rateFlashcard('fuzzy')">\u6a21\u7cca</button>
+            <button class="glass-btn ok ${st==='mastered'?'active':''}" onclick="rateFlashcard('mastered')">\u65a9\u4e86 \u2713</button>
+          </div>
+        </div>`;
+      const box = document.getElementById('fc-touch-box');
+      box.ontouchstart = e => { fcTouchStartX = e.changedTouches[0].clientX; };
+      box.ontouchend = e => { const dx = e.changedTouches[0].clientX - fcTouchStartX; if (Math.abs(dx) > 65) stepFlashcard(dx < 0 ? 1 : -1); };
+    }
+
+    loadState(); renderSprint();
+    
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+  </script>
+</body>
+</html>

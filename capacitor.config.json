@@ -1,0 +1,9 @@
+{
+  "appId": "com.study.sociology1day",
+  "appName": "社会学一天速通",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#eef4ff"
+  }
+}
